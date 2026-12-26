@@ -1,0 +1,332 @@
+# every outfit with the arms up, to see that no skin comes through the cloth
+wait 2
+be 0
+wait 1.5
+gun 2
+wait .6
+press RightMouseButton
+wear 1
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-0-01
+wear 2
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-0-02
+wear 3
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-0-03
+wear 4
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-0-04
+wear 5
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-0-05
+wear 6
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-0-06
+wear 7
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-0-07
+wear 8
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-0-08
+wear 9
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-0-09
+wear 10
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-0-10
+wear 11
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-0-11
+wear 12
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-0-12
+wear 13
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-0-13
+wear 14
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-0-14
+wear 15
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-0-15
+wear 16
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-0-16
+wear 17
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-0-17
+wear 18
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-0-18
+release RightMouseButton
+be 1
+wait 1.5
+gun 2
+wait .6
+press RightMouseButton
+wear 1
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-1-01
+wear 2
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-1-02
+wear 3
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-1-03
+wear 4
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-1-04
+wear 5
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-1-05
+wear 6
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-1-06
+wear 7
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-1-07
+wear 8
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-1-08
+wear 9
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-1-09
+wear 10
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-1-10
+wear 11
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-1-11
+wear 12
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-1-12
+release RightMouseButton
+be 2
+wait 1.5
+gun 2
+wait .6
+press RightMouseButton
+wear 1
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-2-01
+wear 2
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-2-02
+wear 3
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-2-03
+wear 4
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-2-04
+wear 5
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-2-05
+wear 6
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-2-06
+wear 7
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-2-07
+wear 8
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-2-08
+wear 9
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-2-09
+wear 10
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-2-10
+wear 11
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-2-11
+wear 12
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-2-12
+release RightMouseButton
+be 3
+wait 1.5
+gun 2
+wait .6
+press RightMouseButton
+wear 1
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-3-01
+wear 2
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-3-02
+wear 3
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-3-03
+wear 4
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-3-04
+wear 5
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-3-05
+wear 6
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-3-06
+wear 7
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-3-07
+wear 8
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-3-08
+wear 9
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-3-09
+wear 10
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-3-10
+wear 11
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-3-11
+wear 12
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-3-12
+wear 13
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-3-13
+wear 14
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-3-14
+wear 15
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-3-15
+wear 16
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-3-16
+wear 17
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-3-17
+wear 18
+wait .75
+orbit 30 8 210 58 40
+wait .15
+shot sl-3-18
+wear 19
+wait .75
+orbit 150 8 210 58 40
+wait .15
+shot sl-3-19
+release RightMouseButton
+quit

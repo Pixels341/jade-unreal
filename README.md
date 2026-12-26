@@ -1,6 +1,6 @@
 # Jade Unreal
 
-Jade in Unreal Engine 5: four people with 65 outfits, twelve cars, a motorbike, a four-wheeler, a helicopter, a car that drives itself, a race track with computer drivers, the zombie game Last Stop and up to four players, in a country three kilometers wide.
+Jade in Unreal Engine 5: four people with 65 outfits, twelve cars, a motorbike, a four-wheeler, a helicopter, a car that drives itself, a race track with computer drivers, the zombie game Last Stop, a battle royale and up to four players, in a country three kilometers wide.
 This is the start of the Unreal version of [Jade Walking Studio](https://github.com/Pixels341/jade-walking-studio), the browser game. It is a small part of that game so far.
 
 ## What is in it
@@ -14,13 +14,15 @@ This is the start of the Unreal version of [Jade Walking Studio](https://github.
 - Maple Key, the helicopter: it holds its height by itself and lands where it is flat
 - Sundial, the car that drives itself: get in, choose one of 16 places and it takes you there
 - **Last Stop**, for one to four players: the dead come up into an underground station, wave after wave. Chains, a pot to put away in time, flares, an overdrive, a roulette and an upgrade after every wave
+- **The battle royale**, for one to four players against 3 to 11 computer opponents in three strengths, by day or night: a plane flies over the valley, you jump out when you like, open a parachute of your own design, look for weapons, armor and crates, and stay inside the zone until one is left. An announcer calls it, and there is no music
+- **Your parachute**: three shapes, patterns, three colors and colored smoke, all in the battle's menu with a view of how it will look
 - **The race track**, a circuit one mile long with stands, garages and floodlights: one to ten laps by day or night, for one to four players and up to seven computer drivers in three strengths. All twelve cars can race, and the best lap in each car is kept
 - Eight paint colors in the paint shop
 - Two to four players over the internet with one 4-digit code: walk, shoot at each other, drive, and ride along in each other's cars
 - The whole country: the valley with the lake, the coast road along the sea, the village on the cliffs, the pier, the lighthouse, farms, woods and muddy trails. Grass and small plants grow around you wherever you go
 - Three views: over the shoulder, further back, through their eyes
 
-Not in it yet: mixing outfits and putting your own pictures on them, getting dirty in the mud, battle royale, bowling, tennis and the arcade.
+Not in it yet: mixing outfits and putting your own pictures on them, getting dirty in the mud, bowling, tennis and the arcade.
 
 ## Playing it
 
@@ -61,7 +63,7 @@ The models of the outfits are too big for this repository. A version you build y
 | V, X | View, other shoulder |
 | F | Get into the nearest car, or on the bike, the four-wheeler and into the helicopter |
 | E | Open or close the back doors of Peppermint |
-| Esc | Menu: 1 to 4 choose the person, C opens the wardrobe, L starts Last Stop or leaves it, R goes to the race track or leaves it, H and J are for playing together, Q quits |
+| Esc | Menu: 1 to 4 choose the person, C opens the wardrobe, L starts Last Stop or leaves it, R goes to the race track or leaves it, B opens the battle royale or leaves it, H and J are for playing together, Q quits |
 
 | In Last Stop, besides the keys on foot | |
 |---|---|
@@ -72,6 +74,16 @@ The models of the outfits are too big for this repository. A version you build y
 | E | Boxes; hold it to help a friend up |
 | 1, 2, 3 | Choose an upgrade after a wave |
 | H | Rifle away or out |
+
+| In the battle royale, besides the keys on foot | |
+|---|---|
+| Space | Jump out of the plane, then open the parachute |
+| Mouse, W, A D | In free fall: where to, dive, sideways |
+| A D, W, S | Under the parachute: steer, faster, slower |
+| E | Take what lies there, open a crate |
+| A, D | Watch somebody else, after you are out |
+| Enter | Play again, after the end |
+| Esc, then N or B | New round, leave |
 
 | At the race track, besides the keys in the car | |
 |---|---|

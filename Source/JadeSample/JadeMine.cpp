@@ -1,4 +1,5 @@
 #include "JadeMine.h"
+#include "JadeBattle.h"
 #include "JadeCharacter.h"
 #include "JadeFx.h"
 #include "JadeLink.h"
@@ -97,7 +98,7 @@ void AJadeMine::Boom(bool bTell)
 			const float Much = Harm(Yaw, To);
 			if (Much <= 0.f) continue;
 			if (!It->bGuest) It->Hurt(Much, -1, To.GetSafeNormal2D() * 260.);
-			else if (Owner1) Owner1->Strike(**It, Much, To.GetSafeNormal2D(), 3.f, Much > 90.f);
+			else if (Owner1) Owner1->Strike(**It, Much, To.GetSafeNormal2D(), 3.f, Much > 90.f, AJadeBattle::Blast);
 		}
 		if (Owner1) Owner1->MineGone();
 	}

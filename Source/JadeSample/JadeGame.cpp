@@ -124,6 +124,7 @@ void AJadeHUD::Two(float W, float H, float K)
 void AJadeHUD::Beside(const UJadeLink& Link, float W, float H, float K)
 {
 	const FLinearColor Pink(1.f, .45f, .62f, 1.f);
+	if (AJadeBattle::Of(GetWorld())) return;                                             // there nobody says where they are
 	const bool bGame = AJadeLast::Of(GetWorld()) || AJadeRace::Of(GetWorld());         // those have their own screen
 	if (bGame && !Link.Together()) return;
 	if (Link.Phase() == UJadeLink::EPhase::Waiting) { Say(FString::Printf(TEXT("Code   %s"), *Link.Code()), W * .5f, 40.f * K, 1.5f * K, Pink, true); return; }
@@ -194,6 +195,10 @@ void AJadeHUD::Armed(const AJadeCharacter& Me, float W, float H, float K)
 		const FLinearColor C(1.f, 1.f, 1.f, Seen);
 		if (Seen > .02f)
 		{
+			// a dark edge, so that it can be seen in front of something white too
+			const FLinearColor Edge(0.f, 0.f, 0.f, Seen * .45f); const float E = 1.f * K;
+			DrawRect(Edge, X - Gap - Long - E, Y - T * .5f - E, Long + 2.f * E, T + 2.f * E); DrawRect(Edge, X + Gap - E, Y - T * .5f - E, Long + 2.f * E, T + 2.f * E);
+			DrawRect(Edge, X - T * .5f - E, Y - Gap - Long - E, T + 2.f * E, Long + 2.f * E); DrawRect(Edge, X - T * .5f - E, Y + Gap - E, T + 2.f * E, Long + 2.f * E);
 			DrawRect(C, X - Gap - Long, Y - T * .5f, Long, T); DrawRect(C, X + Gap, Y - T * .5f, Long, T);
 			DrawRect(C, X - T * .5f, Y - Gap - Long, T, Long); DrawRect(C, X - T * .5f, Y + Gap, T, Long);
 		}
@@ -209,6 +214,7 @@ void AJadeHUD::Armed(const AJadeCharacter& Me, float W, float H, float K)
 	}
 	if (const TCHAR* Now = Me.Words(); *Now) Say(Now, X, H * .60f, 1.4f * K, Pink, true);
 	const float RX = W - 330.f * K, Low = H - 100.f * K;
+	if (Me.HasRifle() || Me.Arms.Mines > 0) DrawRect(FLinearColor(0.f, 0.f, 0.f, .38f), RX - 18.f * K, Low - 36.f * K, 300.f * K, (Me.Arms.Mines > 0 ? 112.f : 84.f) * K);
 	if (Me.HasRifle())
 	{
 		Say(G.Name, RX, Low - 26.f * K, 1.05f * K, Soft);
@@ -293,9 +299,17 @@ void AJadeHUD::DrawHUD()
 		if (Me) Me->Dress(false);
 		bDress = false;
 	}
+	if (bFight)
+	{
+		AJadeCharacter* Me = Cast<AJadeCharacter>(PlayerOwner->GetPawn());
+		if (Me && !Me->Lying() && !AJadeBattle::Of(GetWorld())) { FightMenu(*Me, W, H, K); return; }
+		if (Me && !AJadeBattle::Of(GetWorld())) Me->ShowSail(false);
+		bFight = false;
+	}
 	if (PlayerOwner->WasInputKeyJustPressed(EKeys::Escape) || PlayerOwner->WasInputKeyJustPressed(EKeys::Gamepad_Special_Right)) { if (bPaused && (bLast || bRace)) bLast = bRace = false; else Pause(!bPaused); }
 	AJadeLast* Game = AJadeLast::Of(GetWorld());
 	AJadeRace* Track = AJadeRace::Of(GetWorld());
+	AJadeBattle* Battle = AJadeBattle::Of(GetWorld());
 	const UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();
 	const bool bTwo = Link && Link->Together();
 	if (bPaused)
@@ -322,6 +336,12 @@ void AJadeHUD::DrawHUD()
 			Say(TEXT("L   Leave Last Stop"), W * .5f, H * .435f, 1.4f * K, White, true);
 			if (!bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::L)) { Pause(false); Game->Leave(); return; }
 		}
+		else if (Battle)
+		{
+			Say(Battle->Thinks() ? TEXT("N   New round          B   Leave the battle") : TEXT("B   Leave the battle"), W * .5f, H * .435f, 1.4f * K, White, true);
+			if (!bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::B)) { Pause(false); Battle->Leave(); return; }
+			if (!bTyping && Battle->Thinks() && PlayerOwner->WasInputKeyJustPressed(EKeys::N)) { Pause(false); Battle->Again(); return; }
+		}
 		else if (Track)
 		{
 			Say(Track->Thinks() ? TEXT("B   Start again          R   Leave the race") : TEXT("R   Leave the race"), W * .5f, H * .435f, 1.4f * K, White, true);
@@ -332,9 +352,10 @@ void AJadeHUD::DrawHUD()
 		{
 			AJadeCharacter* Foot = Cast<AJadeCharacter>(PlayerOwner->GetPawn());
 			const bool bMay = Foot && (!bTwo || Link->Hosting());
-			Say(FString(Foot ? TEXT("C   Clothes          ") : TEXT("")) + (bMay ? TEXT("L   Last Stop          ") : TEXT("")) + TEXT("R   Race track"), W * .5f, H * .435f, 1.4f * K, White, true);
+			Say(FString(Foot ? TEXT("C   Clothes          ") : TEXT("")) + (bMay ? TEXT("L   Last Stop          ") : TEXT("")) + TEXT("R   Race track") + (Foot ? TEXT("          B   Battle royale") : TEXT("")), W * .5f, H * .435f, 1.4f * K, White, true);
 			if (bMay && !bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::L)) { bLast = true; return; }
 			if (!bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::R)) { bRace = true; Row = 0; Rules.Read(); return; }
+			if (Foot && !bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::B)) { Pause(false); bFight = true; Row = 0; Brawl.Read(); Foot->Design.Read(); Foot->ShowSail(true); return; }
 			if (Foot && !bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::C)) { Pause(false); bDress = true; Foot->Dress(true); return; }
 		}
 		Say(TEXT("Esc   Keep playing"), W * .5f, H * .70f, 1.4f * K, White, true);
@@ -346,6 +367,7 @@ void AJadeHUD::DrawHUD()
 
 	if (Game) { Last(*Game, W, H, K); return; }
 	if (Track) { Race(*Track, W, H, K); return; }
+	if (Battle) { Fight(*Battle, W, H, K); return; }
 	if (const AJadeCharacter* Jade = Cast<AJadeCharacter>(PlayerOwner->GetPawn()))
 	{
 		Armed(*Jade, W, H, K);

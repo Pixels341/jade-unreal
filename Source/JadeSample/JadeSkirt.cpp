@@ -120,6 +120,7 @@ void UJadeSkirt::Frames(const TArray<FVector>& P, TArray<FMatrix>& Out) const
 	{
 		const FVector U = P[R * Cols + (C + 1) % Cols] - P[R * Cols + (C + Cols - 1) % Cols], Down = (P[FMath::Min(Rows - 1, R + 1) * Cols + C] - P[FMath::Max(0, R - 1) * Cols + C]).GetSafeNormal();
 		const FVector Away = FVector::CrossProduct(U, Down).GetSafeNormal();
+		if (Away.IsZero() || Down.IsZero()) { if (Out[R * Cols + C].GetScaledAxis(EAxis::X).IsNearlyZero()) Out[R * Cols + C] = FMatrix::Identity; continue; }     // folded flat: as it lay before
 		Out[R * Cols + C] = FMatrix(FVector::CrossProduct(Down, Away), Down, Away, FVector::ZeroVector);
 	}
 }

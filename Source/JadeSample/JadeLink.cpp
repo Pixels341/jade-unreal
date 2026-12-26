@@ -5,6 +5,7 @@
 #include "JadeLast.h"
 #include "JadeMine.h"
 #include "JadeRace.h"
+#include "JadeBattle.h"
 #include "JadeRtc.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Dom/JsonObject.h"
@@ -26,7 +27,7 @@
 namespace
 {
 	const TCHAR* Prefix = TEXT("jade-unreal-1-");
-	constexpr float Version = 8.f;                    // all need the same one
+	constexpr float Version = 9.f;                    // all need the same one
 
 	FString Letters(int32 N) { FString S; const FString All = TEXT("abcdefghijklmnopqrstuvwxyz0123456789"); for (int32 I = 0; I < N; ++I) S.AppendChar(All[FMath::RandHelper(All.Len())]); return S; }
 	FString Fresh() { const FGuid G = FGuid::NewGuid(); return FString::Printf(TEXT("%04u"), G.A % 10000u); }
@@ -36,7 +37,8 @@ namespace
 
 void FJadeState::Pass(FArchive& Ar)
 {
-	Ar << Count << Person << Outfit << Flags << Shots << Gun << Act << Acts << Car << Feet << Speed << Yaw << LookYaw << LookPitch;
+	Ar << Count << Person << Outfit << Flags << Shots << Gun << Act << Acts << Car << Feet << Speed << Yaw << LookYaw << LookPitch << Sky;
+	if (Sky) Ar << Bend[0] << Bend[1] << Bend[2];
 	if (Car >= 0) Ar << CarFlags << Colour << Gas << Steer << CarAt << CarSpeed << CarTurn;
 }
 
@@ -257,6 +259,13 @@ void UJadeLink::Quick(FPeer& P, const TArray<uint8>& Data)
 		if (AJadeRace* Race = AJadeRace::Of(GetWorld()); Race && !bHost && !Ar.IsError() && Count > RaceHeard) { RaceHeard = Count; Race->HearCars(Ar); }
 		return;
 	}
+	if (Sort == 3)
+	{
+		uint32 Count = 0;
+		Ar << Count;
+		if (AJadeBattle* Battle = AJadeBattle::Of(GetWorld()); Battle && !bHost && !Ar.IsError() && Count > FightHeard) { FightHeard = Count; Battle->HearBots(Ar); }
+		return;
+	}
 	if (Sort || !P.bMet) return;
 	FJadeState S;
 	S.Pass(Ar);
@@ -378,6 +387,8 @@ void UJadeLink::Obey(int32 From, const FString& What, const TArray<float>& N)
 	else if (What == TEXT("down")) ++Points;
 	else if (What == TEXT("last")) { if (!From && N.Num() == 1) AJadeLast::Open(*GetWorld(), FMath::RoundToInt(FMath::Clamp(N[0], 0.f, 2.f)), true); }
 	else if (What == TEXT("race")) { if (!From && N.Num() >= 5) AJadeRace::Open(*GetWorld(), FJadeRules(), N); }
+	else if (What == TEXT("battle")) { if (!From && N.Num() >= 28) { if (AJadeRace* Race = AJadeRace::Of(GetWorld())) Race->Leave(true); AJadeBattle::Open(*GetWorld(), FJadeFight(), N); } }
+	else if (AJadeBattle* Battle = AJadeBattle::Of(GetWorld())) Battle->Hear(From, What, N);
 	else if (AJadeLast* Game = AJadeLast::Of(GetWorld())) Game->Hear(From, What, N);
 	else if (AJadeRace* Race = AJadeRace::Of(GetWorld())) Race->Hear(From, What, N);
 }
@@ -438,6 +449,17 @@ void UJadeLink::Tick(float Dt)
 		Race->TellCars(W);
 		Everybody(Data);
 	}
+	if (AJadeBattle* Battle = AJadeBattle::Of(GetWorld()); Battle && bHost && (NextFight -= Dt) <= 0.f)
+	{
+		NextFight = 1.f / 15.f;
+		TArray<uint8> Data;
+		FMemoryWriter W(Data);
+		uint8 Sort = 3, From = 0;
+		uint32 Count = ++FightSent;
+		W << Sort << From << Count;
+		Battle->TellBots(W);
+		Everybody(Data);
+	}
 	if (bHost && (NextCars -= Dt) <= 0.f) { NextCars = 1.f; for (TActorIterator<AJadeCar> It(GetWorld()); It; ++It) if (It->Moved()) Tell(TEXT("car"), It->Tale()); }   // cars that were pushed
 	if ((NextPing -= Dt) <= 0.f) { NextPing = 1.f; for (const TSharedPtr<FPeer>& P : Peers) if (P->bMet) Post(*P, Mine, P->Seat, TEXT("ping"), { Clock }); }
 }
@@ -456,5 +478,5 @@ void UJadeLink::Leave()
 	DropBroker();
 	Peers.Reset();
 	for (int32 I = 0; I < Seats; ++I) { Gone(I); Heard[I] = 0; Away[I] = 0.f; }
-	Now = EPhase::Alone; Said.Reset(); bLive = bHost = false; Points = 0; Mine = 0; Sent = HordeSent = HordeHeard = RaceSent = RaceHeard = 0;
+	Now = EPhase::Alone; Said.Reset(); bLive = bHost = false; Points = 0; Mine = 0; Sent = HordeSent = HordeHeard = RaceSent = RaceHeard = FightSent = FightHeard = 0;
 }

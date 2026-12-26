@@ -35,10 +35,15 @@ On foot   W A S D walk, Shift sprint, Space jump, C or Ctrl crouch
           V view (shoulder, further back, first person), X other shoulder
           F get into the nearest car, E back doors of Peppermint
           Esc menu: 1 to 4 choose the person, C the wardrobe (W S choose, A D turn, Enter done),
-          L the zombie game Last Stop, R the race track, H start a game for up to four, J join with a code, Q quits
+          L the zombie game Last Stop, R the race track, B the battle royale,
+          H start a game for up to four, J join with a code, Q quits
 
 Last Stop B put the points away, G flare, F flashlight, T overdrive, Y roulette,
           E boxes (hold it to help a friend up), 1 2 3 choose an upgrade, H rifle away
+
+Battle    Space jumps out of the plane and then opens the parachute; A D steer, W faster, S slower
+royale    E takes what lies there; Esc then B opens the menu with the rules and your parachute,
+          and leaves again; Esc then N starts a new round
 
 Racing    the keys for driving; R back on the track, Enter race again after the finish,
           Esc then R leaves
@@ -63,11 +68,11 @@ In:   four people with strands of hair and their own recorded movements,
       a rifle, a pistol, a sniper rifle with a scope, a knife, claymores and fists,
       a shooting range beside the diner, twelve cars with their insides,
       a motorbike, a four-wheeler, a helicopter and a car that drives itself,
-      the zombie game Last Stop for one to four, up to four players with one 4-digit code,
+      the zombie game Last Stop and a battle royale for one to four, up to four players with one 4-digit code,
       a race track by day and night with up to seven computer drivers,
       driving on springs, the whole country with its coast, village, pier, lighthouse,
       woods and trails, grass that grows around you, sun, sky and clouds.
-Not:  mixing outfits, battle royale,
+Not:  mixing outfits,
       bowling, tennis and the arcade.
 
 

@@ -1,4 +1,5 @@
 #include "JadeCharacter.h"
+#include "JadeBattle.h"
 #include "JadeAnim.h"
 #include "JadeCar.h"
 #include "JadeCars.h"
@@ -251,6 +252,12 @@ FJadeState AJadeCharacter::Shown() const
 	const FRotator L = Look();
 	S.LookYaw = L.Yaw; S.LookPitch = FRotator::NormalizeAxis(L.Pitch);
 	if (Car) Car->Shown(S, bMate);
+	if (InSky())
+	{
+		const auto Byte = [](float V) { return static_cast<int8>(FMath::RoundToInt(FMath::Clamp(V, -1.f, 1.f) * 100.f)); };
+		S.Sky = static_cast<uint8>(Air2.Is); S.Speed = FVector3f(Air2.Speed);
+		S.Bend[0] = Byte(Air2.Turn); S.Bend[1] = Byte((Air2.Is == EJadeSky::Fall ? Air2.Dive : Air2.Go) - Air2.Slow); S.Bend[2] = Byte(Air2.Flare);
+	}
 	return S;
 }
 
@@ -308,12 +315,20 @@ void AJadeCharacter::Vanish() { if (AJadeCar* Was = Car) { GetOut(); if (Was->Ex
 void AJadeCharacter::Hurt(float Much, int32 By, const FVector& Shove)
 {
 	if (Down > 0.f || Much <= 0.f) return;
+	AJadeBattle* Battle = bGuest ? nullptr : AJadeBattle::Of(GetWorld());
+	if (Battle)
+	{
+		if ((Battle->Safe > 0.f && By >= 0) || Battle->Phase() != AJadeBattle::EPhase::Run) return;
+		if (By >= 0) { const float Held = FMath::Min(Shield, Much * .7f); Shield -= Held; Much -= Held; }
+		Battle->Felt(Much);
+	}
 	Life -= Much; Calm = 5.f; Sting = 1.f; Bloom = FMath::Min(1.6f, Bloom + .4f);
 	if (!bGuest && !Car && !Shove.IsNearlyZero()) LaunchCharacter(Shove.GetClampedToMaxSize(700.) + FVector(0., 0., 60.), true, false);
 	if (!bGuest) AJadeFx::Say2D(this, TEXT("Hurt"), .7f);
 	if (Life > 0.f) return;
 	Life = 0.f; Down = 3.2f;
 	if (Car) GetOut();
+	if (Battle) { Down = 1e9f; Reload = 0.f; Battle->Fell(By); return; }
 	if (AJadeLast* Game = AJadeLast::Of(GetWorld())) { Down = 1e9f; Reload = 0.f; Game->Fell(); return; }   // there somebody has to help
 	if (UJadeLink* Link = By >= 0 ? GetWorld()->GetSubsystem<UJadeLink>() : nullptr) Link->Tell(TEXT("down"), {}, By);
 }
@@ -330,7 +345,7 @@ void AJadeCharacter::Wounds(float Dt)
 {
 	Sting = FMath::Max(0.f, Sting - Dt * 2.2f);
 	Calm = FMath::Max(0.f, Calm - Dt);
-	const bool bGame = AJadeLast::Of(GetWorld()) != nullptr;
+	const bool bGame = AJadeLast::Of(GetWorld()) || AJadeBattle::Of(GetWorld());
 	if (bGame) {}                                                  // there it takes first aid
 	else if (!bGuest && Down > 0.f && (Down -= Dt) <= 0.f)
 	{
@@ -340,7 +355,7 @@ void AJadeCharacter::Wounds(float Dt)
 	}
 	else if (Down <= 0.f && Calm <= 0.f) Life = FMath::Min(100.f, Life + 30.f * Dt);
 	Lie = Ease(Lie, Down > 0.f ? 1.f : 0.f, Down > 0.f ? 7.f : 14.f, Dt);
-	if (!Car) GetMesh()->SetRelativeRotation(FQuat(FRotator(0.f, -90.f, 0.f)) * FQuat(FVector::XAxisVector, -Lie * 1.5f));
+	if (!Car && !InSky()) GetMesh()->SetRelativeRotation(FQuat(FRotator(0.f, -90.f, 0.f)) * FQuat(FVector::XAxisVector, -Lie * 1.5f));
 }
 
 // ---------------------------------------------------------------- how she moves
@@ -416,6 +431,7 @@ void AJadeCharacter::Animate(float Dt)
 	UJadeAnim* Anim = Cast<UJadeAnim>(GetMesh()->GetAnimInstance());
 	if (!Anim) return;
 	FJadePose P;
+	if (InSky()) { Soar(P); P.Sway = Sway; Anim->Pose = P; return; }
 	const auto Loop = [this](const TCHAR* Name, float Weight, FJadeLayers& To, bool bCycle) { const UAnimSequence* A = Clip(Name); if (!A || Weight < .002f) return; const float Long = FMath::Max(.01f, A->GetPlayLength()); To.Add({ A, Weight, bCycle ? Phase * Long : FMath::Fmod(Clock, Long) }); };
 
 	if (Car)
@@ -630,7 +646,7 @@ void AJadeCharacter::HeadOff(bool bOff)
 void AJadeCharacter::Tick(float Dt)
 {
 	Super::Tick(Dt);
-	if (bGuest) Follow(Dt);
+	if (bGuest) { Follow(Dt); Aloft(Dt); }
 	Wounds(Dt);
 	Swing(Dt);
 	if (Car)
@@ -648,6 +664,20 @@ void AJadeCharacter::Tick(float Dt)
 		Animate(Dt);
 		return;
 	}
+	if (InSky())
+	{
+		if (!bGuest) Flight(Dt);
+		if (InSky())
+		{
+			Clock += Dt; NearCar = nullptr; Move = 0.f;
+			const float Fast = FMath::Min(1.f, static_cast<float>(Speeding().Size()) / 4500.f);
+			Sway += (FVector2D(-.10 - .34 * Fast + .06 * Fast * FMath::Sin(Clock * 13.), .07 * Fast * FMath::Sin(Clock * 9.3)) - Sway) * (1. - FMath::Exp(-Dt * 9.));
+			HeadOff(false);
+			Animate(Dt);
+			Parts();
+			return;
+		}
+	}
 	if (!bGuest && !bDressing) Hands(Dt);
 	if (Car) return;
 	Legs(Dt);
@@ -662,7 +692,7 @@ void AJadeCharacter::Tick(float Dt)
 	}
 	HeadOff(Eyes() && !bDressing);
 	NearCar = nullptr;
-	if (bGuest || bDressing || Down > 0.f) return;
+	if (bGuest || bDressing || Down > 0.f || AJadeBattle::Of(GetWorld())) return;
 	double Best = 1e12;
 	for (TActorIterator<AJadeCar> It(GetWorld()); It; ++It) if (!It->Extra && It->Room() && It->Reaches(GetActorLocation())) { const double Far = FVector::DistSquared(It->GetActorLocation(), GetActorLocation()); if (Far < Best) { Best = Far; NearCar = *It; } }
 }
@@ -670,6 +700,8 @@ void AJadeCharacter::Tick(float Dt)
 void AJadeCharacter::CalcCamera(float Dt, FMinimalViewInfo& Out)
 {
 	if (FJadeOrbit::Apply(*this, Out)) return;
+	if (const AJadeBattle* Battle = AJadeBattle::Of(GetWorld())) if (const AJadeCharacter* Whom = Battle->Watching()) { WatchCamera(*Whom, Dt, Out); return; }
+	if (InSky()) { SkyCamera(Dt, Out); return; }
 	if (bDressing)
 	{
 		// in front of the wardrobe: all of her, a little to the right of the list

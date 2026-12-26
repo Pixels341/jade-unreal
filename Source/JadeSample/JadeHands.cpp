@@ -1,5 +1,6 @@
 // What the hands do: drawing and putting away, shooting, loading, the knife, bare fists and the claymore. Movements come from JadeAnim, numbers from JadeArms.h.
 #include "JadeCharacter.h"
+#include "JadeBattle.h"
 #include "JadeFx.h"
 #include "JadeGame.h"
 #include "JadeLast.h"
@@ -86,8 +87,9 @@ AJadeCharacter* AJadeCharacter::InFront(float Reach) const
 }
 
 /** Tells whoever was hit; their own computer takes it from there. */
-void AJadeCharacter::Strike(AJadeCharacter& Whom, float Much, const FVector& Way1, float Shove, bool bStrong)
+void AJadeCharacter::Strike(AJadeCharacter& Whom, float Much, const FVector& Way1, float Shove, bool bStrong, int32 How, const FVector& At)
 {
+	if (AJadeBattle* Battle = AJadeBattle::Of(GetWorld())) { Marked(bStrong); Battle->Hit(Whom, Much, Way1, How, bStrong, At.IsNearlyZero() ? Whom.GetActorLocation() + FVector(0., 0., 70.) : At); return; }
 	const bool bGame = AJadeLast::Of(GetWorld()) != nullptr;
 	Marked(bStrong);
 	if (UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>()) Link->Tell(TEXT("hit"), { Much * (bGame ? .12f : 1.f), static_cast<float>(Way1.X), static_cast<float>(Way1.Y), Shove }, Link->SeatOf(&Whom));
@@ -115,7 +117,7 @@ void AJadeCharacter::Land()
 	{
 		const FVector To = (Whom->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
 		const bool bBehind = bKnife && FVector::DotProduct(Whom->GetActorForwardVector(), To) > .45, bBig = Act == EJadeAct::Big;
-		Strike(*Whom, bKnife ? (bBehind ? 130.f : 55.f) : bBig ? 24.f : Act == EJadeAct::Left ? 11.f : 13.f, To, bKnife ? 0.f : bBig ? 4.2f : 1.8f, bBehind || bBig);
+		Strike(*Whom, bKnife ? (bBehind ? 130.f : 55.f) : bBig ? 24.f : Act == EJadeAct::Left ? 11.f : 13.f, To, bKnife ? 0.f : bBig ? 4.2f : 1.8f, bBehind || bBig, bKnife ? AJadeBattle::Knife : AJadeBattle::Fists);
 		if (bBehind) Tell(TEXT("From behind"));
 		if (AJadeFx* Fx = AJadeFx::Of(GetWorld()); Fx && bKnife) Fx->Impact(Whom->GetActorLocation() - To * 14. + FVector(0., 0., 35.), -To, true);
 		AJadeFx::Say(this, bKnife ? TEXT("Stab") : TEXT("Punch"), Whom->GetActorLocation(), bKnife || bBig ? .9f : .7f);
@@ -190,7 +192,8 @@ void AJadeCharacter::Weapons(APlayerController& PC, bool bTrigger, float Dt)
 	{
 		if (Arms.Mines > 0) { Reload = 0.f; Do(EJadeAct::Plant); } else { Tell(TEXT("No claymores left")); AJadeFx::Say2D(this, TEXT("Dry"), .4f); }
 	}
-	if (!Game && !NearCar && PC.WasInputKeyJustPressed(EKeys::E)) if (AJadeMine* M = AJadeMine::Near(*GetWorld(), GetActorLocation())) M->TakeBack(*this);
+	if (AJadeBattle* Battle = AJadeBattle::Of(GetWorld()); Battle && Battle->Reaches() >= 0 && (PC.WasInputKeyJustPressed(EKeys::E) || PC.WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left))) Battle->Take();
+	else if (!Game && !NearCar && PC.WasInputKeyJustPressed(EKeys::E)) if (AJadeMine* M = AJadeMine::Near(*GetWorld(), GetActorLocation())) M->TakeBack(*this);
 
 	const FJadeGun& G = Spec();
 	const bool bPressed = bTrigger && !bPulled;
@@ -266,7 +269,7 @@ void AJadeCharacter::Fire()
 	{
 		const double High1 = Hit.ImpactPoint.Z - Whom->GetActorLocation().Z;
 		const bool bHead = High1 > (Whom->Ducked() ? 34. : 54.);
-		Strike(*Whom, bHead ? G.Head : High1 < -22. ? G.Legs : G.Chest, Way3, 0.f, bHead);
+		Strike(*Whom, bHead ? G.Head : High1 < -22. ? G.Legs : G.Chest, Way3, 0.f, bHead, AJadeBattle::Shot, Hit.ImpactPoint);
 		if (Fx) Fx->Impact(Hit.ImpactPoint, -Way3, true);
 		AJadeFx::Say(this, TEXT("Hit_body"), Hit.ImpactPoint, .8f, 9000.f);
 		return;

@@ -1,0 +1,24 @@
+# the battle royale at night: does the valley stay bright in patches
+wait 3
+battle 5 1 1 9
+wait .4
+shot bn-1
+wait .5
+shot bn-2
+wait 1
+shot bn-3
+wait 2
+shot bn-4
+pace start
+wait 4
+pace night
+press Escape
+release Escape
+wait .5
+press B
+release B
+wait .5
+shot bn-5
+wait 1.5
+shot bn-6
+quit

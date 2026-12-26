@@ -1,0 +1,34 @@
+# the battle royale for two at night, the guest shoots (start it with -JadeCode=4826); the other one plays battle-guest2.txt
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 1
+press Escape
+release Escape
+wait .6
+press H
+release H
+wait 3
+press Escape
+release Escape
+meet
+wait 2
+battle 7 0 1 5
+wait 4
+shot bh2-1-plane
+wait 4
+press SpaceBar
+release SpaceBar
+wait 1
+press SpaceBar
+release SpaceBar
+wait 20
+battle?
+wait 14
+battle?
+shot bh2-2
+wait 8
+battle?
+other
+quit

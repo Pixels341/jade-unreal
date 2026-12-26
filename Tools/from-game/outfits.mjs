@@ -21,6 +21,23 @@ function picture(bytes, relief) {
 { const b = readFileSync(join(game, 'outfits/relief.bin')), n = b.readUInt32LE(0), head = JSON.parse(b.subarray(4, 4 + n)); for (const [k, [o, l]] of Object.entries(head)) picture(b.subarray(4 + n + o, 4 + n + o + l), 'relief_' + k); }
 
 const lighter = (idx, pos, nrm, uv, want, off) => { const n = pos.length / 3, wide = uv ? 5 : 3, extra = new Float32Array(n * wide); for (let i = 0; i < n; i++) { extra.set(nrm.subarray(i * 3, i * 3 + 3), i * wide); if (uv) extra.set(uv.subarray(i * 2, i * 2 + 2), i * wide + 3); } return Uint32Array.from(S.simplifyWithAttributes(idx, pos, 3, extra, wide, uv ? [.3, .3, .3, 1, 1] : [.3, .3, .3], null, Math.floor(want) * 3, off, ['LockBorder'])[0]); };
+/** Skin below cloth: well inside it goes, and near a hem or a collar it steps back, so that no raised arm comes through its sleeve. */
+const DEEP = [[/Arm$|^Arm_.*(shoulder|upper)/, .013], [/ForeArm$|^Arm_.*(fore|elbow)/, .008], [/Shoulder$/, .010], [/Spine/, .010], [/Hips$|_hip_/, .007], [/UpLeg$/, .010], [/(Left|Right)Leg$|knee/, .008]];
+function tuck(skins, cloths, nodes, legs) {
+  const CELL = .03, key = (x, y, z) => ((x + 512) * 1024 + y + 512) * 1024 + z + 512, cell = (v) => Math.floor(v / CELL), sown = new Map(), put = (map, x, y, z) => { const k = key(cell(x), cell(y), cell(z)); map.has(k) ? map.get(k).push(x, y, z) : map.set(k, [x, y, z]); };
+  for (const { pos, idx } of cloths) for (let i = 0; i < idx.length; i += 3) { const [a, b, c] = [0, 1, 2].map((k) => idx[i + k] * 3), long = Math.max(...[[a, b], [b, c], [c, a]].map(([p, q]) => Math.hypot(pos[p] - pos[q], pos[p + 1] - pos[q + 1], pos[p + 2] - pos[q + 2]))), n = Math.max(1, Math.ceil(long / .005)); for (let u = 0; u <= n; u++) for (let v = 0; v <= n - u; v++) { const p = u / n, q = v / n, r = 1 - p - q; put(sown, r * pos[a] + p * pos[b] + q * pos[c], r * pos[a + 1] + p * pos[b + 1] + q * pos[c + 1], r * pos[a + 2] + p * pos[b + 2] + q * pos[c + 2]); } }
+  const near = (map, x, y, z, reach, use) => { const s = Math.ceil(reach / CELL), [cx, cy, cz] = [cell(x), cell(y), cell(z)]; for (let i = -s; i <= s; i++) for (let j = -s; j <= s; j++) for (let k = -s; k <= s; k++) { const l = map.get(key(cx + i, cy + j, cz + k)); if (l) for (let m = 0; m < l.length; m += 3) if (use(l[m] - x, l[m + 1] - y, l[m + 2] - z)) return true; } return false; };
+  const bare = new Map(), under = skins.map(({ pos, nrm }) => { const n = pos.length / 3, u = new Uint8Array(n); for (let i = 0; i < n; i++) { const [x, y, z] = pos.subarray(3 * i, 3 * i + 3), [a, b, c] = nrm.subarray(3 * i, 3 * i + 3); u[i] = +near(sown, x, y, z, .045, (dx, dy, dz) => { const out = dx * a + dy * b + dz * c, d = Math.hypot(dx, dy, dz); return d < .045 && (out > .88 * d || (d < .009 && out > -.009)); }); if (!u[i]) put(bare, x, y, z); } return u; });
+  let gone = 0; const deep = nodes.map((n) => { let d = 0; for (const [r, v] of DEEP) if (r.test(n.name) && !(legs && /Leg|Hips|hip/.test(n.name))) d = v; return d; });
+  skins.forEach((q, w) => {
+    const n = q.pos.length / 3, u = under[w], edge = new Float32Array(n); for (let i = 0; i < n; i++) if (u[i]) { let best = .06; near(bare, q.pos[3 * i], q.pos[3 * i + 1], q.pos[3 * i + 2], .06, (dx, dy, dz) => { best = Math.min(best, Math.hypot(dx, dy, dz)); return false; }); edge[i] = best; }
+    const hold = (i) => { let d = 0, s = 0; for (let c = 0; c < 4; c++) { const v = deep[q.joints[4 * i + c]]; d += v * q.weights[4 * i + c]; s += v > 0 ? q.weights[4 * i + c] : 0; } return [d, s]; }, pos = Float32Array.from(q.pos), lost = new Uint8Array(n);
+    for (let i = 0; i < n; i++) if (u[i]) { const [d, s] = hold(i), t = d * ease(.001, .018, edge[i]); for (let c = 0; c < 3; c++) pos[3 * i + c] -= q.nrm[3 * i + c] * t; lost[i] = +(edge[i] > .032 && s > .6); }
+    const keep = []; for (let i = 0; i < q.idx.length; i += 3) if (lost[q.idx[i]] && lost[q.idx[i + 1]] && lost[q.idx[i + 2]]) gone++; else keep.push(q.idx[i], q.idx[i + 1], q.idx[i + 2]);
+    q.pos = pos; if (keep.length < q.idx.length) { const s = squeeze(Uint32Array.from(keep), n, { pos: [pos, 3], nrm: [q.nrm, 3], uv: [q.uv, 2], col: [q.col, 4], joints: [q.joints, 4], weights: [q.weights, 4] }); Object.assign(q, s); }
+  });
+  return gone;
+}
 for (const [id, [NAME, FILE]] of Object.entries(WHO)) {
   const ids = OUTFITS[id].filter((o) => !only.length || only.includes(id + '-' + o.id)); if (!ids.length) continue;
   const r = new Reader(join(game, FILE)), J = r.j, skin = J.skins[0], parent = new Map(); J.nodes.forEach((n, i) => (n.children ?? []).forEach((c) => parent.set(c, i))); const world = (i) => (parent.has(i) ? mul(world(parent.get(i)), local(J.nodes[i])) : local(J.nodes[i])), called = (m, i) => id + '_' + (m.name ?? (i === 0 ? 'body' : 'm' + i)).replace(/\W+/g, '_');
@@ -46,7 +63,7 @@ for (const [id, [NAME, FILE]] of Object.entries(WHO)) {
     prims.forEach((e, i) => {
       if (!gone.has(e.p.material) || /lid shade/.test(e.m.name)) return; const a = read(e), runs = cut[i]; let { idx } = a; const all = idx.length / 3; if (runs) { let n = 0; for (let k = 1; k < runs.length; k += 2) n += runs[k]; const b = new Uint32Array(n * 3); n = 0; for (let k = 0; k < runs.length; k += 2) { b.set(idx.subarray(runs[k] * 3, (runs[k] + runs[k + 1]) * 3), n); n += runs[k + 1] * 3; } idx = b; } if (!idx.length) return;
       const s = squeeze(idx, a.pos.length / 3, { pos: [a.pos, 3], nrm: [a.nrm, 3], uv: [a.uv, 2], col: [a.col, 4], joints: [a.joints, 4], weights: [a.weights, 4] }), part = Math.min(1, 300000 / all), want = Math.max(3000, s.idx.length / 3 * part); let q = s; if (s.idx.length / 3 > want * 1.1) q = squeeze(lighter(s.idx, s.pos, s.nrm, s.uv, want, .02), s.count, { pos: [s.pos, 3], nrm: [s.nrm, 3], uv: [s.uv, 2], col: [s.col, 4], joints: [s.joints, 4], weights: [s.weights, 4] });
-      made.push(w.primitive({ ...q, mat: called(e.m, e.p.material) })); tri += q.idx.length / 3;
+      made.push({ ...q, mat: called(e.m, e.p.material), bare: true }); tri += q.idx.length / 3;
     });
     const bare = tri;
     // ---- the garments
@@ -59,16 +76,17 @@ for (const [id, [NAME, FILE]] of Object.entries(WHO)) {
       let uv = null, col = null; if (p.attributes.uv) uv = Float32Array.from(p.attributes.uv.array, (x, i) => (i % 2 ? 1 - x / 65535 : x / 65535)); if (p.attributes.color) { const c = p.attributes.color, s = c.itemSize; col = new Uint16Array(4 * n).fill(65535); for (let i = 0; i < n; i++) for (let q = 0; q < 3; q++) col[4 * i + q] = c.array[s * i + q]; }
       const mat = `o_${id}_${spec.id}_${k}_${p.name}`, map = p.picture ? picture(p.picture) : null, idx = Uint32Array.from(p.index.array), before = idx.length / 3, want = before < 4000 ? before : Math.max(4000, before * (map ? .5 : .28)), q = squeeze(before > want ? lighter(idx, pos, nrm, uv, want, .004) : idx, n, { pos: [free ? floor(pos) : pos, 3], nrm: [nrm, 3], uv: [uv, 2], col: [col, 4], joints: [joints, 4], weights: [weights, 4] });
       looks[mat] = { type: p.name === 'skin' || p.name === 'arm' || p.skin ? 'skin' : 'cloth', face: true, metal: 0, color: [1, 1, 1], rough: p.rough, alpha: 1, map, mix: map ? map + '_mr' : null, normal: p.relief ? 'o_relief_' + p.relief : null, normalScale: 1, two: true, painted: !map, tile: p.scale ? +(1 / (p.scale * .030)).toFixed(2) : 0, weave: 1 - p.hide, loose: { hoodie: 1, tee: .8, vest: .5, sleeve: .5, jeans: .5, cargo: .8, slim: .2, tied: 1, skirt: 0 }[p.name] ?? 0 };
-      tri += q.idx.length / 3; if (p.bag) entry.bag.push(mat); if (free) hung.push({ ...q, mat, look: looks[mat] }); else made.push(w.primitive({ ...q, mat, look: looks[mat] }));
+      tri += q.idx.length / 3; if (p.bag) entry.bag.push(mat); if (free) hung.push({ ...q, mat, look: looks[mat] }); else made.push({ ...q, mat, look: looks[mat], bare: looks[mat].type === 'skin' });
     });
-    let mb = finish(w, `${NAME}_${spec.id}`, made, join(out, 'outfits', key + '.glb'));
+    const below = tuck(made.filter((q) => q.bare), made.filter((q) => !q.bare), nodes, !!skirt);
+    let mb = finish(w, `${NAME}_${spec.id}`, made.filter((q) => q.idx.length).map(({ bare: _, ...q }) => w.primitive(q)), join(out, 'outfits', key + '.glb'));
     // ---- the skirt and what is tied over it
     if (hung.length) {
       const g = skirt.grid, n = g.rows * g.cols, hang = floor(g.at), v = new Writer(), round = (a, k = 5) => Array.from(a, (x) => +x.toFixed(k)); entry.skirt = true; v.j.nodes = [{ name: 'Root', children: Array.from({ length: n }, (_, i) => i + 1) }, ...Array.from({ length: n }, (_, i) => ({ name: 'N' + i, translation: Array.from(hang.subarray(3 * i, 3 * i + 3)) }))]; v.j.scenes[0].nodes = [0];
       const back = new Float32Array(16 * (n + 1)); for (let i = 0; i <= n; i++) back.set([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...(i ? hang.subarray(3 * i - 3, 3 * i) : [0, 0, 0]).map((x) => -x), 1], 16 * i); v.j.skins = [{ joints: Array.from({ length: n + 1 }, (_, k) => k), skeleton: 0, inverseBindMatrices: v.accessor(back, 'MAT4') }]; mb += finish(v, `${NAME}_${spec.id}_skirt`, hung.map((q) => v.primitive(q)), join(out, 'outfits', key + '-skirt.glb'));
       const name = (k) => nodes[bone(k)].name; writeFileSync(join(out, 'skirts', `${NAME}_${spec.id}.json`), JSON.stringify({ rows: g.rows, cols: g.cols, kind: g.kind, hold: g.hold, leg: g.leg, boot: (g.boot ?? 0) * size, size, from: round(stand.slice(12, 15)), at: round(hang), wide: round(Array.from(g.wide, (x) => x * size)), joints: g.joints.map(name), joint: Array.from(g.joint), weight: Array.from(g.weight), legs: [['LeftUpLeg', 'LeftLeg', 'LeftFoot'], ['RightUpLeg', 'RightLeg', 'RightFoot']].map((l) => l.map((k) => name(g.names[k]))), hips: name(g.names.Hips) }));
     }
-    console.log(key, 'body', Math.round(bare), 'garments', Math.round(tri - bare), (mb / 1e6).toFixed(1) + ' MB', entry.hide.join(' '), entry.skirt ? 'skirt' : '');
+    console.log(key, 'body', Math.round(bare), 'garments', Math.round(tri - bare), 'hidden', below, (mb / 1e6).toFixed(1) + ' MB', entry.hide.join(' '), entry.skirt ? 'skirt' : '');
   }
 }
 if (!only.length) writeFileSync(join(out, 'outfits.json'), JSON.stringify({ looks, pictures, list }, null, 1));

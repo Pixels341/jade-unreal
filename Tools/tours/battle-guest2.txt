@@ -1,0 +1,99 @@
+# joins the game of battle-host2.txt, finds a rifle and shoots
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 9
+press Escape
+release Escape
+wait .6
+press Two
+release Two
+wait .4
+press J
+release J
+wait .4
+press Four
+release Four
+wait .2
+press Eight
+release Eight
+wait .2
+press Two
+release Two
+wait .2
+press Six
+release Six
+wait .2
+press Escape
+release Escape
+meet
+wait 11
+press SpaceBar
+release SpaceBar
+wait 1
+press SpaceBar
+release SpaceBar
+wait 11
+loot 0
+wait 1.5
+shot bg2-1-find
+press E
+release E
+wait 1.5
+hands
+shot bg2-2-took
+foe 700
+wait .8
+press RightMouseButton
+wait .5
+foe 0
+press LeftMouseButton
+wait .3
+foe 0
+wait .3
+foe 0
+wait .3
+foe 0
+wait .3
+foe 0
+wait .3
+release LeftMouseButton
+shot bg2-3-shoot0
+foe 600
+wait .5
+foe 0
+press LeftMouseButton
+wait .3
+foe 0
+wait .3
+foe 0
+wait .3
+foe 0
+wait .3
+foe 0
+wait .3
+release LeftMouseButton
+shot bg2-3-shoot1
+foe 600
+wait .5
+foe 0
+press LeftMouseButton
+wait .3
+foe 0
+wait .3
+foe 0
+wait .3
+foe 0
+wait .3
+foe 0
+wait .3
+release LeftMouseButton
+shot bg2-3-shoot2
+foe 600
+wait .5
+release RightMouseButton
+battle?
+hands
+wait 4
+quit

@@ -179,7 +179,7 @@ class Sheet:
         return self.m
 
 
-WHITE, BUMP, PLAIN = '/Engine/EngineResources/WhiteSquareTexture', '/Engine/EngineMaterials/DefaultNormal', GAME + '/Pictures/T_plain'
+WHITE, BUMP, PLAIN = '/Engine/EngineResources/WhiteSquareTexture', '/Engine/EngineMaterials/FlatNormal', GAME + '/Pictures/T_plain'
 # Painted: 0 not at all, 1 on the corners in bytes, 2 on the corners in fine steps, which Unreal leaves as they are
 PAINTED = 'float3 c = Color.rgb * Map.rgb; float3 v = Painted > 1.5 ? Vertex.rgb : pow(max(Vertex.rgb, 0.0), 2.2); return c * lerp(float3(1, 1, 1), v, saturate(Painted));'
 # nothing real throws back more light than white paint: above half of the limit the color comes near to it slowly
@@ -692,8 +692,8 @@ def level(land, meshes):
     water.set_actor_scale3d(V(156, 156, 1)); water.set_actor_label('Lake')
     water.static_mesh_component.set_material(0, eas.load_asset(GAME + '/Materials/M_Water')); water.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     # the sea in the west
-    sea = actors.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), V(-292000, 0, -150))
-    sea.set_actor_scale3d(V(4540, 9000, 1)); sea.set_actor_label('Sea')
+    sea = actors.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), V(-2065000, 0, -150))   # out to the horizon, also for whoever falls from a plane
+    sea.set_actor_scale3d(V(40000, 60000, 1)); sea.set_actor_label('Sea')
     sea.static_mesh_component.set_material(0, eas.load_asset(GAME + '/Materials/M_Water')); sea.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     for w in (water, sea): put(w.static_mesh_component, affect_distance_field_lighting=False, affect_dynamic_indirect_lighting=False, cast_shadow=False)   # else the water mirrors itself: a dark square around the camera
     # sun, sky, clouds and air

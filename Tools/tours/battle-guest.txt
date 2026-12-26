@@ -1,0 +1,56 @@
+# joins the game of battle-host.txt
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 9
+press Escape
+release Escape
+wait .6
+press Two
+release Two
+wait .4
+press J
+release J
+wait .4
+press Four
+release Four
+wait .2
+press Eight
+release Eight
+wait .2
+press Two
+release Two
+wait .2
+press Six
+release Six
+wait .2
+press Escape
+release Escape
+meet
+wait 7
+shot bg-1-plane
+battle?
+wait 5
+press SpaceBar
+release SpaceBar
+wait 1.2
+shot bg-2-fall
+press SpaceBar
+release SpaceBar
+wait 3
+shot bg-3-hang
+battle?
+wait 18
+shot bg-4-down
+battle?
+other
+wait 22
+battle?
+shot bg-5-late
+wait 14
+battle?
+shot bg-6-end
+wait 8
+battle?
+quit

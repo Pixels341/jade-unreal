@@ -1,14 +1,17 @@
 // Jade on foot: walking, sprinting, crouching, jumping, the rifle, and the camera over her shoulder or through her eyes.
 #pragma once
 #include "CoreMinimal.h"
+#include "Components/CapsuleComponent.h"
 #include "GameFramework/Character.h"
 #include "JadeArms.h"
 #include "JadeLink.h"
 #include "JadeMoves.h"
+#include "JadeSail.h"
 #include "JadeStride.h"
 #include "JadeCharacter.generated.h"
 
 class AJadeCar;
+class UAudioComponent;
 class UJadeSkirt;
 class USkeletalMeshComponent;
 class UAnimSequence;
@@ -16,6 +19,17 @@ class UMaterialInterface;
 class UPointLightComponent;
 class USoundBase;
 class UStaticMeshComponent;
+
+/** In the air (JadeFlight.cpp): waiting in the plane, falling, hanging under the parachute. */
+enum class EJadeSky : uint8 { None, Plane, Fall, Hang };
+struct FJadeSky
+{
+	EJadeSky Is = EJadeSky::None;
+	FVector Speed = FVector::ZeroVector;
+	float Since = 0.f, Open = 0.f, Turn = 0.f, Go = 0.f, Slow = 0.f, Dive = 0.f, Flare = 0.f, Roll = 0.f, Pitch = 0.f, High = 60000.f, NextSmoke = 0.f;
+	bool bAsks = false;                                   // the player wants out
+	TWeakObjectPtr<AActor> Carrier;
+};
 
 UCLASS()
 class JADESAMPLE_API AJadeCharacter : public ACharacter
@@ -77,7 +91,25 @@ public:
 	bool Scoped() const;
 	float ScopePower() const { return Power; }
 	/** Whoever is hit by this one here. Way: where to, Shove: metres per second. */
-	void Strike(AJadeCharacter& Whom, float Much, const FVector& Way1, float Shove, bool bStrong);
+	void Strike(AJadeCharacter& Whom, float Much, const FVector& Way1, float Shove, bool bStrong, int32 How = 0, const FVector& At = FVector::ZeroVector);
+	void Load(EJadeGun Which, int32 Many) { Rounds[static_cast<int32>(Which)] = Many; }
+	FVector Feet() const { return GetActorLocation() - FVector(0., 0., GetCapsuleComponent()->GetScaledCapsuleHalfHeight()); }
+	FVector Moving() const { return Speeding(); }
+	uint8 ShotsSeen() const { return bGuest ? Theirs.Shots : Fired; }
+
+	// in the air
+	void Board(AActor* Carrier);
+	void Jump2(const FVector& At, const FVector& Speed, float Yaw);
+	void Unfold();
+	void Touch();
+	/** The parachute as it will look, high above everything, while its owner designs it. */
+	void ShowSail(bool bOn);
+	bool InSky() const { return Air2.Is != EJadeSky::None; }
+	FJadeSky Air2;
+	FJadeDesign Design;
+	FVector Dry = FVector::ZeroVector;                    // where the wind blows to over the water
+	float Shield = 0.f;
+	bool bWasUp = false;
 	/** One of the claymores went off. */
 	void MineGone();
 	void Tell(const TCHAR* What, float Seconds = 1.6f);
@@ -130,20 +162,25 @@ private:
 	FQuat SeatTurn = FQuat::Identity;
 	float Fov = 74.f, Distance = 155.f, Side = 40.f, High = 5.f;
 
+	UPROPERTY() TObjectPtr<AJadeSail> Sail;
+	UPROPERTY() TObjectPtr<UAudioComponent> Wind;
+	bool bShowing = false;
+	FVector ShowFrom = FVector::ZeroVector;
+	float WatchYaw = 0.f;
 	FJadeState Theirs;
 	float Age = 0.f, Life = 100.f, Calm = 0.f, Down = 0.f, Sting = 0.f, Lie = 0.f;
 	uint8 Fired = 0;
 	bool bMate = false;
 
 	FRotator Look() const;
-	FVector Speeding() const { return bGuest ? FVector(Theirs.Speed) : GetVelocity(); }
+	FVector Speeding() const { return bGuest ? FVector(Theirs.Speed) : Air2.Is != EJadeSky::None ? Air2.Speed : GetVelocity(); }
 	bool Flying() const;
 	void Follow(float Dt);
 	void Flare();
 	void SitIn(AJadeCar* Which, bool bAsMate);
 	void Wounds(float Dt);
 	const JadeMoves::FBody& Me() const { return JadeMoves::Bodies[FMath::Max(Who, 0)]; }
-	bool Eyes() const { return View == 2 && !Lying(); }            // lying on the ground there is nothing to see through them
+	bool Eyes() const { return View == 2 && !Lying() && Air2.Is == EJadeSky::None; }            // lying on the ground there is nothing to see through them
 	void HeadOff(bool bOff);
 	void Swing(float Dt);
 	void Pieces(USkinnedMeshComponent* Of, const FString& Which, bool bShow) const;
@@ -162,6 +199,12 @@ private:
 	float LoadTime() const;
 	AJadeCharacter* InFront(float Reach) const;
 	void Animate(float Dt);
+	void Flight(float Dt);
+	void Aloft(float Dt);
+	void Sails(float Dt);
+	void Soar(struct FJadePose& P) const;
+	void SkyCamera(float Dt, FMinimalViewInfo& Out);
+	void WatchCamera(const AJadeCharacter& Whom, float Dt, FMinimalViewInfo& Out);
 	void Step(bool bLeft);
 	const UAnimSequence* Clip(const TCHAR* Name) const;
 };

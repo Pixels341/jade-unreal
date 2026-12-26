@@ -5,6 +5,9 @@
 #include "JadeLink.h"
 #include "JadeLast.h"
 #include "JadeRace.h"
+#include "JadeBattle.h"
+#include "JadeBot.h"
+#include "JadeLoot.h"
 #include "JadeCars.h"
 #include "Camera/CameraTypes.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -125,6 +128,41 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 	else if (Verb == TEXT("auto")) { if (AJadeRace* Race = AJadeRace::Of(GetWorld())) Race->bAuto = Number(1, 1.f) > 0.f; }
 	else if (Verb == TEXT("ride") && W.Num() > 1) { for (int32 I = 0; I < JadeCars::All().Num(); ++I) if (W[1] == JadeCars::All()[I].Id) AJadeRace::Choose(I); }
 	else if (Verb == TEXT("race?")) { if (const AJadeRace* Race = AJadeRace::Of(GetWorld())) Note(Race->Note()); else Note(TEXT("no race")); }
+	else if (Verb == TEXT("battle")) { FJadeFight R; R.Crew = FMath::RoundToInt(Number(1, 9.f)); R.Level = FMath::RoundToInt(Number(2, 1.f)); R.bNight = Number(3) > 0.f; R.Seed = FMath::RoundToInt(Number(4, 7.f)); AJadeBattle::Open(*GetWorld(), R); }
+	else if (Verb == TEXT("battle?")) { if (const AJadeBattle* B = AJadeBattle::Of(GetWorld())) Note(B->Note()); else Note(TEXT("no battle")); }
+	else if (Verb == TEXT("loot"))       // to the nearest thing of a kind (0 rifle, 1 pistol, 2 rounds, 3 medkit, 4 claymore, 5 armor, 6 crate, 7 sniper rifle)
+	{
+		AJadeBattle* B = AJadeBattle::Of(GetWorld());
+		if (!B || !Jade || !B->Things()) { Note(TEXT("no battle")); return; }
+		const AJadeLoot::FItem* Best = nullptr;
+		for (const AJadeLoot::FItem& It : B->Things()->All) if (!It.bGone && It.Kind == FMath::RoundToInt(Number(1)) && (!Best || FVector::DistSquared(It.At, Jade->GetActorLocation()) < FVector::DistSquared(Best->At, Jade->GetActorLocation()))) Best = &It;
+		if (!Best) { Note(TEXT("nothing of that kind")); return; }
+		if (Jade->InSky()) Jade->Touch();
+		Jade->SetActorLocation(Best->At + FVector(-90., 0., 100.), false, nullptr, ETeleportType::TeleportPhysics);
+		if (PC) PC->SetControlRotation(FRotator(-14.f, 0.f, 0.f));
+	}
+	else if (Verb == TEXT("foe"))        // some metres away from the nearest opponent, looking at them
+	{
+		AJadeBattle* B = AJadeBattle::Of(GetWorld());
+		if (!B || !Jade) { Note(TEXT("no battle")); return; }
+		TOptional<FVector> Best;                             // where they stand; a guest only knows their bodies
+		for (const AJadeBattle::FOne& O : B->All) if (O.Id >= 10 && O.bAlive && (O.Bot || O.Body.IsValid()))
+		{
+			const FVector Feet = O.Bot ? O.Bot->Pos : O.Body->GetActorLocation() - FVector(0., 0., 88.);
+			if (!Best || FVector::DistSquared(Feet, Jade->GetActorLocation()) < FVector::DistSquared(*Best, Jade->GetActorLocation())) Best = Feet;
+		}
+		if (!Best) { Note(TEXT("nobody left")); return; }
+		const float Far = Number(1, 800.f);
+		if (Far > 0.f) { if (Jade->InSky()) Jade->Touch(); Jade->SetActorLocation(*Best + FVector(-Far, 0., 130.), false, nullptr, ETeleportType::TeleportPhysics); }
+		if (!PC) return;
+		FVector From; FRotator Turned;                       // the shot goes where the camera looks, not where the body stands
+		PC->GetPlayerViewPoint(From, Turned);
+		if (Far > 0.f) From = Jade->GetActorLocation() + FVector(0., 0., 70.);
+		PC->SetControlRotation((*Best + FVector(0., 0., 115.) - From).Rotation());
+	}
+	else if (Verb == TEXT("skip")) { if (AJadeBattle* B = AJadeBattle::Of(GetWorld())) B->Quick(Number(1)); }
+	else if (Verb == TEXT("sail") && W.Num() > 6) { if (AJadeCharacter* Me = Jade) { FJadeDesign D; D.Shape = FMath::RoundToInt(Number(1)); D.Pattern = FMath::RoundToInt(Number(2)); D.A = FMath::RoundToInt(Number(3)); D.B = FMath::RoundToInt(Number(4)); D.C = FMath::RoundToInt(Number(5)); D.Smoke = FMath::RoundToInt(Number(6)); D.Clean(); Me->Design = D; Me->ShowSail(true); } }
+	else if (Verb == TEXT("furl")) { if (AJadeCharacter* Me = Jade) Me->ShowSail(false); }
 	else if (Verb == TEXT("exec") && PC) PC->ConsoleCommand(Line.Mid(5));
 	else if (Verb == TEXT("quit")) UKismetSystemLibrary::QuitGame(this, PC, EQuitPreference::Quit, false);
 }

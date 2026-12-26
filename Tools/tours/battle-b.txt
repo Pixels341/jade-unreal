@@ -1,0 +1,99 @@
+# the battle royale on the ground: finding, taking, shooting, knife, being hit, watching the others, the end
+wait 3
+sail 0 9 6 3 10 7
+wait 1.2
+shot bb-01-smoke
+furl
+wait .4
+battle 9 0 0 7
+wait 9
+press SpaceBar
+release SpaceBar
+wait 1
+press SpaceBar
+release SpaceBar
+wait 3
+shot bb-02-hang
+loot 0
+wait 1.5
+shot bb-03-rifle
+press E
+release E
+wait 1.5
+hands
+shot bb-04-took
+loot 5
+wait 1.2
+press E
+release E
+wait .4
+shot bb-05-armor
+loot 6
+wait 1.2
+shot bb-06-crate
+press E
+release E
+wait 1
+shot bb-07-open
+hands
+foe 900
+wait .8
+foe 0
+shot bb-08-foe
+press RightMouseButton
+wait .5
+foe 0
+press LeftMouseButton
+wait .3
+shot bb-09-shoot
+foe 0
+wait .3
+foe 0
+wait .3
+foe 0
+wait .3
+shot bb-10-shoot2
+foe 0
+wait .4
+foe 0
+wait .4
+release LeftMouseButton
+release RightMouseButton
+shot bb-11-after
+battle?
+pace start
+press R
+release R
+wait 6
+pace fight
+shot bb-12-later
+battle?
+skip 95
+wait 9
+shot bb-13-zone
+orbit 200 -8 900 60 70
+shot bb-14-wall
+orbit
+battle?
+hurt 200
+wait 1
+shot bb-15-down
+wait 4
+shot bb-16-watch
+battle?
+press A
+release A
+wait 2
+shot bb-17-watch2
+skip 260
+wait 16
+shot bb-18-end
+battle?
+wait 6
+shot bb-19-list
+press Enter
+release Enter
+wait 4
+battle?
+shot bb-20-again
+quit

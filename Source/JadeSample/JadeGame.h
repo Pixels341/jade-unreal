@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/HUD.h"
+#include "JadeBattle.h"
 #include "JadeRace.h"
 #include "JadeGame.generated.h"
 
@@ -26,7 +27,7 @@ public:
 	/** The graphics card is still being made ready; on the very first start this takes minutes. */
 	bool Busy() const { return bBusy; }
 	/** The menu is open. With two players the game goes on behind it. */
-	bool Menu() const { return bPaused || bDress; }
+	bool Menu() const { return bPaused || bDress || bFight; }
 private:
 	float Told = 0.f, Waited = 0.f, Calm = 0.f, Bar = 0.f;
 	uint32 Most = 0;
@@ -36,6 +37,10 @@ private:
 	void LastMenu(float W, float H, float K);
 	void Race(AJadeRace& Game, float W, float H, float K);
 	void RaceMenu(float W, float H, float K);
+	void Fight(AJadeBattle& Game, float W, float H, float K);
+	void FightMenu(class AJadeCharacter& Me, float W, float H, float K);
+	FJadeFight Brawl;
+	bool bFight = false;
 	FJadeRules Rules;
 	int32 Row = 0, Soon = 0;                               // the line of the menu, and how many pictures until the track is made ready
 	bool bRace = false;
