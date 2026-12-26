@@ -1,6 +1,6 @@
 // node guns.mjs : the weapons, the claymore and what lies about in a battle, from the browser game's own models. What moves (slide, bolt, magazine) becomes a model of its own.
 // Writes Import/models/gun/*.glb, Import/guns.json and, once the movements are recorded (bake.mjs, set arms), Source/JadeSample/JadeMagazine.h: where the magazine is while somebody loads.
-import { createHash } from 'node:crypto'; import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'; import { join, resolve } from 'node:path';
+import { createHash } from 'node:crypto'; import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'; import { join, resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
 import { Reader, local, mul, still, turned } from './glb.mjs';
 const here = import.meta.dirname, out = resolve(here, '../../Import'), game = resolve(here, '../../../JadeWalk'), dir = join(out, 'models/gun'), ext = { 'image/png': 'png', 'image/jpeg': 'jpg' }, looks = {}, pictures = {}, r5 = (x) => +x.toFixed(5);
 mkdirSync(dir, { recursive: true }); for (const f of readdirSync(dir)) unlinkSync(join(dir, f)); for (const f of readdirSync(join(out, 'textures'))) if (/^gun_/.test(f)) unlinkSync(join(out, 'textures', f));
@@ -22,6 +22,15 @@ for (const [name, parts] of Object.entries(MODELS)) { const l = parts.flatMap((p
   still(join(dir, 'Tin.glb'), 'Tin', Object.entries(boxes).map(([mat, l]) => { const b = box(l); return { mat, pos: Float32Array.from(b.pos), nrm: Float32Array.from(b.nrm), uv: Float32Array.from(b.uv), col: null, idx: Uint32Array.from(b.idx) }; })); all.push('Tin');
   const paint = (color, rough, metal) => ({ type: 'model', color, rough, metal, alpha: 1, clear: false, glow: null, coat: 0, coatRough: 0, map: null, normal: null, normalScale: 1, two: false, painted: false }); Object.assign(looks, { gun_tin: paint([.0723, .0887, .0395], .62, .35), gun_tin_dark: paint([.0168, .0194, .0130], .5, .6), gun_tin_band: paint([.55, .42, .09], .6, .1) }); }
 for (const i of used) looks[names[i]] = look(i);
+// ---- two rackets and the ball for the tennis court, made by the same lines as in the browser game. Their two pictures came with the country (land.mjs)
+{
+  const blank = () => new Proxy({}, { get: () => () => ({ addColorStop() {} }), set: () => true }); globalThis.document ??= { createElement: () => ({ width: 0, height: 0, getContext: blank }) };
+  const { racket, ball } = await import(pathToFileURL(join(game, 'src/tennis/racket.js')).href), plain = { type: 'model', color: [1, 1, 1], alpha: 1, coat: 0, coatRough: 0, normal: null, normalScale: 1 };
+  Object.assign(looks, { gun_racket: { ...plain, rough: .34, metal: .08, clear: false, glow: null, map: null, two: false, painted: true }, gun_strings: { ...plain, rough: .5, metal: 0, clear: true, glow: null, map: 'P_Strings', two: true, painted: false }, gun_felt: { ...plain, rough: .92, metal: 0, clear: false, glow: [.17, .22, .007], map: 'P_Tennis_ball', two: false, painted: false } });
+  const part = (g, mat) => { const a = g.attributes, n = a.position.count, col = a.color ? new Uint8Array(n * 4).fill(255) : null; if (col) for (let i = 0; i < n; i++) for (let q = 0; q < 3; q++) col[i * 4 + q] = Math.round(a.color.getComponent(i, q) * 255); return { mat, pos: Float32Array.from(a.position.array), nrm: Float32Array.from(a.normal.array), uv: Float32Array.from(a.uv.array, (x, i) => (i % 2 ? 1 - x : x)), col, idx: g.index ? Uint32Array.from(g.index.array) : Uint32Array.from({ length: n }, (_, i) => i) }; };
+  for (const k of [0, 1]) { const [body, face] = racket(k).children; still(join(dir, 'Racket_' + k + '.glb'), 'Racket_' + k, [part(body.geometry, 'gun_racket'), part(face.geometry, 'gun_strings')]); all.push('Racket_' + k); }
+  still(join(dir, 'Tennis_ball.glb'), 'Tennis_ball', [part(ball(.040).geometry, 'gun_felt')]); all.push('Tennis_ball'); console.log('rackets and ball');
+}
 writeFileSync(join(out, 'guns.json'), JSON.stringify({ looks, pictures, models: all }, null, 1));
 // ---- the magazine: seen, and how far it is from its place, in the gun's frame (left, forward, up), centimetres
 const f = join(out, 'moves/arms.json'); if (existsSync(f)) {

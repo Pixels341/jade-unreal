@@ -1,0 +1,39 @@
+# two players: this one asks
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 1
+press Escape
+release Escape
+wait .6
+press H
+release H
+wait 3
+press Escape
+release Escape
+meet
+wait 4
+ask 0
+wait 1
+shot th-01-wait
+wait 6
+tennis?
+shot th-02
+rally 1
+wait 6
+tennis?
+shot th-03
+wait 6
+tennis?
+shot th-04
+wait 8
+tennis?
+wait 8
+tennis?
+shot th-05
+other
+wait 10
+tennis?
+wait 10
+quit

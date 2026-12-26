@@ -35,7 +35,7 @@ On foot   W A S D walk, Shift sprint, Space jump, C or Ctrl crouch
           V view (shoulder, further back, first person), X other shoulder
           F get into the nearest car, E back doors of Peppermint
           Esc menu: 1 to 4 choose the person, C the wardrobe (W S choose, A D turn, Enter done),
-          L the zombie game Last Stop, R the race track, B the battle royale,
+          L the zombie game Last Stop, R the race track, T tennis, B the battle royale,
           H start a game for up to four, J join with a code, Q quits
 
 Last Stop B put the points away, G flare, F flashlight, T overdrive, Y roulette,
@@ -44,6 +44,11 @@ Last Stop B put the points away, G flare, F flashlight, T overdrive, Y roulette,
 Battle    Space jumps out of the plane and then opens the parachute; A D steer, W faster, S slower
 royale    E takes what lies there; Esc then B opens the menu with the rules and your parachute,
           and leaves again; Esc then N starts a new round
+
+Tennis    E on the court (or Esc, then T) opens the menu: against whom, how long, how strong.
+          Click throws the ball up and swings, or flick the mouse. Early or late aims it: a ring closes
+          around your feet, swing when it meets the inner one. Right mouse lob, Q slice, V view,
+          E twice leaves
 
 Racing    the keys for driving; R back on the track, Enter race again after the finish,
           Esc then R leaves
@@ -70,10 +75,11 @@ In:   four people with strands of hair and their own recorded movements,
       a motorbike, a four-wheeler, a helicopter and a car that drives itself,
       the zombie game Last Stop and a battle royale for one to four, up to four players with one 4-digit code,
       a race track by day and night with up to seven computer drivers,
+      tennis against the computer or against one other player,
       driving on springs, the whole country with its coast, village, pier, lighthouse,
       woods and trails, grass that grows around you, sun, sky and clouds.
 Not:  mixing outfits,
-      bowling, tennis and the arcade.
+      bowling and the arcade.
 
 
 IF SOMETHING STOPS

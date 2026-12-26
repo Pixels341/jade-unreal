@@ -41,3 +41,23 @@ new Take(.2).P('bandpass', 1900, 1.4, .05, .6).P('bandpass', 700, 1.2, .10, .5, 
 new Take(.25).T('sine', 440, 438, .20, .5).T('triangle', 880, 876, .16, .12).save('Beep', .6);
 new Take(.65).T('sine', 880, 876, .55, .55).T('triangle', 1760, 1752, .40, .14).save('Go', .6);
 { const secs = 8, n = secs * R, over = R, raw = new Float32Array(n + over), low = filter('bandpass', 620, .55), mid = filter('bandpass', 980, .7), high = filter('highpass', 2600, .7); for (let i = 0; i < raw.length; i++) { const t = i / R, a = .5 + .5 * Math.sin(TAU * 2 * t / secs), b = .5 + .5 * Math.sin(TAU * 5 * t / secs + 1), x = rnd() * 2 - 1; raw[i] = low(x) * (.7 + .3 * a) + mid(x) * (.35 + .4 * b) + high(x) * .10 * (.4 + .6 * a); } const t = new Take(secs); for (let i = 0; i < n; i++) t.a[i] = i < over ? raw[i] * (i / over) + raw[n + i] * (1 - i / over) : raw[i]; for (let k = 0; k < 14; k++) { const f = 520 + rnd() * 500; t.T('sine', f, f * 1.7, .16, .10, rnd() * 7.2, .03); } t.save('Engine_crowd', .6); }
+// tennis: the ball on the strings, sliced, on the ground, in the net, against the fence; a stroke through the air; the end of a match
+new Take(.18).T('sine', 420, 205, .075, .95).T('triangle', 910, 520, .030, .50).P('bandpass', 1900, 1.1, .022, .95).P('lowpass', 420, .8, .060, .60).T('sine', 1480, 1390, .10, .06).save('Ten_hit', .85);
+new Take(.16).T('sine', 350, 190, .055, .60).P('bandpass', 2700, .8, .075, .50).P('bandpass', 1300, 1.2, .020, .60).save('Ten_slice', .75);
+new Take(.14).T('sine', 205, 118, .060, .80).P('lowpass', 900, .8, .032, .75).T('triangle', 520, 300, .018, .28).save('Ten_bounce', .8);
+new Take(.26).P('bandpass', 640, .8, .13, .75).P('lowpass', 260, .8, .16, .7).P('bandpass', 2300, 1.4, .05, .22, .015).save('Ten_net', .7);
+{ const t = new Take(.5); for (const [f, at, l] of [[2150, 0, .22], [3120, .012, .16], [1640, .04, .13], [2680, .085, .08]]) t.T('triangle', f, f * .93, .20, l, at); t.P('bandpass', 1700, .9, .14, .6).T('sine', 120, 70, .08, .4).save('Ten_fence', .75); }
+new Take(.3).P('bandpass', 900, .7, .16, .55, 0, .04).P('bandpass', 2100, .9, .10, .25, .03, .03).save('Ten_swish', .5);
+{ const t = new Take(1.7); [[523, 0], [659, .14], [784, .28], [1046, .42], [784, .60], [1046, .72]].forEach(([f, at], k) => { t.T('triangle', f, f, k > 4 ? .8 : .2, .24, at); t.T('sine', f * 2, f * 2, .2, .07, at); }); t.save('Ten_win', .6); }
+{ const t = new Take(.9); [[440, 0], [392, .2], [330, .4]].forEach(([f, at]) => t.T('triangle', f, f * .985, .34, .2, at)); t.save('Ten_lose', .55); }
+// down on the ground: cloth, pulling oneself along, the chest landing after a dive
+new Take(.45).P('bandpass', 900, .8, .22, .40).P('lowpass', 420, .8, .20, .55, .14).save('Cloth', .5);
+for (let i = 0; i < 3; i++) new Take(.35).P('bandpass', 620 + i * 110, .9, .24, .40, 0, .03).P('lowpass', 300, .8, .16, .5, .05, .02).P('highpass', 3800, .7, .16, .10, .04, .04).save('Crawl' + i, .45);
+new Take(.55).P('lowpass', 300, .8, .20, 1).T('sine', 105, 46, .18, .8).P('bandpass', 760, .9, .30, .35, .05, .02).P('highpass', 3000, .7, .25, .10, .08, .03).save('Flop', .8);
+new Take(.35).P('bandpass', 760, 1.2, .07, .45).P('lowpass', 340, .8, .12, .60, .18).save('Hop', .5);
+// mud: a step into it, into a puddle, a whole body, spinning wheels
+for (let i = 0; i < 3; i++) new Take(.38).P('lowpass', 520 + 90 * i, 1.4, .16, .9, 0, .012).P('bandpass', 980 + 160 * i, 2.6, .10, .55, .07, .02).P('bandpass', 1900, 3.2, .05, .22, .14, .008).T('sine', 150 - 12 * i, 70, .10, .35, .02).save('Squelch' + i, .6);
+for (let i = 0; i < 3; i++) { const t = new Take(.55).P('lowpass', 900, .8, .20, .8, 0, .006).P('bandpass', 2300 + 300 * i, .9, .24, .5, .03, .02); for (let k = 0; k < 7; k++) t.T('sine', 700 + 900 * rnd(), 1100 + 1300 * rnd(), .035, .10, .10 + .34 * rnd()); t.save('Splosh' + i, .6); }
+new Take(.85).P('lowpass', 380, 1.1, .34, 1, 0, .01).P('bandpass', 760, 1.8, .38, .6, .08, .05).P('bandpass', 1500, 2.6, .18, .25, .30, .03).T('sine', 110, 44, .22, .7).save('Wallow', .8);
+{ const t = new Take(1.1).P('lowpass', 1100, .7, .5, 1, 0, .008).P('highpass', 2400, .7, .6, .45, .04, .05).T('sine', 130, 50, .2, .5); for (let k = 0; k < 16; k++) t.T('sine', 600 + 900 * rnd(), 1000 + 1500 * rnd(), .04, .09, .25 + .7 * rnd()); t.save('Splash', .8); }
+for (let i = 0; i < 2; i++) { const t = new Take(.7); for (let k = 0; k < 9; k++) t.P('bandpass', 420 + 500 * rnd(), 1.6, .09, .7, k * .065 + .02 * rnd(), .01); t.P('lowpass', 300, .8, .6, .6, 0, .05).save('Churn' + i, .7); }

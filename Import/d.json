@@ -691,6 +691,44 @@
   "air_land": {
    "seconds": 1.1,
    "loop": true
+  },
+  "ten_ready": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "ten_run": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "ten_fore0": {
+   "seconds": 1.1167
+  },
+  "ten_fore1": {
+   "seconds": 1.1167
+  },
+  "ten_fore2": {
+   "seconds": 1.1167
+  },
+  "ten_back0": {
+   "seconds": 1.1167
+  },
+  "ten_back1": {
+   "seconds": 1.1167
+  },
+  "ten_back2": {
+   "seconds": 1.1167
+  },
+  "ten_fslice": {
+   "seconds": 1.1167
+  },
+  "ten_bslice": {
+   "seconds": 1.1167
+  },
+  "ten_over": {
+   "seconds": 1.1167
+  },
+  "ten_toss": {
+   "seconds": 1.5
   }
  },
  "bones": [

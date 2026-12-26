@@ -27,6 +27,9 @@ struct FJadePose
 	float Kick = 0.f;             // degrees of recoil
 	bool bEyes = false;           // seen through her own eyes
 	FVector2D Sway = FVector2D::ZeroVector;   // how far the hair lags behind, radians
+	FVector Reach = FVector::ZeroVector;      // the right hand, and with it what it holds, goes this much further: to the left, forward, up
+	bool bBoth = false;                       // and the left hand with it
+	FVector2D Look = FVector2D::ZeroVector;   // the head: degrees to the left and up
 };
 
 USTRUCT()

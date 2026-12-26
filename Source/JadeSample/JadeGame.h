@@ -5,6 +5,7 @@
 #include "GameFramework/HUD.h"
 #include "JadeBattle.h"
 #include "JadeRace.h"
+#include "JadeTennis.h"
 #include "JadeGame.generated.h"
 
 UCLASS()
@@ -41,6 +42,11 @@ private:
 	void FightMenu(class AJadeCharacter& Me, float W, float H, float K);
 	FJadeFight Brawl;
 	bool bFight = false;
+	void TennisMenu(float W, float H, float K);
+	void Tennis(AJadeTennis& Game, float W, float H, float K);
+	void Invited(float W, float H, float K);
+	FJadeMatch Court;
+	bool bCourt = false;
 	FJadeRules Rules;
 	int32 Row = 0, Soon = 0;                               // the line of the menu, and how many pictures until the track is made ready
 	bool bRace = false;

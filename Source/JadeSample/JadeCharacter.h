@@ -6,6 +6,7 @@
 #include "JadeArms.h"
 #include "JadeLink.h"
 #include "JadeMoves.h"
+#include "JadePlay.h"
 #include "JadeSail.h"
 #include "JadeStride.h"
 #include "JadeCharacter.generated.h"
@@ -110,6 +111,12 @@ public:
 	FVector Dry = FVector::ZeroVector;                    // where the wind blows to over the water
 	float Shield = 0.f;
 	bool bWasUp = false;
+	// with a racket (JadeSwing.cpp)
+	void PlayTennis(uint8 Racket, bool bLed = false);
+	void Stand(const FVector& Ground, float Yaw, const FVector& Speed);
+	FVector Palm() const;
+	FVector Sweet(EJadeStroke Kind, float High) const;
+	FJadePlay Play;
 	/** One of the claymores went off. */
 	void MineGone();
 	void Tell(const TCHAR* What, float Seconds = 1.6f);
@@ -173,14 +180,14 @@ private:
 	bool bMate = false;
 
 	FRotator Look() const;
-	FVector Speeding() const { return bGuest ? FVector(Theirs.Speed) : Air2.Is != EJadeSky::None ? Air2.Speed : GetVelocity(); }
+	FVector Speeding() const { return Play.bLed ? Play.Speed : bGuest ? FVector(Theirs.Speed) : Air2.Is != EJadeSky::None ? Air2.Speed : GetVelocity(); }
 	bool Flying() const;
 	void Follow(float Dt);
 	void Flare();
 	void SitIn(AJadeCar* Which, bool bAsMate);
 	void Wounds(float Dt);
 	const JadeMoves::FBody& Me() const { return JadeMoves::Bodies[FMath::Max(Who, 0)]; }
-	bool Eyes() const { return View == 2 && !Lying() && Air2.Is == EJadeSky::None; }            // lying on the ground there is nothing to see through them
+	bool Eyes() const { return View == 2 && !Lying() && Air2.Is == EJadeSky::None && !Play.Racket; }            // lying on the ground there is nothing to see through them
 	void HeadOff(bool bOff);
 	void Swing(float Dt);
 	void Pieces(USkinnedMeshComponent* Of, const FString& Which, bool bShow) const;
@@ -203,6 +210,8 @@ private:
 	void Aloft(float Dt);
 	void Sails(float Dt);
 	void Soar(struct FJadePose& P) const;
+	void Racketing(float Dt);
+	void Racketed(struct FJadePose& P) const;
 	void SkyCamera(float Dt, FMinimalViewInfo& Out);
 	void WatchCamera(const AJadeCharacter& Whom, float Dt, FMinimalViewInfo& Out);
 	void Step(bool bLeft);

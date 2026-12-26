@@ -4,6 +4,7 @@
 #include "JadeCar.h"
 #include "JadeCars.h"
 #include "Animation/AnimSequence.h"
+#include "JadeTennis.h"
 #include "JadeTour.h"
 #include "Camera/CameraTypes.h"
 #include "Components/CapsuleComponent.h"
@@ -248,6 +249,13 @@ FJadeState AJadeCharacter::Shown() const
 	S.Shots = Fired; S.Gun = static_cast<uint8>(Gun); S.Act = static_cast<uint8>(Act); S.Acts = Acts;
 	S.Feet = FVector3f(GetActorLocation() - FVector(0.f, 0.f, GetCapsuleComponent()->GetScaledCapsuleHalfHeight()));
 	S.Speed = FVector3f(GetVelocity());
+	if (Play.Racket)
+	{
+		S.Speed = FVector3f(Play.Speed);
+		S.Racket = Play.Racket; S.Strokes = Play.Count; S.Until = Play.Until; S.Toss = Play.Toss; S.Hit = FVector3f(Play.Ball); S.High = Play.TakenHigh;
+		S.Moves = static_cast<uint8>(Play.Kind) | static_cast<uint8>(Play.Taken) << 3; S.Has = (Play.bServes ? 1 : 0) | (Play.bLoad ? 2 : 0) | (Play.bBall ? 4 : 0);
+		S.Bend[0] = static_cast<int8>(Play.Look.X); S.Bend[1] = static_cast<int8>(Play.Look.Y);
+	}
 	S.Yaw = GetActorRotation().Yaw;
 	const FRotator L = Look();
 	S.LookYaw = L.Yaw; S.LookPitch = FRotator::NormalizeAxis(L.Pitch);
@@ -266,6 +274,15 @@ void AJadeCharacter::Mirror(const FJadeState& S)
 	const uint8 New = S.Shots - Theirs.Shots, NewActs = S.Acts - Theirs.Acts;
 	const bool bFirst = Theirs.Count == 0;
 	Theirs = S; Age = 0.f;
+	if (S.Racket != Play.Racket && !Play.bLed) PlayTennis(S.Racket);
+	if (S.Racket && !Play.bLed)
+	{
+		const bool bNew = S.Strokes != Play.Count;
+		const auto Which = [](int32 I) { return static_cast<EJadeStroke>(FMath::Min(I & 7, 4)); };
+		Play.Kind = Which(S.Moves); Play.Taken = Which(S.Moves >> 3); Play.TakenHigh = S.High; Play.bServes = (S.Has & 1) != 0; Play.bLoad = (S.Has & 2) != 0; Play.bBall = (S.Has & 4) != 0;
+		Play.Ball = FVector(S.Hit); Play.Toss = S.Toss; Play.Look = FVector2D(S.Bend[0], S.Bend[1]); Play.Count = S.Strokes;
+		if (bNew) { Play.Until = S.Until; Play.Stroke = 0.f; } else Play.Until = FMath::Lerp(Play.Until, S.Until, .3f);
+	}
 	if (bFirst) SetActorLocation(FVector(S.Feet) + FVector(0.f, 0.f, Half), false, nullptr, ETeleportType::TeleportPhysics);
 	else if (New > 0 && New < 40 && !Car) Flare();
 	else if (NewActs > 0 && NewActs < 40 && !Car && S.Act > 0 && S.Act < static_cast<uint8>(EJadeAct::Bolt)) { Do(static_cast<EJadeAct>(S.Act)); if (S.Gun == 0) FistUp = 1.8f; }
@@ -314,7 +331,7 @@ void AJadeCharacter::Vanish() { if (AJadeCar* Was = Car) { GetOut(); if (Was->Ex
 
 void AJadeCharacter::Hurt(float Much, int32 By, const FVector& Shove)
 {
-	if (Down > 0.f || Much <= 0.f) return;
+	if (Down > 0.f || Much <= 0.f || (!bGuest && Play.Racket)) return;          // nobody shoots at the tennis court
 	AJadeBattle* Battle = bGuest ? nullptr : AJadeBattle::Of(GetWorld());
 	if (Battle)
 	{
@@ -375,7 +392,8 @@ void AJadeCharacter::Legs(float Dt)
 	// With the rifle she looks where you look; without it she faces where she goes.
 	float Yaw = GetActorRotation().Yaw;
 	const float LookYaw = Look().Yaw;
-	if (bGuest) Yaw += FMath::FindDeltaAngleDegrees(Yaw, Theirs.Yaw) * (1.f - FMath::Exp(-Dt * 20.f));
+	if (Play.bLed) Yaw += FMath::FindDeltaAngleDegrees(Yaw, Play.Yaw) * (1.f - FMath::Exp(-Dt * 12.f));
+	else if (bGuest) Yaw += FMath::FindDeltaAngleDegrees(Yaw, Theirs.Yaw) * (1.f - FMath::Exp(-Dt * 20.f));
 	else if (Down > 0.f) {}
 	else if (Eyes()) Yaw = LookYaw;
 	else if ((HasRifle() || FistUp > 0.f) && Dash < .5f) Yaw += FMath::FindDeltaAngleDegrees(Yaw, LookYaw) * (1.f - FMath::Exp(-Dt * (Speed > 20.f || Aim > .1f || Hot > 0.f ? 16.f : 7.f)));
@@ -397,7 +415,7 @@ void AJadeCharacter::Legs(float Dt)
 	const float Straight = FMath::Clamp(static_cast<float>(Going.X), 0.f, 1.f), Quick = FMath::Clamp((Speed - Me().WalkSpeed) / (SprintSpeed - Me().WalkSpeed), 0.f, 1.f) * (1.f - Low);
 	Trot = Ease(Trot, FMath::Max(Dash, Quick), 12.f, Dt);
 	const float Aside = FMath::Lerp(static_cast<float>(FMath::Abs(Going.Y)), 0.f, Straight), Slow = FMath::Lerp(Me().JogBackMetres, Me().JogSideMetres, Aside), Ahead = FMath::Lerp(Me().WalkMetres, Me().SprintMetres, Trot);
-	const float Cycle = FMath::Max(40.f, 100.f * FMath::Lerp(FMath::Lerp(Slow, Ahead, HasRifle() || FistUp > 0.f || Eyes() ? Straight : 1.f), Me().LowMetres * 1.35f, Low));
+	const float Cycle = FMath::Max(40.f, 100.f * FMath::Lerp(FMath::Lerp(Slow, Ahead, HasRifle() || FistUp > 0.f || Eyes() || Play.Racket ? Straight : 1.f), Me().LowMetres * 1.35f, Low));
 	const float Was = Phase;
 	if (!bFlying && Speed > 12.f)
 	{
@@ -458,7 +476,7 @@ void AJadeCharacter::Animate(float Dt)
 	const TCHAR* Front = Eyes() ? TEXT("eyes_") : TEXT("");
 	// the rifle was recorded with the legs going in all directions; everything else borrows them from it
 	const auto Named = [&](const TCHAR* Name) { return bRifle ? (Eyes() ? FString(TEXT("eyes_")) : FString(TEXT("rifle_"))) + Name : bAny ? FString::Printf(TEXT("%s%s_%s"), Front, Spec().Stem, Name) : FString(Name); };
-	const bool bSquare = bAny || FistUp > 0.f;                      // facing where the look goes, whichever way the feet do
+	const bool bSquare = bAny || FistUp > 0.f || Play.Racket > 0;                      // facing where the look goes, whichever way the feet do
 	const float Ground = 1.f - Air, Stand = Ground * (1.f - Move), Go = Ground * Move, Raise = FMath::Max(Aim, Hot > 0.f ? 1.f : 0.f);
 	const FVector2D W = Way.GetSafeNormal();
 	const float Sum = static_cast<float>(FMath::Abs(W.X) + FMath::Abs(W.Y)) + 1e-4f, Ahead = static_cast<float>(FMath::Max(W.X, 0.)) / Sum, Back = static_cast<float>(FMath::Max(-W.X, 0.)) / Sum, Right = static_cast<float>(FMath::Max(W.Y, 0.)) / Sum, Left = static_cast<float>(FMath::Max(-W.Y, 0.)) / Sum;
@@ -484,6 +502,8 @@ void AJadeCharacter::Animate(float Dt)
 			const float Up = bLeap ? Me().LeapUp : Me().JumpUp, Low1 = bLeap ? Me().LeapDown : Me().JumpDown;
 			P.Whole.Add({ A, Air, FMath::Clamp(Up + AirTime / .78f * (Low1 - Up), 0.f, Low1) });
 		}
+
+	if (Play.Racket) { Racketed(P); P.Sway = Sway; Anim->Pose = P; return; }
 
 	// the arms stay on what they hold whatever the legs do
 	if (bRifle)
@@ -678,6 +698,13 @@ void AJadeCharacter::Tick(float Dt)
 			return;
 		}
 	}
+	if (Play.Racket)
+	{
+		NearCar = nullptr;
+		Legs(Dt); Racketing(Dt); Animate(Dt);
+		HeadOff(false);
+		return;
+	}
 	if (!bGuest && !bDressing) Hands(Dt);
 	if (Car) return;
 	Legs(Dt);
@@ -702,6 +729,7 @@ void AJadeCharacter::CalcCamera(float Dt, FMinimalViewInfo& Out)
 	if (FJadeOrbit::Apply(*this, Out)) return;
 	if (const AJadeBattle* Battle = AJadeBattle::Of(GetWorld())) if (const AJadeCharacter* Whom = Battle->Watching()) { WatchCamera(*Whom, Dt, Out); return; }
 	if (InSky()) { SkyCamera(Dt, Out); return; }
+	if (Play.bLed) if (AJadeTennis* Match = AJadeTennis::Of(GetWorld())) { Match->Shoot(Dt, Out); return; }
 	if (bDressing)
 	{
 		// in front of the wardrobe: all of her, a little to the right of the list

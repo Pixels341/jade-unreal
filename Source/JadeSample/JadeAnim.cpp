@@ -41,6 +41,28 @@ namespace
 		FTransform& Local = Pose[Bone];
 		Local.SetRotation((Above.Inverse() * By * Above * Local.GetRotation()).GetNormalized());
 	}
+
+	FVector Place(const FCompactPose& Pose, FCompactPoseBoneIndex Bone)
+	{
+		FTransform T = Pose[Bone];
+		for (FCompactPoseBoneIndex P = Pose.GetParentBoneIndex(Bone); P.GetInt() != INDEX_NONE; P = Pose.GetParentBoneIndex(P)) T = T * Pose[P];
+		return T.GetLocation();
+	}
+
+	/** The hand goes somewhere else, the elbow gives way, and the hand keeps its turn. */
+	void Extend(FCompactPose& Pose, const FBoneContainer& Bones, const TCHAR* Arm, const TCHAR* Fore, const TCHAR* Hand, const FVector& By)
+	{
+		const FCompactPoseBoneIndex Upper = Find(Bones, Arm), Lower = Find(Bones, Fore), End = Find(Bones, Hand);
+		if (Upper.GetInt() == INDEX_NONE || Lower.GetInt() == INDEX_NONE || End.GetInt() == INDEX_NONE) return;
+		const FVector A = Place(Pose, Upper), B = Place(Pose, Lower), C = Place(Pose, End), Goal = C + By;
+		const double L1 = FVector::Dist(A, B), L2 = FVector::Dist(B, C), D = FMath::Clamp(FVector::Dist(A, Goal), FMath::Abs(L1 - L2) + 1., (L1 + L2) * .998);
+		const FVector N = (Goal - A).GetSafeNormal(), Bent = (B - A) - N * FVector::DotProduct(B - A, N), Bend = Bent.GetSafeNormal();
+		if (N.IsNearlyZero() || Bend.IsNearlyZero()) return;
+		const double Cos = FMath::Clamp((L1 * L1 + D * D - L2 * L2) / (2. * L1 * D), -1., 1.);
+		const FVector B1 = A + N * L1 * Cos + Bend * L1 * FMath::Sqrt(1. - Cos * Cos), C1 = A + N * D;
+		const FQuat Q1 = FQuat::FindBetweenVectors(B - A, B1 - A), Q2 = FQuat::FindBetweenVectors(C - B, C1 - B1);
+		Turn(Pose, Upper, Q1); Turn(Pose, Lower, Q2 * Q1.Inverse()); Turn(Pose, End, Q2.Inverse());
+	}
 }
 
 void FJadeAnimProxy::Comb(const FBoneContainer& Bones)
@@ -91,6 +113,19 @@ bool FJadeAnimProxy::Evaluate(FPoseContext& Output)
 	{
 		for (const TCHAR* Name : { TEXT("Spine"), TEXT("Spine1"), TEXT("Spine2") }) Turn(Output.Pose, Find(Bones, Name), Up(Pose.Pitch * .30f + Pose.Kick * .5f));
 		Turn(Output.Pose, Find(Bones, TEXT("Head")), Up(Pose.Pitch * .10f));
+	}
+
+	if (!Pose.Reach.IsNearlyZero(.05))
+	{
+		Extend(Output.Pose, Bones, TEXT("RightArm"), TEXT("RightForeArm"), TEXT("RightHand"), Pose.Reach);
+		if (Pose.bBoth) Extend(Output.Pose, Bones, TEXT("LeftArm"), TEXT("LeftForeArm"), TEXT("LeftHand"), Pose.Reach);
+	}
+	if (!Pose.Look.IsNearlyZero(.05))
+	{
+		// the neck takes a part of it, the head most of the rest
+		const FQuat Whole = FQuat(FVector::ZAxisVector, -FMath::DegreesToRadians(Pose.Look.X)) * FQuat(FVector::XAxisVector, FMath::DegreesToRadians(Pose.Look.Y)), Neck = FQuat::Slerp(FQuat::Identity, Whole, .38), Head = FQuat::Slerp(FQuat::Identity, Whole, .80);
+		Turn(Output.Pose, Find(Bones, TEXT("Neck")), Neck);
+		Turn(Output.Pose, Find(Bones, TEXT("Head")), Head * Neck.Inverse());
 	}
 
 	if (!Pose.bEyes && !Pose.Sway.IsNearlyZero(1e-4))

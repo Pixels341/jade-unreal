@@ -627,6 +627,70 @@
    "normalScale": 1,
    "two": true,
    "painted": false
+  },
+  "gun_racket": {
+   "type": "model",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "alpha": 1,
+   "coat": 0,
+   "coatRough": 0,
+   "normal": null,
+   "normalScale": 1,
+   "rough": 0.34,
+   "metal": 0.08,
+   "clear": false,
+   "glow": null,
+   "map": null,
+   "two": false,
+   "painted": true
+  },
+  "gun_strings": {
+   "type": "model",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "alpha": 1,
+   "coat": 0,
+   "coatRough": 0,
+   "normal": null,
+   "normalScale": 1,
+   "rough": 0.5,
+   "metal": 0,
+   "clear": true,
+   "glow": null,
+   "map": "P_Strings",
+   "two": true,
+   "painted": false
+  },
+  "gun_felt": {
+   "type": "model",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "alpha": 1,
+   "coat": 0,
+   "coatRough": 0,
+   "normal": null,
+   "normalScale": 1,
+   "rough": 0.92,
+   "metal": 0,
+   "clear": false,
+   "glow": [
+    0.17,
+    0.22,
+    0.007
+   ],
+   "map": "P_Tennis_ball",
+   "two": false,
+   "painted": false
   }
  },
  "pictures": {
@@ -667,6 +731,9 @@
   "Can_red",
   "Can_blue",
   "Board",
-  "Tin"
+  "Tin",
+  "Racket_0",
+  "Racket_1",
+  "Tennis_ball"
  ]
 }

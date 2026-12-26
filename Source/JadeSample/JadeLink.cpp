@@ -6,6 +6,7 @@
 #include "JadeMine.h"
 #include "JadeRace.h"
 #include "JadeBattle.h"
+#include "JadeTennis.h"
 #include "JadeRtc.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Dom/JsonObject.h"
@@ -27,7 +28,7 @@
 namespace
 {
 	const TCHAR* Prefix = TEXT("jade-unreal-1-");
-	constexpr float Version = 9.f;                    // all need the same one
+	constexpr float Version = 10.f;                   // all need the same one
 
 	FString Letters(int32 N) { FString S; const FString All = TEXT("abcdefghijklmnopqrstuvwxyz0123456789"); for (int32 I = 0; I < N; ++I) S.AppendChar(All[FMath::RandHelper(All.Len())]); return S; }
 	FString Fresh() { const FGuid G = FGuid::NewGuid(); return FString::Printf(TEXT("%04u"), G.A % 10000u); }
@@ -37,8 +38,9 @@ namespace
 
 void FJadeState::Pass(FArchive& Ar)
 {
-	Ar << Count << Person << Outfit << Flags << Shots << Gun << Act << Acts << Car << Feet << Speed << Yaw << LookYaw << LookPitch << Sky;
-	if (Sky) Ar << Bend[0] << Bend[1] << Bend[2];
+	Ar << Count << Person << Outfit << Flags << Shots << Gun << Act << Acts << Car << Feet << Speed << Yaw << LookYaw << LookPitch << Sky << Racket;
+	if (Racket) Ar << Strokes << Moves << Has << Until << Toss << High << Hit;
+	if (Sky || Racket) Ar << Bend[0] << Bend[1] << Bend[2];
 	if (Car >= 0) Ar << CarFlags << Colour << Gas << Steer << CarAt << CarSpeed << CarTurn;
 }
 
@@ -270,7 +272,7 @@ void UJadeLink::Quick(FPeer& P, const TArray<uint8>& Data)
 	FJadeState S;
 	S.Pass(Ar);
 	if (bHost) From = static_cast<uint8>(P.Seat);
-	if (From >= Seats || From == Mine || Ar.IsError() || S.Count <= Heard[From] || !Sane(S.Feet, 1e7f) || !Sane(S.Speed, 1e5f) || !Sane(S.CarAt, 1e7f) || !Sane(S.CarSpeed, 1e5f) || S.CarTurn.ContainsNaN() || !FMath::IsFinite(S.Yaw) || !FMath::IsFinite(S.LookYaw) || !FMath::IsFinite(S.LookPitch)) return;
+	if (From >= Seats || From == Mine || Ar.IsError() || S.Count <= Heard[From] || !Sane(S.Feet, 1e7f) || !Sane(S.Speed, 1e5f) || !Sane(S.CarAt, 1e7f) || !Sane(S.CarSpeed, 1e5f) || !Sane(S.Hit, 1e7f) || !FMath::IsFinite(S.Until) || !FMath::IsFinite(S.Toss) || !FMath::IsFinite(S.High) || S.CarTurn.ContainsNaN() || !FMath::IsFinite(S.Yaw) || !FMath::IsFinite(S.LookYaw) || !FMath::IsFinite(S.LookPitch)) return;
 	if (!Them[From] && !bHost && Clock > Away[From]) Come(From);
 	if (!Them[From]) return;
 	Heard[From] = S.Count;
@@ -381,9 +383,12 @@ void UJadeLink::Lose(const TSharedPtr<FPeer>& P, const TCHAR* Why)
 
 void UJadeLink::Obey(int32 From, const FString& What, const TArray<float>& N)
 {
+	// whoever made the game takes everybody along into another one
+	if (!From && (What == TEXT("last") || What == TEXT("race") || What == TEXT("battle"))) if (AJadeTennis* Match = AJadeTennis::Of(GetWorld())) Match->Leave();
 	if (What == TEXT("car") && N.Num() >= 14) { if (AJadeCar* Car = AJadeCar::Find(GetWorld(), FMath::RoundToInt(N[0]))) Car->Hear(N); }
 	else if (What == TEXT("hit") && N.Num() >= 1) { if (AJadeCharacter* Me = Own()) Me->Hurt(FMath::Clamp(N[0], 0.f, 140.f), From, N.Num() >= 4 ? FVector(FMath::Clamp(N[1], -1.f, 1.f), FMath::Clamp(N[2], -1.f, 1.f), 0.f) * FMath::Clamp(N[3], 0.f, 6.f) * 100.f : FVector::ZeroVector); }
 	else if (What == TEXT("mine")) AJadeMine::Hear(*GetWorld(), From, N);
+	else if (What.StartsWith(TEXT("ten_"))) AJadeTennis::Hear(*GetWorld(), From, What, N);
 	else if (What == TEXT("down")) ++Points;
 	else if (What == TEXT("last")) { if (!From && N.Num() == 1) AJadeLast::Open(*GetWorld(), FMath::RoundToInt(FMath::Clamp(N[0], 0.f, 2.f)), true); }
 	else if (What == TEXT("race")) { if (!From && N.Num() >= 5) AJadeRace::Open(*GetWorld(), FJadeRules(), N); }

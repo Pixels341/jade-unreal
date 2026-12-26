@@ -397,6 +397,13 @@ def masters():
     s.out(s.code('float2 p = P.xy / 100.0; float far = max(length(ddx(p)), length(ddy(p))), a = 0, b = 0; for (int i = 0; i < 5; i++) { float2 d = float2(cos(i * 2.4 + 0.5), sin(i * 2.4 + 0.5)); float f = 0.7 * pow(1.75, i), w = cos(dot(p, d) * f + T * sqrt(f) * 1.6) * 0.030 * exp(-pow(far * f * 0.6, 2.0)); a += d.x * w; b += d.y * w; } return normalize(float3(a, b, 1.0));', dict(P=(s.add('WorldPosition', -1400), ''), T=(s.add('Time', -1400), ''))), '', 'NORMAL')
     S['water'] = s.finish()
 
+    # rings and spots on the ground of the tennis court: Inner and Outer from the middle (0) to the edge of the sheet (1)
+    s = Sheet('M_Mark', shading_model=U.MaterialShadingModel.MSM_UNLIT, blend_mode=U.BlendMode.BLEND_TRANSLUCENT, two_sided=True)
+    uv = s.add('TextureCoordinate', -1000)
+    s.out(s.code('return Color.rgb * Power;', dict(Color=(s.vector('Color', (1, 1, 1, 1)), ''), Power=(s.scalar('Power', 1.0), ''))), '', 'EMISSIVE_COLOR')
+    s.out(s.code('float r = length(UV - 0.5) * 2.0, e = max(fwidth(r), 0.004) * 1.2 + Soft; return saturate(Alpha) * smoothstep(Inner - e, Inner + 0.0001, r) * (1.0 - smoothstep(Outer - e, Outer, r));', dict(UV=(uv, ''), Inner=(s.scalar('Inner', -1.0), ''), Outer=(s.scalar('Outer', .98), ''), Soft=(s.scalar('Soft', 0.0), ''), Alpha=(s.scalar('Alpha', 1.0), '')), 1), '', 'OPACITY')
+    s.finish()
+
     # the mark of a bullet
     s = Sheet('M_Hole', material_domain=U.MaterialDomain.MD_DEFERRED_DECAL, blend_mode=U.BlendMode.BLEND_TRANSLUCENT)
     uv = s.add('TextureCoordinate', -1000)
@@ -768,7 +775,7 @@ def vehicles(mats):
 def guns():
     """The weapons in their parts, what lies about in the battle, and every sound."""
     all_guns = read('guns.json')
-    mats = surfaces(all_guns['looks'], masters(), {}, 'Guns')
+    mats = surfaces(all_guns['looks'], masters(), pictures({n: (n + '.png', False, False) for n in ('P_Strings', 'P_Tennis_ball')}), 'Guns')
     for name in all_guns['models']: still(os.path.join(IMPORT, 'models/gun', name + '.glb'), GAME + '/Gun', name, mats, nanite=False, solid=False)
     sounds()
     eas.save_directory(GAME + '/Materials', True, True)

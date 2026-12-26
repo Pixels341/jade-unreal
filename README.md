@@ -1,6 +1,6 @@
 # Jade Unreal
 
-Jade in Unreal Engine 5: four people with 65 outfits, twelve cars, a motorbike, a four-wheeler, a helicopter, a car that drives itself, a race track with computer drivers, the zombie game Last Stop, a battle royale and up to four players, in a country three kilometers wide.
+Jade in Unreal Engine 5: four people with 65 outfits, twelve cars, a motorbike, a four-wheeler, a helicopter, a car that drives itself, a race track with computer drivers, the zombie game Last Stop, a battle royale, tennis and up to four players, in a country three kilometers wide.
 This is the start of the Unreal version of [Jade Walking Studio](https://github.com/Pixels341/jade-walking-studio), the browser game. It is a small part of that game so far.
 
 ## What is in it
@@ -17,12 +17,13 @@ This is the start of the Unreal version of [Jade Walking Studio](https://github.
 - **The battle royale**, for one to four players against 3 to 11 computer opponents in three strengths, by day or night: a plane flies over the valley, you jump out when you like, open a parachute of your own design, look for weapons, armor and crates, and stay inside the zone until one is left. An announcer calls it, and there is no music
 - **Your parachute**: three shapes, patterns, three colors and colored smoke, all in the battle's menu with a view of how it will look
 - **The race track**, a circuit one mile long with stands, garages and floodlights: one to ten laps by day or night, for one to four players and up to seven computer drivers in three strengths. All twelve cars can race, and the best lap in each car is kept
+- **Tennis** at the court by the lake, against the computer in three strengths or one on one against another player: you run by yourself and only swing, and swinging early or late aims the ball. Real points, games and tiebreaks, a power serve, lobs and slices, and the score on the boards above both ends
 - Eight paint colors in the paint shop
 - Two to four players over the internet with one 4-digit code: walk, shoot at each other, drive, and ride along in each other's cars
 - The whole country: the valley with the lake, the coast road along the sea, the village on the cliffs, the pier, the lighthouse, farms, woods and muddy trails. Grass and small plants grow around you wherever you go
 - Three views: over the shoulder, further back, through their eyes
 
-Not in it yet: mixing outfits and putting your own pictures on them, getting dirty in the mud, bowling, tennis and the arcade.
+Not in it yet: mixing outfits and putting your own pictures on them, getting dirty in the mud, bowling and the arcade.
 
 ## Playing it
 
@@ -63,7 +64,7 @@ The models of the outfits are too big for this repository. A version you build y
 | V, X | View, other shoulder |
 | F | Get into the nearest car, or on the bike, the four-wheeler and into the helicopter |
 | E | Open or close the back doors of Peppermint |
-| Esc | Menu: 1 to 4 choose the person, C opens the wardrobe, L starts Last Stop or leaves it, R goes to the race track or leaves it, B opens the battle royale or leaves it, H and J are for playing together, Q quits |
+| Esc | Menu: 1 to 4 choose the person, C opens the wardrobe, L starts Last Stop or leaves it, R goes to the race track or leaves it, T opens tennis, B opens the battle royale or leaves it, H and J are for playing together, Q quits |
 
 | In Last Stop, besides the keys on foot | |
 |---|---|
@@ -89,6 +90,13 @@ The models of the outfits are too big for this repository. A version you build y
 |---|---|
 | R | Back on the track |
 | Enter | Race again, after the finish |
+
+| On the tennis court | |
+|---|---|
+| E, or Esc then T | The menu: against whom, how long, how strong |
+| Left mouse button or Space, or a flick of the mouse | Throw the ball up, swing. A ring closes around your feet: swing when it meets the inner one. Early or late aims the ball |
+| Right mouse button, Q | Lob, slice |
+| V, E twice | View, leave |
 
 | In the car | |
 |---|---|

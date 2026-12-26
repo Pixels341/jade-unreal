@@ -1,0 +1,70 @@
+# tennis: the menu, both views, a serve of one's own, and the computer against itself
+wait 3
+goto 1730 1500 110 -90
+wait .5
+shot te-01-court
+press E
+release E
+wait .3
+shot te-02-menu
+press Escape
+release Escape
+wait .1
+press Escape
+release Escape
+wait .3
+tennis 1 0 0
+wait 1.2
+shot te-03-serve
+tennis?
+press SpaceBar
+release SpaceBar
+wait .30
+shot te-04-toss
+wait .54
+press SpaceBar
+release SpaceBar
+wait .10
+shot te-05-serving
+wait .12
+shot te-06-hit
+wait .4
+tennis?
+wait .5
+shot te-07-away
+rally 1
+wait 5
+pace rally
+press V
+release V
+wait 1.2
+shot te-08-near
+wait .35
+shot te-09-near
+tennis?
+wait .5
+shot te-10-near
+wait .5
+shot te-11-near
+wait 6
+tennis?
+press V
+release V
+wait 9
+tennis?
+shot te-12
+wait 12
+tennis?
+shot te-13
+wait 12
+tennis?
+pace end
+press E
+release E
+wait .3
+press E
+release E
+wait 1
+shot te-14-left
+where
+quit

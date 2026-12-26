@@ -129,6 +129,11 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 	else if (Verb == TEXT("ride") && W.Num() > 1) { for (int32 I = 0; I < JadeCars::All().Num(); ++I) if (W[1] == JadeCars::All()[I].Id) AJadeRace::Choose(I); }
 	else if (Verb == TEXT("race?")) { if (const AJadeRace* Race = AJadeRace::Of(GetWorld())) Note(Race->Note()); else Note(TEXT("no race")); }
 	else if (Verb == TEXT("battle")) { FJadeFight R; R.Crew = FMath::RoundToInt(Number(1, 9.f)); R.Level = FMath::RoundToInt(Number(2, 1.f)); R.bNight = Number(3) > 0.f; R.Seed = FMath::RoundToInt(Number(4, 7.f)); AJadeBattle::Open(*GetWorld(), R); }
+	else if (Verb == TEXT("tennis")) { FJadeMatch M; M.Level = FMath::RoundToInt(Number(1, 1.f)); M.Length = FMath::RoundToInt(Number(2)); M.First = FMath::RoundToInt(Number(3)); AJadeTennis::Open(*GetWorld(), M); }
+	else if (Verb == TEXT("tennis?")) { if (const AJadeTennis* T = AJadeTennis::Of(GetWorld())) Note(T->Note()); else Note(TEXT("no match")); }
+	else if (Verb == TEXT("rally")) { if (AJadeTennis* T = AJadeTennis::Of(GetWorld())) T->bAuto = Number(1, 1.f) > 0.f; }      // the computer plays this side too
+	else if (Verb == TEXT("ask")) { const UJadeLink* L = GetWorld()->GetSubsystem<UJadeLink>(); for (int32 I = 0; L && I < UJadeLink::Seats; ++I) if (L->Other(I)) { AJadeTennis::Ask(*GetWorld(), I, FMath::RoundToInt(Number(1))); break; } }
+	else if (Verb == TEXT("yes")) AJadeTennis::Answer(*GetWorld(), true);
 	else if (Verb == TEXT("battle?")) { if (const AJadeBattle* B = AJadeBattle::Of(GetWorld())) Note(B->Note()); else Note(TEXT("no battle")); }
 	else if (Verb == TEXT("loot"))       // to the nearest thing of a kind (0 rifle, 1 pistol, 2 rounds, 3 medkit, 4 claymore, 5 armor, 6 crate, 7 sniper rifle)
 	{
