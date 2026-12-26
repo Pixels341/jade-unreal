@@ -480,7 +480,7 @@ void AJadeBattle::Bots(float Dt)
 			FTarget& T = Seen.AddDefaulted_GetRef();
 			T.Id = O.Id;
 			if (O.Bot) { T.Feet = O.Bot->Pos; T.Speed = O.Bot->Vel; T.Loud = O.Bot->Loud; }
-			else { T.Feet = B->Feet(); T.Speed = B->Moving(); T.Tall = B->Ducked() ? 118.f : 168.f; T.Loud = O.Age; if (O.Id == Me && Safe > 0.f) Seen.Pop(); }
+			else { T.Feet = B->Feet(); T.Speed = B->Moving(); T.Tall = B->Prone.On() ? 48.f : B->Ducked() ? 118.f : 168.f; T.Loud = O.Age; if (O.Id == Me && Safe > 0.f) Seen.Pop(); }
 		}
 		if (Now != EPhase::Wait) for (FOne& O : All) if (O.Bot) O.Bot->Think(Dt, *this);
 	}

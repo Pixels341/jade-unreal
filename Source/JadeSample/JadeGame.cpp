@@ -396,7 +396,7 @@ void AJadeHUD::DrawHUD()
 		const float Fade = FMath::Clamp(14.f - Told, 0.f, 1.f);
 		if (Fade > 0.f)
 		{
-			const TCHAR* Lines[] = { TEXT("W A S D   Walk      Shift   Sprint"), TEXT("Space   Jump      C   Crouch"), TEXT("Mouse   Look, shoot, aim      R   Reload      1   Rifle      2   Pistol      3   Knife      4   Sniper rifle      Q   Claymore"), TEXT("V   View      X   Other shoulder      F   Car      Esc   Person, two players, quit") };
+			const TCHAR* Lines[] = { TEXT("W A S D   Walk      Shift   Sprint"), TEXT("Space   Jump      C   Crouch      Hold Ctrl   Lie down, dive"), TEXT("Mouse   Look, shoot, aim      R   Reload      1   Rifle      2   Pistol      3   Knife      4   Sniper rifle      Q   Claymore"), TEXT("V   View      X   Other shoulder      F   Car      Esc   Person, two players, quit") };
 			for (int32 I = 0; I < 4; ++I) Say(Lines[I], 40.f * K, H - (190.f - 38.f * I) * K, 1.05f * K, FLinearColor(1.f, 1.f, 1.f, .8f * Fade));
 		}
 	}

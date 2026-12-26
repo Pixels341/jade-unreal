@@ -1,0 +1,47 @@
+# two players: this one goes down, crawls, rolls and dives in front of the other
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 1
+press Escape
+release Escape
+wait .6
+press H
+release H
+wait 3
+press Escape
+release Escape
+meet
+goto -1950 900 100 0
+look 0 -4
+wait 5
+press LeftControl
+wait .35
+release LeftControl
+wait 1
+press W
+wait 1.5
+release W
+shot ch-1
+press LeftShift
+press D
+wait 1.4
+release D
+release LeftShift
+wait 2
+press SpaceBar
+release SpaceBar
+wait 3
+goto -2150 900 100 0
+wait 1
+press LeftShift
+wait .2
+press LeftControl
+wait .4
+release LeftControl
+release LeftShift
+wait 4
+other
+wait 14
+quit

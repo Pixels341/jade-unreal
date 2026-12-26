@@ -28,7 +28,7 @@ HOW YOU BUILD AND START IT
 
 KEYS
 
-On foot   W A S D walk, Shift sprint, Space jump, C or Ctrl crouch
+On foot   W A S D walk, Shift sprint, Space jump, hold C or tap Ctrl to crouch
           Left mouse shoot, stab or punch, right mouse aim, R reload
           1 rifle, 2 pistol, 3 knife, 4 sniper rifle (the same number again puts it away), H away or out
           Q put down a claymore, E take it back; in the scope the wheel zooms and Shift holds your breath
@@ -37,6 +37,8 @@ On foot   W A S D walk, Shift sprint, Space jump, C or Ctrl crouch
           Esc menu: 1 to 4 choose the person, C the wardrobe (W S choose, A D turn, Enter done),
           L the zombie game Last Stop, R the race track, T tennis, B the battle royale,
           H start a game for up to four, J join with a code, Q quits
+On the ground   Hold Ctrl to lie down, sprint (or hold Shift) and hold Ctrl to dive
+          W A S D crawl, Shift faster, Shift + A or D roll, Space, C or Ctrl get up
 
 Last Stop B put the points away, G flare, F flashlight, T overdrive, Y roulette,
           E boxes (hold it to help a friend up), 1 2 3 choose an upgrade, H rifle away

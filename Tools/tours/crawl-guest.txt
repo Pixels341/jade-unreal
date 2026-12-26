@@ -1,0 +1,69 @@
+# two players: this one watches
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 9
+press Escape
+release Escape
+wait .6
+press Two
+release Two
+wait .4
+press J
+release J
+wait .4
+press Four
+release Four
+wait .2
+press Eight
+release Eight
+wait .2
+press Two
+release Two
+wait .2
+press Six
+release Six
+wait .2
+press Escape
+release Escape
+meet
+goto -1650 900 100 180
+look 180 -8
+wait 5.3
+shot cg-01
+wait .3
+shot cg-02
+wait .8
+shot cg-03
+wait .5
+shot cg-04
+shot cg-05
+shot cg-06
+shot cg-07
+shot cg-08
+wait .5
+shot cg-09
+wait 1
+other
+shot cg-10
+shot cg-11
+shot cg-12
+wait 3.2
+shot cg-13
+shot cg-14
+shot cg-15
+shot cg-16
+shot cg-17
+wait .6
+shot cg-18
+press RightMouseButton
+look 180 -8
+wait .5
+press LeftMouseButton
+wait 1
+release LeftMouseButton
+release RightMouseButton
+other
+wait 1
+quit

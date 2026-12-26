@@ -1,0 +1,24 @@
+# why the green banner by the tennis court is black in the best quality
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+goto 1639.71 -763.17 103.15 90
+wait 3
+shot ba-1-as-is
+exec r.Lumen.ScreenProbeGather.ScreenTraces 0
+wait 1.5
+shot ba-2-no-screen
+exec r.Lumen.ScreenProbeGather.ScreenTraces 1
+exec r.Lumen.ScreenProbeGather.ShortRangeAO 0
+wait 1.5
+shot ba-3-no-ao
+exec r.Lumen.ScreenProbeGather.ShortRangeAO 1
+exec r.Lumen.TraceMeshSDFs 0
+wait 1.5
+shot ba-4-no-mesh
+exec r.Lumen.TraceMeshSDFs 1
+exec r.DistanceFieldAO 0
+wait 1.5
+shot ba-5-no-dfao
+quit

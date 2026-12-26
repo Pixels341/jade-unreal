@@ -27,6 +27,7 @@ namespace
 void AJadeCharacter::Board(AActor* Carrier)
 {
 	if (Car) GetOut();
+	OffGround();
 	if (Ducked()) UnCrouch();
 	Air2 = FJadeSky(); Air2.Is = EJadeSky::Plane; Air2.Carrier = Carrier;
 	Dash = Aim = Move = Air = 0.f; Reload = 0.f; Act = EJadeAct::None;

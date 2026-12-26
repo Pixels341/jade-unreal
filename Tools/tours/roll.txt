@@ -1,0 +1,41 @@
+# rolling sideways, measured
+wait 3
+goto -2040 670 90 60
+be 0
+wait 2
+orbit 180 -20 300 20 55
+press LeftControl
+wait .35
+release LeftControl
+wait 1
+limbs
+press LeftShift
+press D
+wait .2
+limbs
+shot ro-1
+wait .1
+limbs
+shot ro-2
+limbs
+shot ro-3
+limbs
+shot ro-4
+limbs
+shot ro-5
+limbs
+release D
+release LeftShift
+wait .9
+limbs
+shot ro-6
+press W
+wait .2
+limbs
+shot ro-7
+limbs
+shot ro-8
+release W
+wait .6
+limbs
+quit

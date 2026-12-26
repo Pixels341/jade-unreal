@@ -23,6 +23,8 @@ struct FJadePose
 	FJadeLayers Whole;            // the whole body
 	FJadeLayers Upper;            // from the waist up, over the other one
 	float UpperWeight = 0.f;
+	const UAnimSequence* Grip = nullptr;      // the weapon lies in the right hand as it does in this movement
+	float GripWeight = 0.f;
 	float Pitch = 0.f;            // degrees, up is positive
 	float Kick = 0.f;             // degrees of recoil
 	bool bEyes = false;           // seen through her own eyes

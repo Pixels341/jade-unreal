@@ -6,6 +6,7 @@
 #include "JadeArms.h"
 #include "JadeLink.h"
 #include "JadeMoves.h"
+#include "JadeDown.h"
 #include "JadePlay.h"
 #include "JadeSail.h"
 #include "JadeStride.h"
@@ -117,6 +118,11 @@ public:
 	FVector Palm() const;
 	FVector Sweet(EJadeStroke Kind, float High) const;
 	FJadePlay Play;
+	// down on the ground (JadeDown.cpp)
+	void GoDown(bool bShift = false);
+	void ComeUp();
+	void OffGround();
+	FJadeDown Prone;
 	/** One of the claymores went off. */
 	void MineGone();
 	void Tell(const TCHAR* What, float Seconds = 1.6f);
@@ -143,6 +149,8 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UPointLightComponent> Flash;
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<USkeletalMeshComponent> Clothes;
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UJadeSkirt> Skirt;
+	/** Lying down she is as long as she is tall: this is what shots find then. */
+	UPROPERTY() TObjectPtr<UCapsuleComponent> LowBody;
 	UPROPERTY() TObjectPtr<AJadeCar> NearCar;
 	UPROPERTY() TObjectPtr<AJadeCar> Car;
 	UPROPERTY() TObjectPtr<UMaterialInterface> Hole;
@@ -159,6 +167,8 @@ private:
 	float ActTime = 0.f, Drawn = 1.f, Slid = 9.f, Bloom = 0.f, Queued = 0.f, FistUp = 0.f, Guard = 0.f, MineBack = 0.f, FlashLeft = 0.f, Mark = 0.f, WordLeft = 0.f, Power = 6.f, Breath = 4.f, Unrest = 0.f;
 	bool bLanded = false, bOpened = false, bShut = false, bPulled = false, bMarkStrong = false, bWasScoped = false;
 	uint8 Acts = 0;
+	float CtrlHeld = 0.f;
+	bool bCtrlDone = true, bStayLow = false;               // Ctrl: a tap crouches and stays there, held down it goes onto the ground
 	int32 Blow = 0, MineCount = 0;
 	FString Word;
 	float Flow = 0.f, FlowShown = -1.f, DressNear = 0.f;
@@ -187,7 +197,7 @@ private:
 	void SitIn(AJadeCar* Which, bool bAsMate);
 	void Wounds(float Dt);
 	const JadeMoves::FBody& Me() const { return JadeMoves::Bodies[FMath::Max(Who, 0)]; }
-	bool Eyes() const { return View == 2 && !Lying() && Air2.Is == EJadeSky::None && !Play.Racket; }            // lying on the ground there is nothing to see through them
+	bool Eyes() const { return View == 2 && !Lying() && Prone.Shown < .3f && Air2.Is == EJadeSky::None && !Play.Racket; }            // lying on the ground there is nothing to see through them
 	void HeadOff(bool bOff);
 	void Swing(float Dt);
 	void Pieces(USkinnedMeshComponent* Of, const FString& Which, bool bShow) const;
@@ -210,6 +220,15 @@ private:
 	void Aloft(float Dt);
 	void Sails(float Dt);
 	void Soar(struct FJadePose& P) const;
+	void Crawl(float Dt, const FVector& Stick, bool bFast, bool bAim, float LookYaw);
+	void CrawlShown(float Dt);
+	void Pulling(float Dt, float Pace, float Across, float Swivel);
+	void Lay(float Dt);
+	void Flatten(float Dt);
+	void Grovel(struct FJadePose& P) const;
+	void Dust(int32 Many, float Strong) const;
+	void Shrink(float HalfHeight);
+	bool CanStand() const;
 	void Racketing(float Dt);
 	void Racketed(struct FJadePose& P) const;
 	void SkyCamera(float Dt, FMinimalViewInfo& Out);

@@ -16,7 +16,8 @@ struct FJadeState
 	uint32 Count = 0;
 	uint8 Person = 0, Outfit = 0, Flags = 0, Shots = 0, Colour = 0, CarFlags = 0, Gun = 0, Act = 0, Acts = 0;
 	int8 Car = -1, Gas = 0, Steer = 0, Bend[3] = {};
-	uint8 Sky = 0, Racket = 0, Strokes = 0, Moves = 0, Has = 0;            // with a racket: which one, how many strokes so far, which stroke, what else (JadePlay.h)
+	int8 Roll = 0;                                                         // on the ground: how far she has rolled, half a turn is 127
+	uint8 Low = 0, Sky = 0, Racket = 0, Strokes = 0, Moves = 0, Has = 0;            // with a racket: which one, how many strokes so far, which stroke, what else (JadePlay.h)
 	float Until = 0.f, Toss = 0.f, High = 0.f;
 	FVector3f Hit = FVector3f::ZeroVector;
 	FVector3f Feet = FVector3f::ZeroVector, Speed = FVector3f::ZeroVector, CarAt = FVector3f::ZeroVector, CarSpeed = FVector3f::ZeroVector;

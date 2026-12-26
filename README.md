@@ -54,7 +54,11 @@ The models of the outfits are too big for this repository. A version you build y
 | On foot | |
 |---|---|
 | W A S D, Shift | Walk, sprint |
-| Space, C | Jump, crouch |
+| Space | Jump |
+| C (hold), Ctrl (tap) | Crouch: C as long as you hold it, Ctrl stays down until the next tap |
+| Ctrl (hold) | Lie down and crawl; while sprinting or with Shift held, dive forward straight into the crawl |
+| Shift + A or D | Roll sideways while lying down |
+| Space, C or Ctrl | Get up again |
 | Mouse | Look, shoot, aim |
 | R | Reload |
 | 1, 2, 3, 4 | Rifle, pistol, knife, sniper rifle; the same number once more puts it away |

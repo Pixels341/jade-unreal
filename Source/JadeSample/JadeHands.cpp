@@ -188,7 +188,7 @@ void AJadeCharacter::Weapons(APlayerController& PC, bool bTrigger, float Dt)
 	if (PC.WasInputKeyJustPressed(EKeys::H) || PC.WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top)) Choose(Want == EJadeGun::None ? Before : EJadeGun::None);
 
 	const bool bOnFoot = GetCharacterMovement()->IsMovingOnGround();
-	if (!Game && Act == EJadeAct::None && bOnFoot && (PC.WasInputKeyJustPressed(EKeys::Q) || PC.WasInputKeyJustPressed(EKeys::Gamepad_DPad_Down)))
+	if (!Game && Act == EJadeAct::None && bOnFoot && !Prone.On() && (PC.WasInputKeyJustPressed(EKeys::Q) || PC.WasInputKeyJustPressed(EKeys::Gamepad_DPad_Down)))
 	{
 		if (Arms.Mines > 0) { Reload = 0.f; Do(EJadeAct::Plant); } else { Tell(TEXT("No claymores left")); AJadeFx::Say2D(this, TEXT("Dry"), .4f); }
 	}
@@ -248,7 +248,7 @@ void AJadeCharacter::Fire()
 	--In; ++Fired;
 	FVector From; FRotator Turned;
 	PC->GetPlayerViewPoint(From, Turned);
-	const float Loose = Game ? 1.f : (1.f + .8f * Move + Bloom) * (Flying() ? 2.2f : 1.f) * (1.f - .25f * Low);
+	const float Loose = Game ? 1.f : (1.f + .8f * Move + Bloom) * (Flying() ? 2.2f : 1.f) * (1.f - .25f * Low) * (Prone.Lies() ? .6f : 1.f);
 	const FVector Way3 = FMath::VRandCone(Turned.Vector(), FMath::Lerp(G.Loose, G.Sure, Scoped() ? 1.f : Gun == EJadeGun::Sniper ? 0.f : Aim) * (bRifle ? Arms.Spread : 1.f) * Loose);
 	Bloom = FMath::Min(1.6f, Bloom + (G.bAuto ? .16f : .35f));
 	FRotator Now = PC->GetControlRotation();
@@ -268,8 +268,9 @@ void AJadeCharacter::Fire()
 	if (AJadeCharacter* Whom = Cast<AJadeCharacter>(Hit.GetActor()))
 	{
 		const double High1 = Hit.ImpactPoint.Z - Whom->GetActorLocation().Z;
-		const bool bHead = High1 > (Whom->Ducked() ? 34. : 54.);
-		Strike(*Whom, bHead ? G.Head : High1 < -22. ? G.Legs : G.Chest, Way3, 0.f, bHead, AJadeBattle::Shot, Hit.ImpactPoint);
+		const double Along = FVector::DotProduct(Hit.ImpactPoint - Whom->GetActorLocation(), Whom->GetActorForwardVector());
+		const bool bFlat = Whom->Prone.On(), bHead = bFlat ? Along > 56. : High1 > (Whom->Ducked() ? 34. : 54.);
+		Strike(*Whom, bHead ? G.Head : (bFlat ? Along < -12. : High1 < -22.) ? G.Legs : G.Chest, Way3, 0.f, bHead, AJadeBattle::Shot, Hit.ImpactPoint);
 		if (Fx) Fx->Impact(Hit.ImpactPoint, -Way3, true);
 		AJadeFx::Say(this, TEXT("Hit_body"), Hit.ImpactPoint, .8f, 9000.f);
 		return;
@@ -333,7 +334,7 @@ void AJadeCharacter::Parts()
 }
 
 /** Through the scope: only when the sniper rifle is up and still. */
-bool AJadeCharacter::Scoped() const { return !bGuest && Gun == EJadeGun::Sniper && Aim > .86f && Reload <= 0.f && !(Act == EJadeAct::Bolt && ActTime > .14f && ActTime < 1.04f) && !Lying() && !Car; }
+bool AJadeCharacter::Scoped() const { return !bGuest && Gun == EJadeGun::Sniper && Aim > .86f && Reload <= 0.f && !(Act == EJadeAct::Bolt && ActTime > .14f && ActTime < 1.04f) && !Lying() && !Car && !Prone.Busy(); }
 
 FString AJadeCharacter::HandsNote() const
 {

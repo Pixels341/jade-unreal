@@ -36,7 +36,7 @@
 
 namespace
 {
-	constexpr float WalkSpeed = 285.f, AimSpeed = 165.f, LowSpeed = 150.f, SprintSpeed = JadeMoves::SprintSpeed, Half = 86.f;
+	constexpr float WalkSpeed = 285.f, AimSpeed = 165.f, LowSpeed = 150.f, LowRunSpeed = 270.f, SprintSpeed = JadeMoves::SprintSpeed, Half = 86.f;
 	float Ease(float A, float B, float K, float Dt) { return A + (B - A) * (1.f - FMath::Exp(-Dt * K)); }
 	/** Whether the place in the cycle went past a moment. */
 	bool Passed(float From, float To, float At) { const float A = FMath::Frac(At - From), B = FMath::Frac(To - From); return A > 0.f && A <= B && B < .5f; }
@@ -73,6 +73,14 @@ AJadeCharacter::AJadeCharacter()
 	Skirt = CreateDefaultSubobject<UJadeSkirt>(TEXT("Skirt"));
 	Skirt->SetupAttachment(M);
 	Skirt->AddTickPrerequisiteComponent(M);
+
+	LowBody = CreateDefaultSubobject<UCapsuleComponent>(TEXT("LowBody"));
+	LowBody->SetupAttachment(RootComponent);
+	LowBody->InitCapsuleSize(17.f, 84.f);
+	LowBody->SetRelativeLocationAndRotation(FVector(-4.f, 0.f, -19.f), FRotator(90.f, 0.f, 0.f));
+	LowBody->SetCollisionResponseToAllChannels(ECR_Ignore);
+	LowBody->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+	LowBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
 	Flash = CreateDefaultSubobject<UPointLightComponent>(TEXT("Flash"));
 	Flash->SetupAttachment(Rifle);
@@ -156,7 +164,7 @@ void AJadeCharacter::Become(int32 Which)
 	GConfig->Flush(false, GGameUserSettingsIni);
 }
 
-bool AJadeCharacter::Ducked() const { return bGuest ? (Theirs.Flags & FJadeState::Duck) != 0 : GetCharacterMovement()->IsCrouching(); }
+bool AJadeCharacter::Ducked() const { return bGuest ? (Theirs.Flags & FJadeState::Duck) != 0 : !Prone.On() && GetCharacterMovement()->IsCrouching(); }
 bool AJadeCharacter::Flying() const { return bGuest ? (Theirs.Flags & FJadeState::Air) != 0 : GetCharacterMovement()->IsFalling(); }
 FRotator AJadeCharacter::Look() const { return bGuest ? FRotator(Theirs.LookPitch, Theirs.LookYaw, 0.f) : GetController() ? GetController()->GetControlRotation() : GetActorRotation(); }
 const UAnimSequence* AJadeCharacter::Clip(const TCHAR* Name) const { const TObjectPtr<UAnimSequence>* Found = Clips.Find(FName(Name)); return Found ? Found->Get() : nullptr; }
@@ -200,7 +208,7 @@ void AJadeCharacter::Hands(float Dt)
 		const auto Shut = [&](const FVector& D) { return JadeBorder::Beyond(*GetWorld(), P + D.GetSafeNormal() * 70., Query, 60.) > Here; };
 		if (Shut(Onward)) Onward = FMath::Abs(Onward.X) > .1 && !Shut(FVector(Onward.X, 0., 0.)) ? FVector(Onward.X, 0., 0.) : FMath::Abs(Onward.Y) > .1 && !Shut(FVector(0., Onward.Y, 0.)) ? FVector(0., Onward.Y, 0.) : FVector::ZeroVector;
 	}
-	AddMovementInput(Onward);
+	if (!Prone.On()) AddMovementInput(Onward);
 	// fallen into deep water: it carries, up to the shoulders
 	if (const double Under = JadeBorder::Water - 125. - (GetActorLocation().Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight()); Under > 0. && Under < 3000.)
 	{
@@ -211,11 +219,17 @@ void AJadeCharacter::Hands(float Dt)
 	else if (GetActorLocation().Z < -9000.) SetActorLocation(FVector(-1950., 500., 110.), false, nullptr, ETeleportType::TeleportPhysics);
 
 	const bool bTrigger = PC->IsInputKeyDown(EKeys::LeftMouseButton) || PC->GetInputAnalogKeyState(EKeys::Gamepad_RightTriggerAxis) > .4f, bPlanting = Act == EJadeAct::Plant;
-	const bool bAim = Spec().Of > 0 && Reload <= 0.f && !bPlanting && (PC->IsInputKeyDown(EKeys::RightMouseButton) || PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftTriggerAxis) > .4f);
-	const bool bRun = !bPlanting && !(FistUp > 0.f && Act != EJadeAct::None) && (PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::Gamepad_LeftThumbstick)) && Stick1.X > .5 && !bAim && !(bTrigger && HasRifle());
-	if (PC->WasInputKeyJustPressed(EKeys::C) || PC->WasInputKeyJustPressed(EKeys::LeftControl) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right)) { if (Ducked()) UnCrouch(); else Crouch(); }
-	if (bRun && Ducked()) UnCrouch();
-	if (PC->WasInputKeyJustPressed(EKeys::SpaceBar) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom)) { if (Ducked()) UnCrouch(); else { bLeap = Dash > .5f; Jump(); } }
+	const bool bAim = Spec().Of > 0 && Reload <= 0.f && !bPlanting && !Prone.Busy() && (PC->IsInputKeyDown(EKeys::RightMouseButton) || PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftTriggerAxis) > .4f);
+	const bool bShift = PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::Gamepad_LeftThumbstick), bLow = Ducked();
+	const bool bRun = !bPlanting && !Prone.On() && !bLow && !(FistUp > 0.f && Act != EJadeAct::None) && (PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::Gamepad_LeftThumbstick)) && Stick1.X > .5 && !bAim && !(bTrigger && HasRifle());
+	// C crouches as long as it is held. Ctrl: a tap goes down into the crouch or up again, held down it is the ground, and out of a sprint a dive
+	const auto Any = [PC](bool (APlayerController::*What)(FKey) const) { return (PC->*What)(EKeys::LeftControl) || (PC->*What)(EKeys::RightControl) || (PC->*What)(EKeys::Gamepad_FaceButton_Right); };
+	if (Any(&APlayerController::WasInputKeyJustPressed)) { CtrlHeld = 0.f; bCtrlDone = false; }
+	if (!bCtrlDone && Any(&APlayerController::IsInputKeyDown) && (CtrlHeld += Dt) > .21f) { bCtrlDone = true; bStayLow = false; if (Prone.On()) ComeUp(); else GoDown(bShift); }
+	if (!bCtrlDone && Any(&APlayerController::WasInputKeyJustReleased)) { bCtrlDone = true; if (Prone.On()) ComeUp(); else bStayLow = !bStayLow; }
+	if (Prone.On() && PC->WasInputKeyJustPressed(EKeys::C)) ComeUp();
+	if (!Prone.On()) { const bool bDuck = bStayLow || PC->IsInputKeyDown(EKeys::C); if (bDuck && !Ducked()) Crouch(); else if (!bDuck && Ducked()) UnCrouch(); }
+	if (PC->WasInputKeyJustPressed(EKeys::SpaceBar) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom)) { if (Prone.On()) ComeUp(); else if (Ducked()) bStayLow = false; else { bLeap = Dash > .5f; Jump(); } }
 	if (PC->WasInputKeyJustPressed(EKeys::V) || PC->WasInputKeyJustPressed(EKeys::Gamepad_Special_Left)) { View = (View + 1) % 3; Eye = FVector::ZeroVector; }
 	if (PC->WasInputKeyJustPressed(EKeys::X)) Shoulder = -Shoulder;
 	if (NearCar && (PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left))) { GetIn(NearCar); return; }
@@ -226,8 +240,11 @@ void AJadeCharacter::Hands(float Dt)
 	Aim = Ease(Aim, bAim ? 1.f : 0.f, bAim ? 15.f : 11.f, Dt);
 	Hot = FMath::Max(0.f, Hot - Dt);
 	UCharacterMovementComponent* C = GetCharacterMovement();
+	C->MaxWalkSpeedCrouched = bShift && Stick1.X > .5 && !bAim && !(bTrigger && HasRifle()) ? LowRunSpeed : LowSpeed;
 	const float Aside = static_cast<float>(FMath::Abs(Stick1.Y)), Behind = Stick1.X < 0. ? 1.f : 0.f;
 	C->MaxWalkSpeed = bRun ? SprintSpeed : FMath::Lerp(WalkSpeed * (1.f - .10f * Aside - .18f * Behind), AimSpeed, Aim);
+
+	if (Prone.On()) Crawl(Dt, Onward, bShift, bAim || (bTrigger && HasRifle()), Now.Yaw);
 
 	if (bScope)
 	{
@@ -236,7 +253,7 @@ void AJadeCharacter::Hands(float Dt)
 		Breath = FMath::Clamp(Breath + (bStill ? -Dt : PC->IsInputKeyDown(EKeys::LeftShift) ? 0.f : Dt * .7f), 0.f, 4.f);
 		Unrest = FMath::FInterpTo(Unrest, bStill ? .08f : 1.f + Move * 2.f, Dt, 4.f);
 	}
-	Weapons(*PC, bTrigger, Dt);
+	Weapons(*PC, bTrigger && !(Prone.On() && (Prone.Busy() || Gun == EJadeGun::None || Gun == EJadeGun::Knife)), Dt);
 	if ((FlashLeft -= Dt) <= 0.f && Flash->IsVisible()) Flash->SetVisibility(false);
 }
 
@@ -256,6 +273,7 @@ FJadeState AJadeCharacter::Shown() const
 		S.Moves = static_cast<uint8>(Play.Kind) | static_cast<uint8>(Play.Taken) << 3; S.Has = (Play.bServes ? 1 : 0) | (Play.bLoad ? 2 : 0) | (Play.bBall ? 4 : 0);
 		S.Bend[0] = static_cast<int8>(Play.Look.X); S.Bend[1] = static_cast<int8>(Play.Look.Y);
 	}
+	S.Low = static_cast<uint8>(Prone.Is) | (Prone.bStood ? 8 : 0); S.Roll = static_cast<int8>(FMath::RoundToInt(FMath::Atan2(FMath::Sin(Prone.Roll), FMath::Cos(Prone.Roll)) * 127.f / PI));
 	S.Yaw = GetActorRotation().Yaw;
 	const FRotator L = Look();
 	S.LookYaw = L.Yaw; S.LookPitch = FRotator::NormalizeAxis(L.Pitch);
@@ -312,7 +330,7 @@ void AJadeCharacter::Follow(float Dt)
 	}
 	if (Car) { if (!bMate) Car->Follow(Theirs, Age, Dt); return; }
 
-	const float Tall = Ducked() ? 62.f : Half;
+	const float Tall = (Theirs.Low & 7) != 0 ? FJadeDown::High : Ducked() ? 62.f : Half;
 	if (!FMath::IsNearlyEqual(GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight(), Tall)) { GetCapsuleComponent()->SetCapsuleHalfHeight(Tall); GetMesh()->SetRelativeLocation(FVector(0.f, 0.f, -Tall)); }
 	const FVector Goal = FVector(Theirs.Feet) + FVector(0.f, 0.f, Tall) + FVector(Theirs.Speed) * FMath::Min(Age, .25f), Is = GetActorLocation();
 	SetActorLocation(FVector::DistSquared(Is, Goal) > FMath::Square(500.) ? Goal : FMath::VInterpTo(Is, Goal, Dt, 20.f), false, nullptr, ETeleportType::TeleportPhysics);
@@ -344,6 +362,7 @@ void AJadeCharacter::Hurt(float Much, int32 By, const FVector& Shove)
 	if (!bGuest) AJadeFx::Say2D(this, TEXT("Hurt"), .7f);
 	if (Life > 0.f) return;
 	Life = 0.f; Down = 3.2f;
+	if (Prone.On()) { Prone.Is = EJadeLow::Lie; Prone.Since = 9.f; Prone.Spin = 0.f; Prone.Pace = Prone.Across = 0.f; }
 	if (Car) GetOut();
 	if (Battle) { Down = 1e9f; Reload = 0.f; Battle->Fell(By); return; }
 	if (AJadeLast* Game = AJadeLast::Of(GetWorld())) { Down = 1e9f; Reload = 0.f; Game->Fell(); return; }   // there somebody has to help
@@ -353,6 +372,7 @@ void AJadeCharacter::Hurt(float Much, int32 By, const FVector& Shove)
 void AJadeCharacter::Rise(float Health, bool bLoaded)
 {
 	Down = 0.f; Life = Health; Sting = 0.f; Reload = 0.f;
+	OffGround();
 	if (bLoaded) for (int32 I = 0; I < JadeArms::Count; ++I) Rounds[I] = JadeArms::Guns[I].Of;
 	Eye = FVector::ZeroVector;
 }
@@ -371,8 +391,8 @@ void AJadeCharacter::Wounds(float Dt)
 		Eye = FVector::ZeroVector;
 	}
 	else if (Down <= 0.f && Calm <= 0.f) Life = FMath::Min(100.f, Life + 30.f * Dt);
-	Lie = Ease(Lie, Down > 0.f ? 1.f : 0.f, Down > 0.f ? 7.f : 14.f, Dt);
-	if (!Car && !InSky()) GetMesh()->SetRelativeRotation(FQuat(FRotator(0.f, -90.f, 0.f)) * FQuat(FVector::XAxisVector, -Lie * 1.5f));
+	Lie = Ease(Lie, Down > 0.f && !Prone.On() ? 1.f : 0.f, Down > 0.f ? 7.f : 14.f, Dt);
+	if (!Car && !InSky() && Prone.Shown <= 0.f) GetMesh()->SetRelativeRotation(FQuat(FRotator(0.f, -90.f, 0.f)) * FQuat(FVector::XAxisVector, -Lie * 1.5f));
 }
 
 // ---------------------------------------------------------------- how she moves
@@ -394,7 +414,7 @@ void AJadeCharacter::Legs(float Dt)
 	const float LookYaw = Look().Yaw;
 	if (Play.bLed) Yaw += FMath::FindDeltaAngleDegrees(Yaw, Play.Yaw) * (1.f - FMath::Exp(-Dt * 12.f));
 	else if (bGuest) Yaw += FMath::FindDeltaAngleDegrees(Yaw, Theirs.Yaw) * (1.f - FMath::Exp(-Dt * 20.f));
-	else if (Down > 0.f) {}
+	else if (Down > 0.f || Prone.On()) {}
 	else if (Eyes()) Yaw = LookYaw;
 	else if ((HasRifle() || FistUp > 0.f) && Dash < .5f) Yaw += FMath::FindDeltaAngleDegrees(Yaw, LookYaw) * (1.f - FMath::Exp(-Dt * (Speed > 20.f || Aim > .1f || Hot > 0.f ? 16.f : 7.f)));
 	else if (Speed > 25.f) Yaw += FMath::FindDeltaAngleDegrees(Yaw, static_cast<float>(V.Rotation().Yaw)) * (1.f - FMath::Exp(-Dt * 12.f));
@@ -402,7 +422,7 @@ void AJadeCharacter::Legs(float Dt)
 
 	const FVector Own = GetActorRotation().UnrotateVector(V);
 	if (Speed > 15.f) { FVector2D Now(Own.X, Own.Y); Now.Normalize(); Way += (Now - Way) * (1. - FMath::Exp(-Dt * 14.)); }
-	Move = Ease(Move, FMath::Clamp(Speed / 95.f, 0.f, 1.f), 15.f, Dt);
+	Move = Ease(Move, Prone.On() ? 0.f : FMath::Clamp(Speed / 95.f, 0.f, 1.f), 15.f, Dt);
 	Low = Ease(Low, Ducked() ? 1.f : 0.f, 11.f, Dt);
 	Air = Ease(Air, bFlying ? 1.f : 0.f, bFlying ? 18.f : 11.f, Dt);
 	AirTime = bFlying ? AirTime + Dt : 0.f;
@@ -417,7 +437,7 @@ void AJadeCharacter::Legs(float Dt)
 	const float Aside = FMath::Lerp(static_cast<float>(FMath::Abs(Going.Y)), 0.f, Straight), Slow = FMath::Lerp(Me().JogBackMetres, Me().JogSideMetres, Aside), Ahead = FMath::Lerp(Me().WalkMetres, Me().SprintMetres, Trot);
 	const float Cycle = FMath::Max(40.f, 100.f * FMath::Lerp(FMath::Lerp(Slow, Ahead, HasRifle() || FistUp > 0.f || Eyes() || Play.Racket ? Straight : 1.f), Me().LowMetres * 1.35f, Low));
 	const float Was = Phase;
-	if (!bFlying && Speed > 12.f)
+	if (!bFlying && Speed > 12.f && !Prone.On())
 	{
 		Phase = FMath::Frac(Phase + Speed * Dt / Cycle);
 		if (Passed(Was, Phase, .02f)) Step(true);
@@ -543,6 +563,7 @@ void AJadeCharacter::Animate(float Dt)
 	P.Pitch = Eyes() ? Pitch + Dip + Raised : bSquare ? Pitch * (1.f - .7f * Dash) + Dip : 0.f;
 	P.Kick = Kick;
 	P.Sway = Sway;
+	Grovel(P);
 	Anim->Pose = P;
 }
 
@@ -551,6 +572,7 @@ void AJadeCharacter::GetIn(AJadeCar* Which)
 {
 	APlayerController* PC = Cast<APlayerController>(GetController());
 	if (!PC || !Which || !Which->Room()) return;
+	OffGround(); bStayLow = false;
 	if (Ducked()) UnCrouch();
 	GetCharacterMovement()->StopMovementImmediately();
 	GetCharacterMovement()->DisableMovement();
@@ -641,7 +663,7 @@ void AJadeCharacter::Dress(bool bOn)
 {
 	if (bOn == bDressing) return;
 	bDressing = bOn; DressNear = 0.f; DressTurn = 25.f;
-	if (bOn) { if (Ducked()) UnCrouch(); Dash = Aim = 0.f; Kept = Want; Want = EJadeGun::None; Hold(EJadeGun::None); Drawn = 1.f; Act = EJadeAct::None; Reload = 0.f; }
+	if (bOn) { OffGround(); bStayLow = false; if (Ducked()) UnCrouch(); Dash = Aim = 0.f; Kept = Want; Want = EJadeGun::None; Hold(EJadeGun::None); Drawn = 1.f; Act = EJadeAct::None; Reload = 0.f; }
 	else Want = Kept;
 	Eye = FVector::ZeroVector;
 }
@@ -708,6 +730,8 @@ void AJadeCharacter::Tick(float Dt)
 	if (!bGuest && !bDressing) Hands(Dt);
 	if (Car) return;
 	Legs(Dt);
+	if (bGuest) CrawlShown(Dt);
+	Flatten(Dt);
 	Acting(Dt);
 	Animate(Dt);
 	Parts();
@@ -776,7 +800,8 @@ void AJadeCharacter::CalcCamera(float Dt, FMinimalViewInfo& Out)
 	Distance = Ease(Distance, FMath::Lerp(View ? 275.f : 155.f, 92.f, Aim) + S.Back, 11.f, Dt);
 	Side = Ease(Side, FMath::Lerp(View ? 58.f : 40.f, 33.f, Aim), 11.f, Dt);
 	High = Ease(High, FMath::Lerp(View ? 16.f : 5.f, 3.f, Aim) - S.Low, 11.f, Dt);
-	const FVector Head = GetActorLocation() + FVector(0.f, 0.f, (Ducked() ? 62.f : Half) - 24.f - (Ducked() ? 6.f : 0.f) + (Me().Eyes - 160.f) * (Ducked() ? .6f : 1.f));
+	Prone.View = Ease(Prone.View, Prone.On() && Prone.Is != EJadeLow::Rise ? 1.f : 0.f, 7.f, Dt);
+	const FVector Head = Prone.On() || Prone.View > .01f ? Feet() + FVector(0.f, 0.f, FMath::Lerp(2.f * Half - 24.f + Me().Eyes - 160.f, 56.f, Prone.View)) : GetActorLocation() + FVector(0.f, 0.f, (Ducked() ? 62.f : Half) - 24.f - (Ducked() ? 6.f : 0.f) + (Me().Eyes - 160.f) * (Ducked() ? .6f : 1.f));
 	Eye = Eye.IsNearlyZero() ? Head : FMath::VInterpTo(Eye, Head, Dt, 26.f);
 	const FVector Goal = Eye + Right * (Side * ShoulderNow + S.Side) + FVector(0.f, 0.f, High + S.Up) - Ahead * Distance;
 	FHitResult Hit;

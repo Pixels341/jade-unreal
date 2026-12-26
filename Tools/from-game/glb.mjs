@@ -17,8 +17,14 @@ export class Writer {
   }
   save(path) { this.j.buffers[0].byteLength = this.size; let t = Buffer.from(JSON.stringify(this.j)); t = Buffer.concat([t, Buffer.alloc((4 - t.length % 4) % 4, 32)]); const h = Buffer.alloc(20), b = Buffer.alloc(8); h.write('glTF', 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + t.length + this.size, 8); h.writeUInt32LE(t.length, 12); h.writeUInt32LE(0x4e4f534a, 16); b.writeUInt32LE(this.size, 0); b.writeUInt32LE(0x004e4942, 4); writeFileSync(path, Buffer.concat([h, t, b, ...this.parts])); return 28 + t.length + this.size; }
 }
+/** Every triangle looks to the side its corners say: otherwise Unreal lights it from behind. Leaves are rounded on purpose and stay. */
+export function agree(p) {
+  if (!p.nrm || !p.idx || /leaf|petal|vine|gras/i.test(p.mat)) return p; const P = p.pos, N = p.nrm, I = p.idx;
+  for (let i = 0; i < I.length; i += 3) { const [a, b, c] = [I[i] * 3, I[i + 1] * 3, I[i + 2] * 3], u = [0, 1, 2].map((k) => P[b + k] - P[a + k]), v = [0, 1, 2].map((k) => P[c + k] - P[a + k]), g = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; let d = 0; for (let k = 0; k < 3; k++) d += g[k] * (N[a + k] + N[b + k] + N[c + k]); if (d < 0) [I[i + 1], I[i + 2]] = [I[i + 2], I[i + 1]]; }
+  return p;
+}
 /** One model that stands still. */
-export function still(path, name, parts) { const w = new Writer(); w.j.meshes.push({ name, primitives: parts.filter((p) => p.idx.length).map((p) => w.primitive(p)) }); w.j.nodes.push({ name, mesh: 0 }); w.j.scenes[0].nodes.push(0); return w.save(path); }
+export function still(path, name, parts) { parts.forEach(agree); const w = new Writer(); w.j.meshes.push({ name, primitives: parts.filter((p) => p.idx.length).map((p) => w.primitive(p)) }); w.j.nodes.push({ name, mesh: 0 }); w.j.scenes[0].nodes.push(0); return w.save(path); }
 
 export class Reader {
   constructor(path) { const b = readFileSync(path), n = b.readUInt32LE(12); this.j = JSON.parse(b.subarray(20, 20 + n)); this.bin = b.subarray(28 + n); }

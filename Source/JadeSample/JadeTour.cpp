@@ -93,6 +93,14 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 	else if (Verb == TEXT("wear") && Jade) Jade->Wear(FMath::RoundToInt(Number(1)));
 	else if (Verb == TEXT("side") && Jade) Jade->DressTurn = Number(1);
 	else if (Verb == TEXT("shot")) { FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Tour") / W[1] + TEXT(".png")), true, false); Wait = .25f; }
+	else if (Verb == TEXT("limbs") && Who)                         // where her head, hips and feet are, seen from her place, and how she is turned
+	{
+		const AJadeCharacter* Her = Cast<AJadeCharacter>(Who);
+		if (!Her) return;
+		const USkeletalMeshComponent* M = Her->GetMesh();
+		const auto Of = [&](const TCHAR* Bone) { return Who->GetActorTransform().InverseTransformPosition(M->GetSocketLocation(Bone)).ToCompactString(); };
+		Note(FString::Printf(TEXT("head %s hips %s foot %s, yaw %.0f, mesh %s, rolled %.2f tuck %.2f"), *Of(TEXT("Head")), *Of(TEXT("Hips")), *Of(TEXT("LeftFoot")), Who->GetActorRotation().Yaw, *M->GetRelativeRotation().ToCompactString(), Her->Prone.Roll, Her->Prone.Tuck));
+	}
 	else if (Verb == TEXT("where") && Who) { Note(FString::Printf(TEXT("at %s, turned %.0f, speed %.0f"), *Who->GetActorLocation().ToCompactString(), Who->GetActorRotation().Yaw, Who->GetVelocity().Size())); }
 	else if (Verb == TEXT("bounds") && Who)
 	{

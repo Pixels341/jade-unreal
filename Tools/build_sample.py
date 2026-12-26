@@ -611,6 +611,34 @@ def person(who, S, pics, home='/Character/'):
     if missing: note('movements of %s missing: %s' % (name, ', '.join(missing)))
 
 
+def moves():
+    """Only the movements that are missing, from the small files of few.mjs, onto the bones that are there already."""
+    path = GAME + '/_Work/PipeMoves'
+    if eas.does_asset_exist(path): eas.delete_asset(path)
+    if not eas.duplicate_asset(pipeline(True), path): return note('no import settings to copy')
+    for who, name in (('jade', 'Jade'), ('d', 'D'), ('pixels', 'Pixels'), ('robin', 'Robin')):
+        folder, file = GAME + '/Character/Moves' + ('' if who == 'jade' else '_' + name), os.path.join(IMPORT, 'moves', 'few', name + '.glb')
+        clips = read(who + '.json')['clips']
+        if not os.path.exists(file) or all(whole(folder + '/' + c) for c in clips): continue
+        p = eas.load_asset(path)
+        bones = eas.load_asset(GAME + '/Character/' + name + 'Bones')
+        put(p.get_editor_property('common_skeletal_meshes_and_animations_properties'), import_only_animations=True, skeleton=bones)
+        put(p.get_editor_property('mesh_pipeline'), import_static_meshes=False, import_skeletal_meshes=False)
+        eas.save_loaded_asset(p, False)
+        work = GAME + '/_Work/Few' + name
+        if eas.does_directory_exist(work): eas.delete_directory(work)
+        how = unreal.ImportAssetParameters()
+        put(how, is_automated=True, replace_existing=True)
+        how.set_editor_property('override_pipelines', [unreal.SoftObjectPath(path + '.PipeMoves')])
+        unreal.InterchangeManager.get_interchange_manager_scripted().import_asset(work, unreal.InterchangeManager.create_source_data(file), how)
+        for a in [eas.load_asset(n) for n in eas.list_assets(work, True, False)]:
+            clip = next((c for c in sorted(clips, key=len, reverse=True) if isinstance(a, unreal.AnimSequence) and (a.get_name() == c or a.get_name().endswith(c))), None)
+            if clip: eas.save_loaded_asset(move(a, folder + '/' + clip), False)
+            else: note('%s: %s is not a movement' % (name, a.get_name()))
+        missing = [c for c in clips if not whole(folder + '/' + c)]
+        note('%s: %s' % (name, 'missing ' + ', '.join(missing) if missing else 'all movements are there'))
+
+
 def outfits(S, pics):
     """The wardrobe: every outfit is a model on the bones of its person, every skirt one on bones of its own."""
     j = read('outfits.json')
@@ -833,6 +861,7 @@ def run():
     if os.environ.get('JADE_ONLY') == 'sky': return sky()
     if os.environ.get('JADE_ONLY') == 'last': return last_stop()
     if os.environ.get('JADE_ONLY') == 'track': return race_track()
+    if os.environ.get('JADE_ONLY') == 'moves': return moves()
     if os.environ.get('JADE_ONLY') == 'skin':   # one material after a change
         wardrobe = read('outfits.json')
         surfaces({n: l for n, l in wardrobe['looks'].items() if l['type'] == 'skin'}, masters(), {}, 'Outfit')

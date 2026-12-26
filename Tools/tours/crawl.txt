@@ -1,0 +1,71 @@
+# down on the ground, seen from the side: sinking down, crawling, rolling, on the back, with a rifle, getting up
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+goto -2040 670 90 60
+be 0
+wait 2
+orbit 90 -10 300 20 55
+press LeftControl
+wait .35
+shot dn-01-sinking
+release LeftControl
+wait .7
+shot dn-02-lying
+press W
+wait .5
+shot dn-03-crawl
+wait .3
+shot dn-04-crawl
+wait .3
+shot dn-05-crawl
+press LeftShift
+wait .6
+shot dn-06-fast
+wait .2
+shot dn-07-fast
+release W
+orbit 180 -20 300 20 55
+press D
+wait .3
+shot dn-08-roll
+wait .1
+shot dn-09-roll
+wait .1
+shot dn-10-roll
+wait .4
+release D
+release LeftShift
+wait .8
+shot dn-11-after
+orbit 90 -14 260 20 55
+wait .3
+shot dn-12-after
+press W
+wait .6
+shot dn-13-rifle
+release W
+press RightMouseButton
+wait .7
+shot dn-14-aim
+orbit
+wait .4
+shot dn-15-aim
+press LeftMouseButton
+wait .15
+shot dn-16-shot
+release LeftMouseButton
+release RightMouseButton
+wait .3
+where
+orbit 90 -10 300 40 55
+press SpaceBar
+release SpaceBar
+wait .35
+shot dn-17-rising
+wait .3
+shot dn-18-rising
+wait .9
+shot dn-19-up
+quit

@@ -106,6 +106,14 @@ bool FJadeAnimProxy::Evaluate(FPoseContext& Output)
 			}
 	}
 
+	if (Pose.Grip && Pose.GripWeight > .002f)
+	{
+		const FCompactPoseBoneIndex Held = Find(Bones, TEXT("Rifle"));
+		FPoseContext One(Output);
+		One.ResetToRefPose();
+		if (Held.GetInt() != INDEX_NONE && Mix({ { Pose.Grip, 1.f, 0.f } }, One) > 0.f) Output.Pose[Held].BlendWith(One.Pose[Held], Pose.GripWeight);
+	}
+
 	// In her mesh, forward is +Y and her left is +X, so a turn about +X looks up.
 	const auto Up = [](const float Degrees) { return FQuat(FVector::XAxisVector, FMath::DegreesToRadians(Degrees)); };
 	if (Pose.bEyes) Turn(Output.Pose, Find(Bones, TEXT("Spine2")), Up(Pose.Pitch + Pose.Kick));   // arms, rifle and eyes go together

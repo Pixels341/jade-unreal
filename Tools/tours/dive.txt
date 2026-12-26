@@ -1,0 +1,68 @@
+# diving out of a sprint and out of standing, crouching with both keys, the run in a crouch
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+goto -2040 670 90 60
+be 0
+wait 2
+orbit 90 -8 420 40 55
+press W
+press LeftShift
+wait 1.2
+press LeftControl
+wait .30
+shot di-01
+release LeftControl
+shot di-02
+shot di-03
+shot di-04
+wait .3
+shot di-05-on
+release W
+release LeftShift
+where
+press C
+release C
+wait 1.6
+goto -2040 670 90 60
+be 1
+wait 1.5
+press LeftShift
+wait .3
+press LeftControl
+wait .25
+shot di-06
+shot di-07
+release LeftControl
+release LeftShift
+shot di-08
+shot di-09
+wait .4
+shot di-10-on
+press SpaceBar
+release SpaceBar
+wait 1.6
+press C
+wait .5
+shot di-11-crouch
+release C
+wait .5
+shot di-12-stands
+press LeftControl
+release LeftControl
+wait .5
+shot di-13-stays
+press W
+press LeftShift
+wait .8
+shot di-14-crouchrun
+wait .3
+where
+release W
+release LeftShift
+press LeftControl
+release LeftControl
+wait .5
+shot di-15-stands
+quit
