@@ -1,0 +1,54 @@
+# weapons with two players (start it with -JadeCode=4826); the other one plays arms-guest.txt
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 1
+press Escape
+release Escape
+wait .6
+press H
+release H
+wait 3
+press Escape
+release Escape
+meet
+goto -1950 900 100 0
+look 0 -4
+gun 2
+wait 7
+# 7 seconds after meeting: the other one has the pistol, then the knife, then the sniper rifle
+other
+shot armsh-1-pistol
+wait 3
+shot armsh-2-load
+wait 4
+other
+shot armsh-3-knife
+wait 5
+other
+shot armsh-4-sniper
+wait 4
+other
+shot armsh-5-down
+# 26 seconds: back again; this one puts down a claymore in front of the other
+wait 7
+goto -1650 900 100 0
+look 0 -4
+wait .5
+press Q
+release Q
+wait 1.4
+shot armsh-6-mine
+goto -1950 900 100 0
+wait 3.6
+shot armsh-7-boom
+wait .4
+shot armsh-7b-boom
+other
+hands
+wait 1
+other
+wait 4
+shot armsh-8-after
+quit

@@ -1,6 +1,6 @@
 JADE SAMPLE FOR UNREAL ENGINE 5
 Four people (Jade, D, Pixels, Robin) with 65 outfits, twelve cars, a motorbike, a four-wheeler,
-a helicopter, a car that drives itself, one rifle (Goshawk) and a country three kilometers wide.
+a helicopter, a car that drives itself, a rifle, a pistol, a sniper rifle, a knife and a country three kilometers wide.
 
 
 WHAT YOU INSTALL ONCE
@@ -29,7 +29,9 @@ HOW YOU BUILD AND START IT
 KEYS
 
 On foot   W A S D walk, Shift sprint, Space jump, C or Ctrl crouch
-          Left mouse shoot, right mouse aim, R reload, 1 rifle away or out
+          Left mouse shoot, stab or punch, right mouse aim, R reload
+          1 rifle, 2 pistol, 3 knife, 4 sniper rifle (the same number again puts it away), H away or out
+          Q put down a claymore, E take it back; in the scope the wheel zooms and Shift holds your breath
           V view (shoulder, further back, first person), X other shoulder
           F get into the nearest car, E back doors of Peppermint
           Esc menu: 1 to 4 choose the person, C the wardrobe (W S choose, A D turn, Enter done),
@@ -58,7 +60,8 @@ WHAT IS IN HERE AND WHAT IS NOT
 
 In:   four people with strands of hair and their own recorded movements,
       65 outfits with skirts and dresses that swing,
-      the rifle with recoil and bullet holes, twelve cars with their insides,
+      a rifle, a pistol, a sniper rifle with a scope, a knife, claymores and fists,
+      a shooting range beside the diner, twelve cars with their insides,
       a motorbike, a four-wheeler, a helicopter and a car that drives itself,
       the zombie game Last Stop for one to four, up to four players with one 4-digit code,
       a race track by day and night with up to seven computer drivers,

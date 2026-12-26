@@ -1,0 +1,672 @@
+{
+ "looks": {
+  "gun_tin": {
+   "type": "model",
+   "color": [
+    0.62,
+    0.63,
+    0.65
+   ],
+   "rough": 0.2800000011920929,
+   "metal": 1,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_tin_dark": {
+   "type": "model",
+   "color": [
+    0.0168,
+    0.0194,
+    0.013
+   ],
+   "rough": 0.5,
+   "metal": 0.6,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": false,
+   "painted": false
+  },
+  "gun_tin_band": {
+   "type": "model",
+   "color": [
+    0.55,
+    0.42,
+    0.09
+   ],
+   "rough": 0.6,
+   "metal": 0.1,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": false,
+   "painted": false
+  },
+  "gun_bronze": {
+   "type": "model",
+   "color": [
+    0.56,
+    0.31,
+    0.11
+   ],
+   "rough": 0.2800000011920929,
+   "metal": 1,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_dark": {
+   "type": "model",
+   "color": [
+    0.006,
+    0.006,
+    0.007
+   ],
+   "rough": 0.699999988079071,
+   "metal": 0.20000000298023224,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_furn": {
+   "type": "model",
+   "color": [
+    0.072,
+    0.08,
+    0.066
+   ],
+   "rough": 0.550000011920929,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_furnd": {
+   "type": "model",
+   "color": [
+    0.04,
+    0.045,
+    0.037
+   ],
+   "rough": 0.699999988079071,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_polyrib": {
+   "type": "model",
+   "color": [
+    0.013,
+    0.013,
+    0.014
+   ],
+   "rough": 0.800000011920929,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_shell": {
+   "type": "model",
+   "color": [
+    0.034,
+    0.038,
+    0.036
+   ],
+   "rough": 0.41999998688697815,
+   "metal": 0.550000011920929,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_steelg": {
+   "type": "model",
+   "color": [
+    0.2,
+    0.205,
+    0.215
+   ],
+   "rough": 0.30000001192092896,
+   "metal": 1,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_lensr": {
+   "type": "model",
+   "color": [
+    0.25,
+    0.08,
+    0.1
+   ],
+   "rough": 0.03999999910593033,
+   "metal": 0.20000000298023224,
+   "alpha": 0.1,
+   "clear": true,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_brass": {
+   "type": "model",
+   "color": [
+    0.78,
+    0.52,
+    0.17
+   ],
+   "rough": 0.25,
+   "metal": 1,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_poly": {
+   "type": "model",
+   "color": [
+    0.02,
+    0.021,
+    0.023
+   ],
+   "rough": 0.5799999833106995,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_dotg": {
+   "type": "model",
+   "color": [
+    0.1,
+    1,
+    0.35
+   ],
+   "rough": 0.4000000059604645,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": [
+    0.05,
+    0.5,
+    0.175
+   ],
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_dotw": {
+   "type": "model",
+   "color": [
+    0.95,
+    0.95,
+    0.9
+   ],
+   "rough": 0.5,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": [
+    0.475,
+    0.475,
+    0.45
+   ],
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_slide": {
+   "type": "model",
+   "color": [
+    0.04,
+    0.043,
+    0.05
+   ],
+   "rough": 0.3400000035762787,
+   "metal": 0.9200000166893005,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_lensb": {
+   "type": "model",
+   "color": [
+    0.012,
+    0.035,
+    0.075
+   ],
+   "rough": 0.05000000074505806,
+   "metal": 0.3499999940395355,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_white": {
+   "type": "model",
+   "color": [
+    0.8,
+    0.8,
+    0.77
+   ],
+   "rough": 0.44999998807907104,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_red": {
+   "type": "model",
+   "color": [
+    0.42,
+    0.01,
+    0.01
+   ],
+   "rough": 0.25,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_olive": {
+   "type": "model",
+   "color": [
+    0.085,
+    0.1,
+    0.045
+   ],
+   "rough": 0.6000000238418579,
+   "metal": 0.10000000149011612,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_olived": {
+   "type": "model",
+   "color": [
+    0.05,
+    0.06,
+    0.028
+   ],
+   "rough": 0.699999988079071,
+   "metal": 0.10000000149011612,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_medg": {
+   "type": "model",
+   "color": [
+    0.03,
+    0.33,
+    0.14
+   ],
+   "rough": 0.44999998807907104,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_straw": {
+   "type": "model",
+   "color": [
+    0.52,
+    0.38,
+    0.15
+   ],
+   "rough": 0.949999988079071,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_twine": {
+   "type": "model",
+   "color": [
+    0.1,
+    0.07,
+    0.04
+   ],
+   "rough": 0.8999999761581421,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_orange": {
+   "type": "model",
+   "color": [
+    0.9,
+    0.2,
+    0.02
+   ],
+   "rough": 0.5,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_wood": {
+   "type": "model",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.7200000286102295,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": "gun_e26702737d",
+   "normal": "gun_297f5c17e8_n",
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_woodd": {
+   "type": "model",
+   "color": [
+    0.2,
+    0.115,
+    0.055
+   ],
+   "rough": 0.800000011920929,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_bottle": {
+   "type": "model",
+   "color": [
+    0.035,
+    0.2,
+    0.06
+   ],
+   "rough": 0.05000000074505806,
+   "metal": 0,
+   "alpha": 0.6200000047683716,
+   "clear": true,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_bottleb": {
+   "type": "model",
+   "color": [
+    0.24,
+    0.085,
+    0.018
+   ],
+   "rough": 0.05000000074505806,
+   "metal": 0,
+   "alpha": 0.6600000262260437,
+   "clear": true,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_canr": {
+   "type": "model",
+   "color": [
+    0.55,
+    0.02,
+    0.025
+   ],
+   "rough": 0.2800000011920929,
+   "metal": 0.75,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_canb": {
+   "type": "model",
+   "color": [
+    0.02,
+    0.12,
+    0.46
+   ],
+   "rough": 0.2800000011920929,
+   "metal": 0.75,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  }
+ },
+ "pictures": {
+  "gun_e26702737d": {
+   "flat": false,
+   "green": false,
+   "file": "gun_e26702737d.png"
+  },
+  "gun_297f5c17e8_n": {
+   "flat": true,
+   "green": true,
+   "file": "gun_297f5c17e8_n.png"
+  }
+ },
+ "models": [
+  "Goshawk",
+  "Goshawk_slide",
+  "Goshawk_mag",
+  "Nightjar",
+  "Nightjar_slide",
+  "Nightjar_mag",
+  "Lanner",
+  "Lanner_slide",
+  "Lanner_mag",
+  "Talon",
+  "Claymore",
+  "Crate",
+  "Crate_lid",
+  "Medkit",
+  "Bale",
+  "Stand",
+  "Plate",
+  "Popper",
+  "Popper_foot",
+  "Bench",
+  "Bottle",
+  "Bottle_brown",
+  "Can_red",
+  "Can_blue",
+  "Board",
+  "Tin"
+ ]
+}

@@ -1,0 +1,63 @@
+# the battle royale alone: designer, plane, jump, parachute, landing, finding things, the zone, the end
+wait 3
+sail 0 3 0 8 10 2
+wait 1.5
+shot battle-01-wing
+sail 1 9 6 3 10 7
+wait .5
+furl
+sail 1 9 6 3 10 7
+wait 1.5
+shot battle-02-glider
+furl
+sail 2 6 1 3 4 5
+wait 1.5
+shot battle-03-round
+furl
+wait .5
+battle 9 1 0 7
+wait 3
+shot battle-04-plane
+battle?
+wait 3
+shot battle-05-plane2
+wait 3
+battle?
+press SpaceBar
+release SpaceBar
+wait .8
+shot battle-06-out
+wait 1.5
+shot battle-07-fall
+battle?
+press SpaceBar
+release SpaceBar
+wait .6
+shot battle-08-opens
+wait 1.5
+shot battle-09-hang
+press D
+wait 1.5
+shot battle-10-turn
+release D
+battle?
+wait 8
+shot battle-11-low
+battle?
+wait 8
+shot battle-12-down
+where
+battle?
+pace start
+wait 12
+pace battle
+shot battle-13-a
+battle?
+wait 20
+shot battle-14-b
+battle?
+skip 80
+wait 8
+shot battle-15-zone
+battle?
+quit

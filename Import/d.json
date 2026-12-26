@@ -478,6 +478,219 @@
   "copter_mate": {
    "seconds": 2.1,
    "loop": true
+  },
+  "rifle_load": {
+   "seconds": 2.2
+  },
+  "pistol_idle": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "pistol_sprint": {
+   "seconds": 0.5682,
+   "loop": true,
+   "metres": 3.1756,
+   "speed": 5.589
+  },
+  "pistol_aim": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "pistol_load": {
+   "seconds": 1.7
+  },
+  "sniper_idle": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "sniper_sprint": {
+   "seconds": 0.5682,
+   "loop": true,
+   "metres": 3.1756,
+   "speed": 5.589
+  },
+  "sniper_aim": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "sniper_bolt": {
+   "seconds": 1.25
+  },
+  "sniper_load": {
+   "seconds": 2.75
+  },
+  "knife_idle": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "knife_sprint": {
+   "seconds": 0.5682,
+   "loop": true,
+   "metres": 3.1756,
+   "speed": 5.589
+  },
+  "knife_away": {
+   "seconds": 0.5333
+  },
+  "knife_stab": {
+   "seconds": 0.5333
+  },
+  "plant": {
+   "seconds": 1.0667
+  },
+  "fist_idle": {
+   "seconds": 1.3,
+   "loop": true
+  },
+  "fist_left": {
+   "seconds": 0.3667
+  },
+  "fist_right": {
+   "seconds": 0.3833
+  },
+  "fist_big": {
+   "seconds": 0.5833
+  },
+  "eyes_rifle_load": {
+   "seconds": 2.2
+  },
+  "eyes_pistol_idle": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "eyes_pistol_sprint": {
+   "seconds": 0.5682,
+   "loop": true,
+   "metres": 3.1756,
+   "speed": 5.589
+  },
+  "eyes_pistol_aim": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "eyes_pistol_load": {
+   "seconds": 1.7
+  },
+  "eyes_sniper_idle": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "eyes_sniper_sprint": {
+   "seconds": 0.5682,
+   "loop": true,
+   "metres": 3.1756,
+   "speed": 5.589
+  },
+  "eyes_sniper_aim": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "eyes_sniper_bolt": {
+   "seconds": 1.25
+  },
+  "eyes_sniper_load": {
+   "seconds": 2.75
+  },
+  "eyes_knife_idle": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "eyes_knife_sprint": {
+   "seconds": 0.5682,
+   "loop": true,
+   "metres": 3.1756,
+   "speed": 5.589
+  },
+  "eyes_knife_away": {
+   "seconds": 0.5333
+  },
+  "eyes_knife_stab": {
+   "seconds": 0.5333
+  },
+  "eyes_plant": {
+   "seconds": 1.0667
+  },
+  "eyes_fist_idle": {
+   "seconds": 1.3,
+   "loop": true
+  },
+  "eyes_fist_left": {
+   "seconds": 0.3667
+  },
+  "eyes_fist_right": {
+   "seconds": 0.3833
+  },
+  "eyes_fist_big": {
+   "seconds": 0.5833
+  },
+  "low_sink": {
+   "seconds": 0.6167
+  },
+  "low_idle": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "low_walk": {
+   "seconds": 0.7982,
+   "loop": true,
+   "metres": 0.5989,
+   "speed": 0.75
+  },
+  "low_sprint": {
+   "seconds": 0.5877,
+   "loop": true,
+   "metres": 0.7641,
+   "speed": 1.3
+  },
+  "low_rise": {
+   "seconds": 1.1
+  },
+  "low_dive": {
+   "seconds": 1
+  },
+  "low_rifle_aim": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "low_pistol_aim": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "low_sniper_aim": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "air_fall": {
+   "seconds": 2.3,
+   "loop": true
+  },
+  "air_dive": {
+   "seconds": 2.3,
+   "loop": true
+  },
+  "air_hang": {
+   "seconds": 2.3,
+   "loop": true
+  },
+  "air_hangleft": {
+   "seconds": 2.3,
+   "loop": true
+  },
+  "air_hangright": {
+   "seconds": 2.3,
+   "loop": true
+  },
+  "air_brake": {
+   "seconds": 2.3,
+   "loop": true
+  },
+  "air_fast": {
+   "seconds": 2.3,
+   "loop": true
+  },
+  "air_land": {
+   "seconds": 1.1,
+   "loop": true
   }
  },
  "bones": [

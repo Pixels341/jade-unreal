@@ -5,9 +5,10 @@ This is the start of the Unreal version of [Jade Walking Studio](https://github.
 
 ## What is in it
 
-- Four people to play: Jade, D, Pixels and Robin, each with strands of hair and 34 recorded movements of their own: walking, sprinting, crouching, jumping, aiming, sitting, riding
+- Four people to play: Jade, D, Pixels and Robin, each with strands of hair and more than 90 recorded movements of their own: walking, sprinting, crouching, jumping, aiming, loading, fighting, sitting, riding
 - 65 outfits: everybody has a wardrobe of their own, from flannel shirts to school uniforms and evening dresses. The cloth has its own weave and folds, and skirts and dresses swing, fall over the knees and are pushed by the legs. The game remembers what everybody wears
-- One rifle, with recoil, reloading and bullet holes
+- Weapons: Goshawk the rifle, Nightjar the pistol, Lanner the sniper rifle with a scope that zooms from 6 to 12 times, Talon the knife, claymores, and bare fists. Slides, bolts and magazines move, casings fly and ring on the ground, and every hit shows
+- A shooting range beside the diner, with steel plates, cans, bottles and a target
 - Twelve cars with their insides: Dandelion, Lakeside, Timewing, Goldfinch, Jukebox, Blue Heron, Peppermint, Undertow, Velvet, Cassette, Paper Crane and Nightshift. Each has its own power, weight, brakes, grip and engine sound; soft tops, pop-up lamps and gullwing doors work, and so do the back doors of Peppermint
 - Mudlark, the motorbike: it leans into bends and whoever rides it puts a foot down when it stands. Packhorse, the four-wheeler, for hills and trails. Both have room for a second person
 - Maple Key, the helicopter: it holds its height by itself and lands where it is flat
@@ -52,7 +53,11 @@ The models of the outfits are too big for this repository. A version you build y
 | W A S D, Shift | Walk, sprint |
 | Space, C | Jump, crouch |
 | Mouse | Look, shoot, aim |
-| R, 1 | Reload, rifle away or out |
+| R | Reload |
+| 1, 2, 3, 4 | Rifle, pistol, knife, sniper rifle; the same number once more puts it away |
+| H | Weapon away or out. With empty hands the left mouse button punches |
+| Q, E | Put down a claymore, take it back |
+| Scope: wheel, Shift | Closer or farther, hold your breath |
 | V, X | View, other shoulder |
 | F | Get into the nearest car, or on the bike, the four-wheeler and into the helicopter |
 | E | Open or close the back doors of Peppermint |

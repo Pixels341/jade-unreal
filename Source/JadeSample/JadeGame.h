@@ -45,6 +45,7 @@ private:
 	void Wardrobe(class AJadeCharacter& Me, float W, float H, float K);
 	void Two(float W, float H, float K);
 	void Beside(const UJadeLink& Link, float W, float H, float K);
+	void Armed(const class AJadeCharacter& Me, float W, float H, float K);
 	FString Heard;
 	float Fresh = 0.f;
 	void Prepare(float W, float H, float K);

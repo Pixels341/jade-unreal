@@ -1,0 +1,120 @@
+# every weapon at the shooting range: over the shoulder, aimed, loading, through her eyes
+wait 3
+goto -1000 -1900 100 -90
+look -90 -3
+wait 1
+shot arms-01-range
+gun 1
+wait 1.2
+orbit 35 -4 190 58 45
+shot arms-02-rifle
+orbit
+press RightMouseButton
+wait .6
+shot arms-03-rifle-aim
+press LeftMouseButton
+wait .35
+shot arms-04-rifle-fire
+release LeftMouseButton
+release RightMouseButton
+press R
+release R
+wait .5
+orbit 60 -4 150 58 45
+shot arms-05-rifle-load1
+wait .5
+shot arms-06-rifle-load2
+wait .5
+shot arms-07-rifle-load3
+orbit
+wait 1
+gun 2
+wait 1
+orbit 50 -4 150 58 45
+shot arms-08-pistol
+press RightMouseButton
+wait .5
+shot arms-09-pistol-aim
+press LeftMouseButton
+wait .03
+shot arms-10-pistol-fire
+release LeftMouseButton
+release RightMouseButton
+wait .4
+press R
+release R
+wait .45
+shot arms-11-pistol-load1
+wait .45
+shot arms-12-pistol-load2
+wait 1
+gun 3
+wait 1
+shot arms-13-knife
+press LeftMouseButton
+wait .16
+shot arms-14-knife-away
+release LeftMouseButton
+wait .8
+press LeftMouseButton
+wait .2
+shot arms-15-knife-stab
+release LeftMouseButton
+wait .6
+gun 4
+wait 1.2
+shot arms-16-sniper
+press RightMouseButton
+wait .6
+orbit
+shot arms-17-scope
+press LeftMouseButton
+wait .1
+release LeftMouseButton
+shot arms-18-scope-fire
+release RightMouseButton
+wait .4
+orbit 50 -4 150 58 45
+shot arms-19-bolt
+wait 1
+press R
+release R
+wait .7
+shot arms-20-sniper-load
+hands
+wait 2
+gun 0
+wait 1
+press LeftMouseButton
+wait .14
+shot arms-21-fist-left
+release LeftMouseButton
+wait .4
+press LeftMouseButton
+wait .15
+shot arms-22-fist-right
+release LeftMouseButton
+wait .4
+press LeftMouseButton
+wait .27
+shot arms-23-fist-big
+release LeftMouseButton
+wait .8
+press Q
+release Q
+wait .5
+shot arms-24-plant
+wait 1
+orbit
+shot arms-25-mine
+goto -1000 -1700 100 -90
+wait .5
+gun 1
+wait 1
+look -90 -14
+press LeftMouseButton
+wait .6
+release LeftMouseButton
+shot arms-26-after
+hands
+quit

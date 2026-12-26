@@ -1,0 +1,114 @@
+# the same through her eyes, and walking and sprinting with everything
+wait 3
+goto -1000 -1900 100 -90
+look -90 -3
+press V
+release V
+wait .3
+press V
+release V
+gun 1
+wait 1.2
+shot eyes-01-rifle
+press RightMouseButton
+wait .6
+shot eyes-02-rifle-aim
+release RightMouseButton
+press R
+release R
+wait .7
+shot eyes-03-rifle-load
+wait 1.8
+gun 2
+wait 1
+shot eyes-04-pistol
+press RightMouseButton
+wait .5
+shot eyes-05-pistol-aim
+press LeftMouseButton
+wait .03
+shot eyes-06-pistol-fire
+release LeftMouseButton
+release RightMouseButton
+wait .4
+press R
+release R
+wait .25
+shot eyes-07-pistol-load-a
+wait .3
+shot eyes-07-pistol-load-b
+wait .3
+shot eyes-07-pistol-load-c
+wait 1.1
+gun 3
+wait 1
+shot eyes-08-knife
+press LeftMouseButton
+wait .16
+shot eyes-09-knife-away
+release LeftMouseButton
+wait .8
+gun 4
+wait 1.2
+shot eyes-10-sniper
+press LeftMouseButton
+wait .08
+release LeftMouseButton
+wait .5
+shot eyes-11-bolt
+wait 1
+gun 0
+wait 1
+press LeftMouseButton
+wait .05
+shot eyes-12-fist-a
+release LeftMouseButton
+wait .1
+shot eyes-12-fist-b
+wait .15
+shot eyes-12-fist-c
+wait .2
+press LeftMouseButton
+wait .1
+release LeftMouseButton
+shot eyes-12-fist-d
+hands
+wait 1
+press V
+release V
+goto -1950 200 100 90
+look 90 -4
+gun 2
+wait 1
+press W
+wait .8
+orbit 40 -4 200 58 45
+shot eyes-13-pistol-walk
+press LeftShift
+wait .8
+shot eyes-14-pistol-sprint
+release LeftShift
+gun 3
+wait .9
+shot eyes-15-knife-walk
+press LeftShift
+wait .8
+shot eyes-16-knife-sprint
+release LeftShift
+gun 4
+wait 1
+shot eyes-17-sniper-walk
+press LeftShift
+wait .7
+shot eyes-18-sniper-sprint
+release LeftShift
+release W
+orbit
+press C
+release C
+gun 2
+wait 1
+orbit 50 -4 170 58 45
+shot eyes-19-pistol-crouch
+hands
+quit

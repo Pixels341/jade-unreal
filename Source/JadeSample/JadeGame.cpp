@@ -5,7 +5,11 @@
 #include "JadeOutfits.h"
 #include "JadeLink.h"
 #include "JadeLast.h"
+#include "JadeMine.h"
+#include "JadeRange.h"
+#include "CanvasItem.h"
 #include "Engine/Canvas.h"
+#include "Engine/Texture2D.h"
 #include "Engine/Engine.h"
 #include "Engine/Font.h"
 #include "GameFramework/PlayerController.h"
@@ -37,6 +41,7 @@ void AJadeHUD::BeginPlay()
 {
 	Super::BeginPlay();
 	if (PlayerOwner) { PlayerOwner->SetInputMode(FInputModeGameOnly()); PlayerOwner->SetShowMouseCursor(false); }
+	AJadeRange::Open(*GetWorld());
 	UGameplayStatics::SetGamePaused(this, true);
 }
 
@@ -143,6 +148,78 @@ void AJadeHUD::Beside(const UJadeLink& Link, float W, float H, float K)
 	DrawRect(FLinearColor(0.f, 0.f, 0.f, .45f), X, Y, Wide, 10.f * K);
 	DrawRect(Me->Health() > 35.f ? FLinearColor(1.f, 1.f, 1.f, .9f) : FLinearColor(1.f, .15f, .12f, .95f), X, Y, Wide * Me->Health() / 100.f, 10.f * K);
 	if (Link.Score() > 0) Say(FString::Printf(TEXT("%d"), Link.Score()), W - 210.f * K, H - 140.f * K, 1.5f * K, Pink);
+}
+
+/** What is in the hands: the crosshair or the scope, the rounds, what was hit. */
+void AJadeHUD::Armed(const AJadeCharacter& Me, float W, float H, float K)
+{
+	const float X = W * .5f, Y = H * .5f;
+	const FLinearColor White(1.f, 1.f, 1.f, .95f), Soft(1.f, 1.f, 1.f, .72f), Pink(1.f, .45f, .62f, 1.f);
+	const FJadeGun& G = Me.Spec();
+	if (Me.Scoped())
+	{
+		const float R = H * .46f, Thin = FMath::Max(1.f, 1.2f * K);
+		const FLinearColor Black(0.f, 0.f, 0.f, 1.f);
+		DrawRect(Black, 0.f, 0.f, X - R, H); DrawRect(Black, X + R, 0.f, W - X - R, H);
+		DrawRect(Black, X - R, 0.f, 2.f * R, Y - R); DrawRect(Black, X - R, Y + R, 2.f * R, H - Y - R);
+		// the round edge: black outside, and a soft shadow at the rim
+		TArray<FCanvasUVTri> Rim;
+		const auto Ring = [&](float In, float Out, float InA, float OutA)
+		{
+			constexpr int32 Steps = 128;
+			for (int32 I = 0; I < Steps; ++I)
+			{
+				const FVector2D A(FMath::Cos(I * UE_TWO_PI / Steps), FMath::Sin(I * UE_TWO_PI / Steps)), B(FMath::Cos((I + 1) * UE_TWO_PI / Steps), FMath::Sin((I + 1) * UE_TWO_PI / Steps)), M(X, Y);
+				const FLinearColor CI(0.f, 0.f, 0.f, InA), CO(0.f, 0.f, 0.f, OutA);
+				FCanvasUVTri T;
+				T.V0_Pos = M + A * In; T.V1_Pos = M + A * Out; T.V2_Pos = M + B * Out; T.V0_Color = CI; T.V1_Color = T.V2_Color = CO; Rim.Add(T);
+				T.V1_Pos = M + B * Out; T.V2_Pos = M + B * In; T.V1_Color = CO; T.V2_Color = CI; Rim.Add(T);
+			}
+		};
+		Ring(R * .84f, R * .985f, 0.f, .42f); Ring(R * .985f, R, .42f, 1.f); Ring(R, R * 1.45f, 1.f, 1.f);
+		FCanvasTriangleItem Round(Rim, Canvas->DefaultTexture ? Canvas->DefaultTexture->GetResource() : nullptr);
+		Round.BlendMode = SE_BLEND_Translucent;
+		Canvas->DrawItem(Round);
+		DrawLine(X - R, Y, X + R, Y, Black, Thin); DrawLine(X, Y - R, X, Y + R, Black, Thin);
+		for (const float S : { -1.f, 1.f }) DrawLine(X + S * R * .45f, Y, X + S * R, Y, Black, 4.f * K);
+		DrawLine(X, Y + R * .45f, X, Y + R, Black, 4.f * K);
+		for (int32 I = 1; I <= 4; ++I) for (const float S : { -1.f, 1.f }) { DrawLine(X + S * I * R * .09f, Y - 4.f * K, X + S * I * R * .09f, Y + 4.f * K, Black, Thin); if (S > 0.f) DrawLine(X - 4.f * K, Y + I * R * .09f, X + 4.f * K, Y + I * R * .09f, Black, Thin); }
+		DrawRect(FLinearColor(1.f, .05f, .03f, 1.f), X - 1.5f * K, Y - 1.5f * K, 3.f * K, 3.f * K);
+		Say(FString::Printf(TEXT("%d x      Wheel   Closer, farther      Shift   Hold your breath"), FMath::RoundToInt(Me.ScopePower())), X, Y + R + 8.f * K, .95f * K, Soft, true);
+	}
+	else if (Me.HasRifle() && G.Of > 0)
+	{
+		const float Gap = (6.f + (Me.Sprinting() ? 14.f : 0.f) + FMath::Min(60.f, Me.Stray() * 560.f)) * K, Long = 9.f * K, A = Me.Holds() == EJadeGun::Sniper ? .45f : .85f;
+		const float T = 1.6f * K, Seen = A * (1.f - (Me.ThroughEyes() ? 1.f : .25f) * Me.Aimed());
+		const FLinearColor C(1.f, 1.f, 1.f, Seen);
+		if (Seen > .02f)
+		{
+			DrawRect(C, X - Gap - Long, Y - T * .5f, Long, T); DrawRect(C, X + Gap, Y - T * .5f, Long, T);
+			DrawRect(C, X - T * .5f, Y - Gap - Long, T, Long); DrawRect(C, X - T * .5f, Y + Gap, T, Long);
+		}
+		// the red dot in the sight of the rifle
+		if (Me.ThroughEyes() && Me.Holds() == EJadeGun::Rifle && !Me.Loading() && Me.Aimed() > .8f) for (const float D : { 7.f, 4.f }) DrawRect(FLinearColor(1.f, .06f, .03f, D > 5.f ? .30f : .95f), X - D * .5f * K, Y - D * .5f * K, D * K, D * K);
+	}
+	else DrawRect(FLinearColor(1.f, 1.f, 1.f, .7f), X - 1.5f * K, Y - 1.5f * K, 3.f * K, 3.f * K);
+	if (const float M = Me.MarkLeft(); M > 0.f)
+	{
+		const FLinearColor C = Me.MarkStrong() ? FLinearColor(1.f, .16f, .12f, M) : FLinearColor(1.f, 1.f, 1.f, M);
+		const float In = (7.f + 5.f * (1.f - M)) * K, Out = In + (Me.MarkStrong() ? 12.f : 9.f) * K;
+		for (const float SX : { -1.f, 1.f }) for (const float SY : { -1.f, 1.f }) DrawLine(X + SX * In, Y + SY * In, X + SX * Out, Y + SY * Out, C, 2.2f * K);
+	}
+	if (const TCHAR* Now = Me.Words(); *Now) Say(Now, X, H * .60f, 1.4f * K, Pink, true);
+	const float RX = W - 330.f * K, Low = H - 100.f * K;
+	if (Me.HasRifle())
+	{
+		Say(G.Name, RX, Low - 26.f * K, 1.05f * K, Soft);
+		if (G.Of > 0)
+		{
+			const int32 Rest = Me.Arms.Rest(Me.Holds());
+			Say(Me.Loading() ? FString(TEXT("Reloading")) : FString::Printf(TEXT("%d / %s"), Me.RoundsLeft(), Rest < 0 ? *FString::FromInt(G.Of) : *FString::FromInt(Rest)), RX, Low, 1.7f * K, Me.RoundsLeft() == 0 && !Me.Loading() ? FLinearColor(1.f, .25f, .2f, 1.f) : White);
+		}
+	}
+	if (Me.Arms.Mines > 0) Say(FString::Printf(TEXT("Q   Claymore   %d"), Me.Arms.Mines), RX, Low + 42.f * K, .95f * K, Soft);
+	if (!Me.Near() && !Me.Riding()) if (const AJadeMine* M = AJadeMine::Near(*GetWorld(), Me.GetActorLocation())) Say(TEXT("E   Take the claymore back"), X, H * .69f, 1.4f * K, White, true);
 }
 
 /** Everything that hangs in the wardrobe of whoever is played, and she wears it at once. */
@@ -271,14 +348,8 @@ void AJadeHUD::DrawHUD()
 	if (Track) { Race(*Track, W, H, K); return; }
 	if (const AJadeCharacter* Jade = Cast<AJadeCharacter>(PlayerOwner->GetPawn()))
 	{
-		if (Jade->HasRifle())
-		{
-			const float Gap = FMath::Lerp(Jade->Sprinting() ? 22.f : 12.f, 4.f, Jade->Aimed()) * K, Long = 9.f * K, X = W * .5f, Y = H * .5f, A = .85f * (1.f - .9f * Jade->Aimed());
-			const FLinearColor C(1.f, 1.f, 1.f, A);
-			DrawLine(X - Gap - Long, Y, X - Gap, Y, C, 1.6f * K); DrawLine(X + Gap, Y, X + Gap + Long, Y, C, 1.6f * K);
-			DrawLine(X, Y - Gap - Long, X, Y - Gap, C, 1.6f * K); DrawLine(X, Y + Gap, X, Y + Gap + Long, C, 1.6f * K);
-			Say(Jade->Loading() ? TEXT("Reloading") : FString::Printf(TEXT("%d / 30"), Jade->RoundsLeft()), W - 210.f * K, H - 90.f * K, 1.5f * K, White);
-		}
+		Armed(*Jade, W, H, K);
+		if (Jade->Scoped()) return;
 		if (const AJadeCar* By = Jade->Near())
 		{
 			Say(FString::Printf(TEXT("F   %s the %s"), By->Sort() == AJadeCar::ESort::Bike || By->Sort() == AJadeCar::ESort::Quad ? (By->Taken() ? TEXT("Get on behind on") : TEXT("Get on")) : By->Taken() ? TEXT("Ride along in") : TEXT("Get in"), By->Spec().Name), W * .5f, H * .70f, 1.3f * K, White, true);
@@ -288,7 +359,7 @@ void AJadeHUD::DrawHUD()
 		const float Fade = FMath::Clamp(14.f - Told, 0.f, 1.f);
 		if (Fade > 0.f)
 		{
-			const TCHAR* Lines[] = { TEXT("W A S D   Walk      Shift   Sprint"), TEXT("Space   Jump      C   Crouch"), TEXT("Mouse   Look, shoot, aim      R   Reload      1   Rifle away"), TEXT("V   View      X   Other shoulder      F   Car      Esc   Person, two players, quit") };
+			const TCHAR* Lines[] = { TEXT("W A S D   Walk      Shift   Sprint"), TEXT("Space   Jump      C   Crouch"), TEXT("Mouse   Look, shoot, aim      R   Reload      1   Rifle      2   Pistol      3   Knife      4   Sniper rifle      Q   Claymore"), TEXT("V   View      X   Other shoulder      F   Car      Esc   Person, two players, quit") };
 			for (int32 I = 0; I < 4; ++I) Say(Lines[I], 40.f * K, H - (190.f - 38.f * I) * K, 1.05f * K, FLinearColor(1.f, 1.f, 1.f, .8f * Fade));
 		}
 	}

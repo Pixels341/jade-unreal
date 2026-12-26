@@ -117,6 +117,8 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 	else if (Verb == TEXT("up")) { if (AJadeLast* Game = AJadeLast::Of(GetWorld())) Game->Leave(); }
 	else if (Verb == TEXT("hunt")) bHunt = Number(1) > 0.f;
 	else if (Verb == TEXT("hurt") && Jade) Jade->Hurt(Number(1));
+	else if (Verb == TEXT("gun") && Jade) Jade->Choose(static_cast<EJadeGun>(FMath::Clamp(FMath::RoundToInt(Number(1)), 0, JadeArms::Count - 1)));
+	else if (Verb == TEXT("hands")) { if (Jade) Note(Jade->HandsNote()); }
 	else if (Verb == TEXT("rise") && Jade) Jade->Rise(100.f, true);
 	else if (Verb == TEXT("last?")) { if (const AJadeLast* Game = AJadeLast::Of(GetWorld())) Note(Game->Tale()); else Note(TEXT("no game")); }
 	else if (Verb == TEXT("race")) { FJadeRules R; R.Laps = FMath::RoundToInt(Number(1, 1.f)); R.Crew = FMath::RoundToInt(Number(2, 5.f)); R.Level = FMath::RoundToInt(Number(3, 1.f)); R.bNight = Number(4) > 0.f; R.Seed = FMath::RoundToInt(Number(5, 7.f)); AJadeRace::Open(*GetWorld(), R); }

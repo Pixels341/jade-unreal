@@ -301,6 +301,48 @@ def masters():
     s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
     S['dead'] = s.finish('SKELETAL_MESH')
 
+    # smoke, dust, sparks and fire (JadeFx.cpp): each little sheet brings its own color, strength, glow and pattern
+    s = Sheet('M_Puff', blend_mode=U.BlendMode.BLEND_TRANSLUCENT, two_sided=True, translucency_lighting_mode=U.TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL)
+    own = lambda n: (s.add('PerInstanceCustomData', -1400, data_index=n, const_default_value=0.0), '')
+    numbers, uv = [own(n) for n in range(6)], (s.add('TextureCoordinate', -1400), '')
+    s.out(s.code('return float3(R, G, B);', dict(R=numbers[0], G=numbers[1], B=numbers[2])), '', 'BASE_COLOR')
+    s.out(s.code('return float3(R, G, B) * Glow * 6.0;', dict(R=numbers[0], G=numbers[1], B=numbers[2], Glow=numbers[4])), '', 'EMISSIVE_COLOR')
+    s.out(s.scalar('Roughness', 1.0), '', 'ROUGHNESS')
+    s.out(s.scalar('Shine', 0.0), '', 'SPECULAR')
+    soft = s.code(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'puff.hlsl'), encoding='utf8').read(), dict(UV=uv, Strength=numbers[3], Glow=numbers[4], Seed=numbers[5]), 1)
+    fade = s.add('DepthFade', -200, fade_distance_default=14.0)
+    mel.connect_material_expressions(soft, '', fade, 'Opacity')
+    s.out(fade, '', 'OPACITY')
+    s.finish('INSTANCED_STATIC_MESHES')
+
+    # the rings of the target on the range
+    s = Sheet('M_Rings', blend_mode=U.BlendMode.BLEND_MASKED)
+    uv = (s.add('TextureCoordinate', -1000), '')
+    s.out(s.code('float r = length(UV - 0.5) * 2.0 * 512.0 / 500.0; int n = clamp((int)floor((1.0 - r) * 5.0), 0, 4); float3 tone[5] = { float3(0.86, 0.85, 0.80), float3(0.018, 0.020, 0.026), float3(0.03, 0.21, 0.60), float3(0.66, 0.036, 0.028), float3(0.88, 0.54, 0.016) }; float edge = abs(frac((1.0 - r) * 10.0 + 0.5) - 0.5); float3 c = tone[n]; return lerp(n == 1 ? float3(0.5, 0.5, 0.5) : c * 0.25, c, smoothstep(0.02, 0.06, edge));', dict(UV=uv)), '', 'BASE_COLOR')
+    s.out(s.code('return step(length(UV - 0.5), 0.499);', dict(UV=uv), 1), '', 'OPACITY_MASK')
+    s.out(s.scalar('Roughness', .9), '', 'ROUGHNESS')
+    s.finish()
+
+    # the cloth of the parachutes: in the pattern red, green and blue stand for the three colors somebody has chosen; light shines through
+    s = Sheet('M_Sail', two_sided=True, shading_model=U.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
+    uv = (s.add('TextureCoordinate', -1300), '')
+    cloth = s.code('float3 c = lerp(P.r * A.rgb + P.g * B.rgb + P.b * C.rgb, pow(max(P.rgb, 0.0), 2.2), Own); return c * Seam.r;', dict(P=(s.picture('Pattern', None, flat=True), 'RGB'), Seam=(s.picture('Seam', None, flat=True), 'RGB'), A=(s.vector('A', (1, .08, .32, 1)), ''), B=(s.vector('B', (.01, .01, .012, 1)), ''), C=(s.vector('C', (1, 1, 1, 1)), ''), Own=(s.scalar('Own', 0), '')))
+    s.out(cloth, '', 'BASE_COLOR'); s.out(cloth, '', 'SUBSURFACE_COLOR')
+    s.out(s.scalar('Roughness', .62), '', 'ROUGHNESS')
+    s.out(s.code('return N * (sin(T * 7.1 + UV.x * 41.0 + UV.y * 9.0) + 0.6 * sin(T * 11.7 - UV.x * 23.0 + UV.y * 17.0)) * 1.4;', dict(N=(s.add('VertexNormalWS', -1000), ''), T=(s.add('Time', -1000), ''), UV=uv)), '', 'WORLD_POSITION_OFFSET')
+    s.finish()
+
+    # light over what lies about in the battle: three upright sheets, each with its color as its own numbers
+    s = Sheet('M_Beam', shading_model=U.MaterialShadingModel.MSM_UNLIT, blend_mode=U.BlendMode.BLEND_ADDITIVE, two_sided=True)
+    own = [(s.add('PerInstanceCustomData', -1000, data_index=i, const_default_value=1.0), '') for i in range(3)]
+    s.out(s.code('float h = 1.0 - UV.y, e = sin(UV.x * 3.14159); return float3(R, G, B) * (pow(1.0 - h, 1.7) * e * e * e * (0.75 + 0.25 * sin(h * 26.0 - T * 7.0)) * smoothstep(150.0, 900.0, D) * 0.55);', dict(UV=(s.add('TextureCoordinate', -1000), ''), T=(s.add('Time', -1000), ''), R=own[0], G=own[1], B=own[2], D=(s.add('PixelDepth', -1000), ''))), '', 'EMISSIVE_COLOR')
+    s.finish('INSTANCED_STATIC_MESHES')
+
+    # the wall of the zone in the battle: a net of light, strongest at the ground and where somebody stands close to it
+    s = Sheet('M_Zone', shading_model=U.MaterialShadingModel.MSM_UNLIT, blend_mode=U.BlendMode.BLEND_ADDITIVE, two_sided=True)
+    s.out(s.code('float2 t = normalize(float2(-N.y, N.x) + 1e-5); float2 q = float2(dot(P.xy, t), P.z) / 100.0; float2 g = abs(frac(float2(q.x + q.y, q.x - q.y) / 3.4) - 0.5); float net = smoothstep(0.455, 0.495, max(g.x, g.y)); float up = exp(-max(P.z, 0.0) / 1300.0); float close = exp(-D / 1500.0); return Color.rgb * up * (0.10 + net * (0.35 + 1.4 * close) + 0.10 * (0.5 + 0.5 * sin(q.y * 1.4 - T * 2.2)));', dict(N=(s.add('VertexNormalWS', -1000), ''), P=(s.add('WorldPosition', -1000), ''), D=(s.add('PixelDepth', -1000), ''), T=(s.add('Time', -1000), ''), Color=(s.vector('Color', (.34, .20, 1.0, 1)), ''))), '', 'EMISSIVE_COLOR')
+    s.finish('INSTANCED_STATIC_MESHES')
+
     # signs made of light in the game Last Stop: the ring in which points count twice, and what hangs over the boxes
     for name, color, text in (
             ('M_Ring', (.08, .75, .62), 'float r = length(UV - 0.5) * 2.0; float edge = smoothstep(0.955, 0.965, r) * (1.0 - smoothstep(0.992, 1.0, r)); return Color.rgb * (edge * (1.6 + 0.6 * sin(T * 3.0)) + 0.006 * step(r, 0.96));'),
@@ -712,7 +754,7 @@ def surroundings(land, mats):
 
 
 def vehicles(mats):
-    """Everything that can be driven, in its parts, and the rifle."""
+    """Everything that can be driven, in its parts."""
     for c in read('cars.json'):
         for p in c['parts']:
             for half in ['body'] * p['body'] + ['glass'] * p['glass']:
@@ -721,7 +763,28 @@ def vehicles(mats):
                 if cramped(): return note('no room for the vehicles from %s %s on' % (c['id'], name))
                 still(os.path.join(IMPORT, 'models/car', c['id'], name + '.glb'), GAME + '/Car/' + c['id'], name, mats, nanite=half == 'body', solid=False)
                 tidy_up()
-    still(os.path.join(IMPORT, 'models/gun/Goshawk.glb'), GAME + '/Gun', 'Goshawk', mats, nanite=False, solid=False)
+
+
+def guns():
+    """The weapons in their parts, what lies about in the battle, and every sound."""
+    all_guns = read('guns.json')
+    mats = surfaces(all_guns['looks'], masters(), {}, 'Guns')
+    for name in all_guns['models']: still(os.path.join(IMPORT, 'models/gun', name + '.glb'), GAME + '/Gun', name, mats, nanite=False, solid=False)
+    sounds()
+    eas.save_directory(GAME + '/Materials', True, True)
+    if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
+
+
+def sky():
+    """The plane, the parachutes with their patterns, and the voice of the announcer."""
+    S, air = masters(), read('sky.json')
+    pics = pictures({n: (n + '.png', p['flat'], p['green']) for n, p in air['pictures'].items()})
+    mats = surfaces(air['looks'], S, pics, 'Sky')
+    mats['sky_cloth'] = eas.load_asset(GAME + '/Materials/M_Sail')
+    for name in air['models']: still(os.path.join(IMPORT, 'models/sky', name + '.glb'), GAME + '/Sky', name, mats, nanite=False, solid=False)
+    sounds()
+    eas.save_directory(GAME + '/Materials', True, True)
+    if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
 
 
 def last_stop():
@@ -759,6 +822,8 @@ def race_track():
 
 
 def run():
+    if os.environ.get('JADE_ONLY') == 'guns': return guns()
+    if os.environ.get('JADE_ONLY') == 'sky': return sky()
     if os.environ.get('JADE_ONLY') == 'last': return last_stop()
     if os.environ.get('JADE_ONLY') == 'track': return race_track()
     if os.environ.get('JADE_ONLY') == 'skin':   # one material after a change
@@ -812,6 +877,7 @@ def run():
             eas.save_directory(GAME, True, True)
             return
         vehicles(mats)
+        guns()
         last_stop()
         slow.enter_progress_frame(1, 'Surroundings')
         ground = surfaces(land['looks'], S, pics, 'Land')

@@ -2,6 +2,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "JadeArms.h"
 #include "JadeLink.h"
 #include "JadeMoves.h"
 #include "JadeStride.h"
@@ -15,9 +16,6 @@ class UMaterialInterface;
 class UPointLightComponent;
 class USoundBase;
 class UStaticMeshComponent;
-
-/** What a game makes of the rifle: how much ammunition there is besides what is in it (below 0: without end), and how it behaves. */
-struct FJadeArms { int32 Spare = -1; float Spread = 1.f, Kick = 1.f, Load = 2.15f, Rate = .095f; };
 
 UCLASS()
 class JADESAMPLE_API AJadeCharacter : public ACharacter
@@ -38,8 +36,8 @@ public:
 	bool bGuest = false;
 	void Mirror(const FJadeState& S);
 	FJadeState Shown() const;
-	/** By: the seat of whoever did it, -1 nobody. */
-	void Hurt(float Much, int32 By = -1);
+	/** By: the seat of whoever did it, -1 nobody. Shove: how hard it pushes, centimetres per second. */
+	void Hurt(float Much, int32 By = -1, const FVector& Shove = FVector::ZeroVector);
 	/** Up again, or simply well again. */
 	void Rise(float Health, bool bLoaded = false);
 	void Heal(float Much) { if (Down <= 0.f) Life = FMath::Min(100.f, Life + Much); }
@@ -69,8 +67,29 @@ public:
 	AJadeCar* Riding() const { return Car; }
 	/** Somebody whom the computer plays sits down at the wheel. */
 	void Ride(AJadeCar* Which) { SitIn(Which, false); }
-	bool HasRifle() const { return bRifle; }
-	int32 RoundsLeft() const { return Rounds; }
+	/** Something is in the hand. */
+	bool HasRifle() const { return Gun != EJadeGun::None; }
+	EJadeGun Holds() const { return Gun; }
+	const FJadeGun& Spec() const { return JadeArms::Of(Gun); }
+	int32 RoundsLeft() const { return Rounds[static_cast<int32>(Gun)]; }
+	void Choose(EJadeGun Which);
+	/** Looking through the scope of the sniper rifle, and how many times larger it shows things. */
+	bool Scoped() const;
+	float ScopePower() const { return Power; }
+	/** Whoever is hit by this one here. Way: where to, Shove: metres per second. */
+	void Strike(AJadeCharacter& Whom, float Much, const FVector& Way1, float Shove, bool bStrong);
+	/** One of the claymores went off. */
+	void MineGone();
+	void Tell(const TCHAR* What, float Seconds = 1.6f);
+	/** For tests: what the hands are doing. */
+	FString HandsNote() const;
+	/** For the screen: a hit just now (0 to 1) and whether it was a good one, and a word. */
+	float MarkLeft() const { return FMath::Clamp(Mark / .22f, 0.f, 1.f); }
+	bool MarkStrong() const { return bMarkStrong; }
+	const TCHAR* Words() const { return WordLeft > 0.f ? *Word : TEXT(""); }
+	/** How far shots stray now, for the crosshair: 0 not at all. */
+	float Stray() const { return FMath::Lerp(Spec().Loose, Spec().Sure, Aim) * (1.f + .8f * Move + Bloom); }
+	bool Ducked() const;
 	bool Loading() const { return Reload > 0.f; }
 	float Aimed() const { return Aim; }
 	bool Sprinting() const { return Dash > .5f; }
@@ -79,6 +98,9 @@ private:
 	/** The recorded movements by name, and what is known about them. */
 	UPROPERTY() TMap<FName, TObjectPtr<UAnimSequence>> Clips;
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UStaticMeshComponent> Rifle;
+	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UStaticMeshComponent> Slide;
+	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UStaticMeshComponent> Magazine;
+	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UStaticMeshComponent> Carried;
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UPointLightComponent> Flash;
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<USkeletalMeshComponent> Clothes;
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UJadeSkirt> Skirt;
@@ -86,16 +108,23 @@ private:
 	UPROPERTY() TObjectPtr<AJadeCar> Car;
 	UPROPERTY() TObjectPtr<UMaterialInterface> Hole;
 	UPROPERTY() TArray<TObjectPtr<USoundBase>> Steps;
-	UPROPERTY() TObjectPtr<USoundBase> Bang;
 	UPROPERTY() TObjectPtr<USoundBase> Rattle;
 
 	FJadeStride Stride;
 	int32 View = 0;                 // 0 over the shoulder, 1 further back, 2 through her eyes
 	float Shoulder = 1.f, ShoulderNow = 1.f, Phase = .23f, Dash = 0.f, Trot = 0.f, Aim = 0.f, Low = 0.f, Move = 0.f, Air = 0.f, AirTime = 0.f, Push = 0.f, Fall = 0.f, Clock = 0.f, Kick = 0.f, Cool = 0.f, Reload = 0.f, LastSpeed = 0.f, Seat = 0.f, Hot = 0.f, Between = 0.f;
-	int32 Rounds = 30, Who = -1, Worn = 0;
+	int32 Rounds[JadeArms::Count] = { 0, 30, 12, 0, 5 }, Who = -1, Worn = 0;
+	// what the hands are doing (JadeHands.cpp)
+	EJadeGun Gun = EJadeGun::Rifle, Want = EJadeGun::Rifle, Before = EJadeGun::Rifle, Kept = EJadeGun::Rifle;
+	EJadeAct Act = EJadeAct::None;
+	float ActTime = 0.f, Drawn = 1.f, Slid = 9.f, Bloom = 0.f, Queued = 0.f, FistUp = 0.f, Guard = 0.f, MineBack = 0.f, FlashLeft = 0.f, Mark = 0.f, WordLeft = 0.f, Power = 6.f, Breath = 4.f, Unrest = 0.f;
+	bool bLanded = false, bOpened = false, bShut = false, bPulled = false, bMarkStrong = false, bWasScoped = false;
+	uint8 Acts = 0;
+	int32 Blow = 0, MineCount = 0;
+	FString Word;
 	float Flow = 0.f, FlowShown = -1.f, DressNear = 0.f;
-	bool bDressing = false, bBagOff = false, bHeld = true;
-	bool bRifle = true, bLeap = false, bHeadOff = false;
+	bool bDressing = false, bBagOff = false;
+	bool bLeap = false, bHeadOff = false;
 	FVector2D Way = FVector2D(1., 0.), Sway = FVector2D::ZeroVector, SwayRate = FVector2D::ZeroVector;
 	FVector SeatFrom = FVector::ZeroVector, WasSpeed = FVector::ZeroVector, Eye = FVector::ZeroVector;
 	FQuat SeatTurn = FQuat::Identity;
@@ -115,13 +144,23 @@ private:
 	void Wounds(float Dt);
 	const JadeMoves::FBody& Me() const { return JadeMoves::Bodies[FMath::Max(Who, 0)]; }
 	bool Eyes() const { return View == 2 && !Lying(); }            // lying on the ground there is nothing to see through them
-	bool Ducked() const;
 	void HeadOff(bool bOff);
 	void Swing(float Dt);
 	void Pieces(USkinnedMeshComponent* Of, const FString& Which, bool bShow) const;
 	void Hands(float Dt);
 	void Legs(float Dt);
 	void Fire();
+	void Weapons(APlayerController& PC, bool bTrigger, float Dt);
+	void Hold(EJadeGun Which);
+	void Do(EJadeAct What);
+	void Land();
+	void Acting(float Dt);
+	void Clicks();
+	void Eject();
+	void Parts();
+	void Marked(bool bStrong);
+	float LoadTime() const;
+	AJadeCharacter* InFront(float Reach) const;
 	void Animate(float Dt);
 	void Step(bool bLeft);
 	const UAnimSequence* Clip(const TCHAR* Name) const;

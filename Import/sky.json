@@ -1,0 +1,590 @@
+{
+ "looks": {
+  "sky_paint": {
+   "type": "model",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.42,
+   "metal": 0.15,
+   "alpha": 1,
+   "clear": false,
+   "two": false,
+   "map": "sky_livery",
+   "plain": false,
+   "painted": false
+  },
+  "sky_inner": {
+   "type": "model",
+   "color": [
+    0.15293,
+    0.17465,
+    0.13843
+   ],
+   "rough": 0.9,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "two": true,
+   "map": null,
+   "plain": false,
+   "painted": false
+  },
+  "sky_floor": {
+   "type": "model",
+   "color": [
+    0.06848,
+    0.07619,
+    0.08438
+   ],
+   "rough": 0.8,
+   "metal": 0.3,
+   "alpha": 1,
+   "clear": false,
+   "two": false,
+   "map": null,
+   "plain": false,
+   "painted": false
+  },
+  "sky_web": {
+   "type": "model",
+   "color": [
+    0.39157,
+    0.0319,
+    0.02519
+   ],
+   "rough": 0.95,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "two": true,
+   "map": null,
+   "plain": false,
+   "painted": false
+  },
+  "sky_grey": {
+   "type": "model",
+   "color": [
+    0.22697,
+    0.24228,
+    0.2705
+   ],
+   "rough": 0.55,
+   "metal": 0.15,
+   "alpha": 1,
+   "clear": false,
+   "two": false,
+   "map": null,
+   "plain": false,
+   "painted": false
+  },
+  "sky_light_ff3b30": {
+   "type": "model",
+   "color": [
+    1,
+    0.04374,
+    0.02956
+   ],
+   "rough": 1,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "two": false,
+   "map": null,
+   "plain": true,
+   "painted": false
+  },
+  "sky_plate_9a9da2": {
+   "type": "model",
+   "color": [
+    0.32314,
+    0.33716,
+    0.36131
+   ],
+   "rough": 0.42,
+   "metal": 0.15,
+   "alpha": 1,
+   "clear": false,
+   "two": true,
+   "map": null,
+   "plain": false,
+   "painted": false
+  },
+  "sky_plate_565b60": {
+   "type": "model",
+   "color": [
+    0.09306,
+    0.10462,
+    0.11697
+   ],
+   "rough": 0.42,
+   "metal": 0.15,
+   "alpha": 1,
+   "clear": false,
+   "two": true,
+   "map": null,
+   "plain": false,
+   "painted": false
+  },
+  "sky_white": {
+   "type": "model",
+   "color": [
+    0.7913,
+    0.77582,
+    0.72306
+   ],
+   "rough": 0.42,
+   "metal": 0.15,
+   "alpha": 1,
+   "clear": false,
+   "two": true,
+   "map": null,
+   "plain": false,
+   "painted": false
+  },
+  "sky_pink": {
+   "type": "model",
+   "color": [
+    0.58408,
+    0.02315,
+    0.16203
+   ],
+   "rough": 0.42,
+   "metal": 0.15,
+   "alpha": 1,
+   "clear": false,
+   "two": true,
+   "map": null,
+   "plain": false,
+   "painted": false
+  },
+  "sky_dark": {
+   "type": "model",
+   "color": [
+    0.00857,
+    0.00972,
+    0.0137
+   ],
+   "rough": 0.6,
+   "metal": 0.15,
+   "alpha": 1,
+   "clear": false,
+   "two": false,
+   "map": null,
+   "plain": false,
+   "painted": false
+  },
+  "sky_propeller": {
+   "type": "model",
+   "color": [
+    0.02956,
+    0.03434,
+    0.04519
+   ],
+   "rough": 1,
+   "metal": 0,
+   "alpha": 0.16,
+   "clear": true,
+   "two": true,
+   "map": null,
+   "plain": false,
+   "painted": false
+  },
+  "sky_light_ff2a20": {
+   "type": "model",
+   "color": [
+    1,
+    0.02315,
+    0.01444
+   ],
+   "rough": 1,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "two": false,
+   "map": null,
+   "plain": true,
+   "painted": false
+  },
+  "sky_light_25ff60": {
+   "type": "model",
+   "color": [
+    0.0185,
+    1,
+    0.11697
+   ],
+   "rough": 1,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "two": false,
+   "map": null,
+   "plain": true,
+   "painted": false
+  },
+  "sky_light_ffffff": {
+   "type": "model",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "two": false,
+   "map": null,
+   "plain": true,
+   "painted": false
+  },
+  "sky_rope": {
+   "type": "model",
+   "color": [
+    0.68,
+    0.72,
+    0.8
+   ],
+   "rough": 0.9,
+   "metal": 0,
+   "alpha": 1
+  },
+  "sky_inside": {
+   "type": "model",
+   "color": [
+    0.011,
+    0.012,
+    0.016
+   ],
+   "rough": 1,
+   "metal": 0,
+   "alpha": 1,
+   "two": true
+  }
+ },
+ "pictures": {
+  "sky_livery": {
+   "flat": false,
+   "green": false
+  },
+  "sky_seam_wing": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_plain": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_cells": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_stripes": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_chevron": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_sun": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_fade": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_rainbow": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_checks": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_camo": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_stars": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_flames": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_blossom": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_waves": {
+   "flat": true,
+   "green": false
+  },
+  "sky_wing_rings": {
+   "flat": true,
+   "green": false
+  },
+  "sky_seam_glider": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_plain": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_cells": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_stripes": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_chevron": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_sun": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_fade": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_rainbow": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_checks": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_camo": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_stars": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_flames": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_blossom": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_waves": {
+   "flat": true,
+   "green": false
+  },
+  "sky_glider_rings": {
+   "flat": true,
+   "green": false
+  },
+  "sky_seam_round": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_plain": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_cells": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_stripes": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_chevron": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_sun": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_fade": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_rainbow": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_checks": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_camo": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_stars": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_flames": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_blossom": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_waves": {
+   "flat": true,
+   "green": false
+  },
+  "sky_round_rings": {
+   "flat": true,
+   "green": false
+  }
+ },
+ "models": [
+  "Plane",
+  "Plane_ramp",
+  "Plane_prop",
+  "Plane_lamp",
+  "Chute_wing",
+  "Chute_glider",
+  "Chute_round",
+  "Chute_pack"
+ ],
+ "props": [
+  [
+   4.3,
+   1.62,
+   4.02
+  ],
+  [
+   -4.3,
+   1.62,
+   4.02
+  ]
+ ],
+ "gate": [
+  0,
+  -1.5,
+  -3.4
+ ],
+ "patterns": [
+  [
+   "plain",
+   "Plain"
+  ],
+  [
+   "cells",
+   "Cells"
+  ],
+  [
+   "stripes",
+   "Stripes"
+  ],
+  [
+   "chevron",
+   "Arrows"
+  ],
+  [
+   "sun",
+   "Sunburst"
+  ],
+  [
+   "fade",
+   "Fade"
+  ],
+  [
+   "rainbow",
+   "Rainbow"
+  ],
+  [
+   "checks",
+   "Checks"
+  ],
+  [
+   "camo",
+   "Camouflage"
+  ],
+  [
+   "stars",
+   "Stars"
+  ],
+  [
+   "flames",
+   "Flames"
+  ],
+  [
+   "blossom",
+   "Blossom"
+  ],
+  [
+   "waves",
+   "Waves"
+  ],
+  [
+   "rings",
+   "Target"
+  ]
+ ],
+ "shapes": [
+  [
+   "wing",
+   "Sport wing"
+  ],
+  [
+   "glider",
+   "Glider"
+  ],
+  [
+   "round",
+   "Round"
+  ]
+ ],
+ "smokes": [
+  [
+   null,
+   "None"
+  ],
+  [
+   "#ffffff",
+   "White"
+  ],
+  [
+   "#ff4f9a",
+   "Pink"
+  ],
+  [
+   "#ff3b30",
+   "Red"
+  ],
+  [
+   "#ff9a1f",
+   "Orange"
+  ],
+  [
+   "#ffe04a",
+   "Yellow"
+  ],
+  [
+   "#3ddc6a",
+   "Green"
+  ],
+  [
+   "#2f9bff",
+   "Blue"
+  ],
+  [
+   "#9a5bff",
+   "Violet"
+  ]
+ ]
+}

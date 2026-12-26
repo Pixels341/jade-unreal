@@ -14,7 +14,7 @@ class IWebSocket;
 struct FJadeState
 {
 	uint32 Count = 0;
-	uint8 Person = 0, Outfit = 0, Flags = 0, Shots = 0, Colour = 0, CarFlags = 0;
+	uint8 Person = 0, Outfit = 0, Flags = 0, Shots = 0, Colour = 0, CarFlags = 0, Gun = 0, Act = 0, Acts = 0;
 	int8 Car = -1, Gas = 0, Steer = 0;
 	FVector3f Feet = FVector3f::ZeroVector, Speed = FVector3f::ZeroVector, CarAt = FVector3f::ZeroVector, CarSpeed = FVector3f::ZeroVector;
 	FQuat4f CarTurn = FQuat4f::Identity;
