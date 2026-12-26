@@ -93,6 +93,11 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 	else if (Verb == TEXT("wear") && Jade) Jade->Wear(FMath::RoundToInt(Number(1)));
 	else if (Verb == TEXT("side") && Jade) Jade->DressTurn = Number(1);
 	else if (Verb == TEXT("shot")) { FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Tour") / W[1] + TEXT(".png")), true, false); Wait = .25f; }
+	else if (Verb == TEXT("dirt") && Who)                          // how high feet or wheels stand over the mud, and how dirty everything is
+	{
+		if (const AJadeCharacter* Her = Cast<AJadeCharacter>(Who)) Note(Her->MudNote());
+		else if (const AJadeCar* It = Cast<AJadeCar>(Who)) Note(It->MudNote());
+	}
 	else if (Verb == TEXT("limbs") && Who)                         // where her head, hips and feet are, seen from her place, and how she is turned
 	{
 		const AJadeCharacter* Her = Cast<AJadeCharacter>(Who);

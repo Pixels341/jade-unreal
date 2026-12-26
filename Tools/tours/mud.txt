@@ -1,0 +1,77 @@
+# mud: the hole beside the road, walking and crawling in it, how dirty one gets, and the grass that takes it off again
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+be 1
+goto 2100 -2150 130 -90
+wait 3
+shot mu-01-hole
+goto 2100 -4000 130 -90
+wait 2
+shot mu-02-in
+where
+press W
+wait 1.2
+shot mu-03-walk
+press LeftShift
+wait .8
+shot mu-04-run
+release LeftShift
+release W
+orbit 90 -14 330 0 50
+wait .4
+shot mu-05-legs
+dirt
+orbit 90 -30 260 -60 40
+wait .3
+shot mu-06-prints
+press LeftControl
+wait .35
+release LeftControl
+wait 1
+orbit 90 -14 300 20 55
+press W
+wait 1.2
+shot mu-07-crawl
+dirt
+release W
+press LeftShift
+press A
+wait .9
+shot mu-08-roll
+wait .8
+shot mu-09-roll
+release A
+release LeftShift
+press SpaceBar
+release SpaceBar
+wait 2.2
+orbit 90 -8 330 0 50
+wait .3
+shot mu-10-side
+orbit 180 -8 330 0 50
+wait .3
+shot mu-11-front
+dirt
+orbit 0 -8 330 0 50
+wait .3
+shot mu-12-back
+where
+goto 1200 -3000 130 -90
+press LeftControl
+wait .35
+release LeftControl
+wait 1
+press W
+press LeftShift
+wait 5
+release W
+release LeftShift
+press SpaceBar
+release SpaceBar
+wait 1.6
+orbit 180 -8 330 0 50
+wait .3
+shot mu-13-after-grass
+quit

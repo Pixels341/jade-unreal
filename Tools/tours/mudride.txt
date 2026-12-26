@@ -1,0 +1,38 @@
+# a car and the four-wheeler through the mud
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+be 0
+goto -3770 1950 100 180
+wait 1
+press F
+release F
+wait 2
+goto 2100 -2700 130 -90
+wait 2.5
+orbit 60 -10 620 0 55
+press W
+wait .9
+shot mc-06-car
+wait .3
+shot mc-07-car
+wait .3
+shot mc-08-car
+dirt
+wait .3
+shot mc-09-car
+wait .5
+release W
+press S
+wait 1.5
+release S
+shot mc-10-after
+orbit 160 -8 480 0 50
+wait .4
+shot mc-11-after
+orbit 90 -60 900 0 60
+wait .4
+shot mc-12-ruts
+dirt
+quit

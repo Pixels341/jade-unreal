@@ -1,0 +1,66 @@
+# mud: how many pictures a second, all covered, then the lake washes it off and everything drips
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 2
+be 0
+goto 2100 -3700 130 90
+look 90 -8
+wait 3
+pace mud-standing
+press W
+wait 1.5
+pace mud-walking
+release W
+orbit 90 -30 260 -60 40
+wait .2
+shot ml-1
+orbit
+press LeftShift
+wait .2
+press LeftControl
+wait .4
+release LeftControl
+release LeftShift
+wait 2
+press W
+wait 2
+pace mud-crawling
+release W
+press LeftShift
+press D
+wait 1.6
+release D
+release LeftShift
+wait 1
+press SpaceBar
+release SpaceBar
+wait 2
+dirt
+orbit 90 -8 300 10 45
+wait .3
+shot ml-2-dirty
+orbit
+goto 2700 0 130 0
+look 0 -8
+wait 1
+where
+press W
+wait 4
+release W
+where
+dirt
+orbit 90 -8 330 0 50
+wait .3
+shot ml-3-lake
+orbit
+goto 2000 -1500 130 0
+wait 1.5
+dirt
+orbit 60 -8 300 10 45
+wait .3
+shot ml-4-wet
+wait 12
+dirt
+shot ml-5-drying
+quit

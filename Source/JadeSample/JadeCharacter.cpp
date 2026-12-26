@@ -204,8 +204,8 @@ void AJadeCharacter::Hands(float Dt)
 	{
 		const FCollisionQueryParams Query(SCENE_QUERY_STAT(JadeBorder), false, this);
 		const FVector P = GetActorLocation();
-		const double Here = FMath::Max(0., JadeBorder::Beyond(*GetWorld(), P, Query, 60.));
-		const auto Shut = [&](const FVector& D) { return JadeBorder::Beyond(*GetWorld(), P + D.GetSafeNormal() * 70., Query, 60.) > Here; };
+		const double Here = FMath::Max(0., JadeBorder::Beyond(*GetWorld(), P, Query, 108.));
+		const auto Shut = [&](const FVector& D) { return JadeBorder::Beyond(*GetWorld(), P + D.GetSafeNormal() * 70., Query, 108.) > Here; };
 		if (Shut(Onward)) Onward = FMath::Abs(Onward.X) > .1 && !Shut(FVector(Onward.X, 0., 0.)) ? FVector(Onward.X, 0., 0.) : FMath::Abs(Onward.Y) > .1 && !Shut(FVector(0., Onward.Y, 0.)) ? FVector(0., Onward.Y, 0.) : FVector::ZeroVector;
 	}
 	if (!Prone.On()) AddMovementInput(Onward);
@@ -244,6 +244,7 @@ void AJadeCharacter::Hands(float Dt)
 	const float Aside = static_cast<float>(FMath::Abs(Stick1.Y)), Behind = Stick1.X < 0. ? 1.f : 0.f;
 	C->MaxWalkSpeed = bRun ? SprintSpeed : FMath::Lerp(WalkSpeed * (1.f - .10f * Aside - .18f * Behind), AimSpeed, Aim);
 
+	{ const float Heavy = (1.f - .24f * Grime.Load) * (1.f - Grime.Wade); C->MaxWalkSpeed *= Heavy; C->MaxWalkSpeedCrouched *= Heavy; }   // mud and wet clothes weigh something, and deep mud holds the feet
 	if (Prone.On()) Crawl(Dt, Onward, bShift, bAim || ((bEye || bTrigger) && HasRifle()), Now.Yaw);   // the wish to aim is enough: from her back she first turns over
 
 	if (bScope)
@@ -654,6 +655,7 @@ void AJadeCharacter::Wear(int32 Which)
 	USkeletalMesh* Hanging = O.bSkirt ? Load(TEXT("_skirt")) : nullptr;
 	Skirt->SetSkinnedAssetAndUpdate(Hanging);
 	Skirt->SetVisibility(Hanging && Skirt->Hang(GetMesh(), Name));
+	Counted();
 	if (bGuest) return;
 	GConfig->SetString(TEXT("Jade"), *(FString(TEXT("Outfit")) + Me().Name), O.Id, GGameUserSettingsIni);
 	GConfig->Flush(false, GGameUserSettingsIni);
@@ -732,6 +734,7 @@ void AJadeCharacter::Tick(float Dt)
 	Legs(Dt);
 	if (bGuest) CrawlShown(Dt);
 	Flatten(Dt);
+	Soil(Dt);
 	Acting(Dt);
 	Animate(Dt);
 	Parts();

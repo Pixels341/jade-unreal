@@ -198,6 +198,30 @@ def dyed(s, color, whole=None):
     return s.code(DYE, dict(C=(color, ''), P=(place, ''), Dye=(s.add('ScalarParameter', -1000, parameter_name='Dye', default_value=0.0, use_custom_primitive_data=True, primitive_data_index=1), ''), Whole=(whole or s.scalar('NeverDyed', 0.0), '')))
 
 
+def text(name):
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), encoding='utf8') as f: return f.read()
+
+
+def soiled(s, color, rough, more=()):
+    """Mud and water on a body and its clothes (JadeDirt.cpp): sixteen numbers of the body's own, from the third on, then how its places are counted. color, rough: how it looks clean. Gives both back, dirty."""
+    own = lambda n, name, kind='VectorParameter': s.add(kind, -1500, parameter_name=name, use_custom_primitive_data=True, primitive_data_index=n, default_value=unreal.LinearColor(0, 0, 0, 0) if kind[0] == 'V' else 0.0)
+    place = s.code('return float3(P.x, P.z, P.y) / 100.0 * Size + float3(0.0, Lift, 0.0);', dict(P=(s.add('PreSkinnedPosition', -1500), ''), Size=(own(18, 'RestSize', 'ScalarParameter'), ''), Lift=(own(19, 'RestLift', 'ScalarParameter'), '')))
+    grime = s.code(text('dirt_vertex.hlsl'), dict(P=(place, ''), **{k: (own(2 + 4 * i, 'Dirt' + k), 'RGBA') for i, k in enumerate('ABCD')}), 2)
+    across = []
+    for e in (place, grime):
+        across.append(s.add('VertexInterpolator', -900))
+        mel.connect_material_expressions(e, '', across[-1], '')
+    both = s.code(text('dirt.hlsl'), dict(C=color, R=rough, G=(across[1], ''), P=(across[0], '')), 4)
+    return s.code('return A.rgb;', dict(A=(both, ''))), s.code('return A.w;', dict(A=(both, '')), 1)
+
+
+def mired(s, color, rough):
+    """The same for vehicles (JadeCar.cpp): where the part sits, how muddy, and the measures of the vehicle, from the first number on."""
+    own = lambda n, name: (s.add('VectorParameter', -1500, parameter_name=name, use_custom_primitive_data=True, primitive_data_index=n, default_value=unreal.LinearColor(0, 0, 0, 0)), 'RGBA')
+    both = s.code(text('mire.hlsl'), dict(C=color, R=rough, L=(s.add('LocalPosition', -1500), ''), At=own(0, 'PartAt'), Mire=own(4, 'Mire'), Axle=own(8, 'Axle')), 4)
+    return s.code('return A.rgb;', dict(A=(both, ''))), s.code('return A.w;', dict(A=(both, '')), 1)
+
+
 def masters():
     U, S = unreal, {}
     # white as a plain number, not as a color: the placeholder for pictures that hold measures
@@ -225,9 +249,21 @@ def masters():
     s.out(s.code('return Glow.rgb * Map.rgb * Power;', dict(Glow=(s.vector('Glow', (0, 0, 0, 1)), ''), Map=(s.picture('GlowMap', WHITE), 'RGB'), Power=(s.scalar('GlowPower', 1.0), ''))), '', 'EMISSIVE_COLOR')
     S['surface'] = s.finish('SKELETAL_MESH', 'INSTANCED_STATIC_MESHES', 'NANITE', 'MORPH_TARGETS')
 
+    # the same on a vehicle, where mud can stick
+    s = Sheet('M_Shell')
+    c, m, v, p = common(s)
+    shade(s, v, p)
+    color, rough = mired(s, (s.code(LIMITED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), Brightest=(s.scalar('Brightest', .85), ''))), ''), (s.scalar('Roughness', .8), ''))
+    s.out(color, '', 'BASE_COLOR'); s.out(rough, '', 'ROUGHNESS')
+    s.out(s.code('return Glow.rgb * Map.rgb * Power;', dict(Glow=(s.vector('Glow', (0, 0, 0, 1)), ''), Map=(s.picture('GlowMap', WHITE), 'RGB'), Power=(s.scalar('GlowPower', 1.0), ''))), '', 'EMISSIVE_COLOR')
+    S['shell'] = s.finish('NANITE')
+
     s = Sheet('M_Paint', shading_model=U.MaterialShadingModel.MSM_CLEAR_COAT)
-    common(s)
-    s.out(s.scalar('Coat', 1.0), '', 'CUSTOM_DATA0')
+    c, m, v, p = common(s)
+    plain = s.scalar('Roughness', .8)
+    color, rough = mired(s, (s.code(LIMITED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), Brightest=(s.scalar('Brightest', .85), ''))), ''), (plain, ''))
+    s.out(color, '', 'BASE_COLOR'); s.out(rough, '', 'ROUGHNESS')
+    s.out(s.code('return Coat * (1.0 - saturate(abs(Now - R) * 4.0));', dict(Coat=(s.scalar('Coat', 1.0), ''), Now=(rough, ''), R=(plain, '')), 1), '', 'CUSTOM_DATA0')
     s.out(s.scalar('CoatRoughness', .04), '', 'CUSTOM_DATA1')
     S['paint'] = s.finish('NANITE')
 
@@ -247,7 +283,9 @@ def masters():
 
     s = Sheet('M_Skin', shading_model=U.MaterialShadingModel.MSM_SUBSURFACE_PROFILE, two_sided=True)
     c, m, v, p = common(s)
-    s.out(s.code(PAINTED.replace('return', 'return pow(max(').replace('saturate(Painted));', 'saturate(Painted)), 0.0), 1.0 + Depth);'), dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), Depth=(s.scalar('Depth', 0.0), ''))), '', 'BASE_COLOR')
+    clean = s.code(PAINTED.replace('return', 'return pow(max(').replace('saturate(Painted));', 'saturate(Painted)), 0.0), 1.0 + Depth);'), dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), Depth=(s.scalar('Depth', 0.0), '')))
+    color, rough = soiled(s, (clean, ''), (s.scalar('Roughness', .8), ''))
+    s.out(color, '', 'BASE_COLOR'); s.out(rough, '', 'ROUGHNESS')
     s.out(s.scalar('Soft', .8), '', 'OPACITY')   # how much light spreads under the skin
     S['skin'] = s.finish('SKELETAL_MESH', 'MORPH_TARGETS')
 
@@ -258,9 +296,10 @@ def masters():
     skin = s.code('float3 a = Map.rgb; return max(Skin, saturate((a.r - a.b) * 3.2 - 0.25) * saturate(a.r * 4.0 - 0.5));', dict(Map=(m, 'RGB'), Skin=(whole, '')), 1)
     plain = s.code(PAINTED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, '')))
     # light skin is painted nearly white; the sun here is bright enough to bleach it, so it gets back its depth
-    s.out(s.code('return lerp(C, pow(max(C, 0.0), 1.0 + Depth), Skin);', dict(C=(dyed(s, plain, whole), ''), Skin=(skin, ''), Depth=(s.scalar('Depth', 0.0), ''))), '', 'BASE_COLOR')
     mix = s.picture('Mix', WHITE, flat=True)
-    s.out(s.code('return clamp(M.g, 0.28, 1.0);', dict(M=(mix, 'RGB')), 1), '', 'ROUGHNESS')
+    clean = s.code('return lerp(C, pow(max(C, 0.0), 1.0 + Depth), Skin);', dict(C=(dyed(s, plain, whole), ''), Skin=(skin, ''), Depth=(s.scalar('Depth', 0.0), '')))
+    color, rough = soiled(s, (clean, ''), (s.code('return clamp(M.g, 0.28, 1.0);', dict(M=(mix, 'RGB')), 1), ''))
+    s.out(color, '', 'BASE_COLOR'); s.out(rough, '', 'ROUGHNESS')
     s.out(s.code('return M.b * 0.6 * Metal;', dict(M=(mix, 'RGB'), Metal=(s.scalar('Metal', 1.0), '')), 1), '', 'METALLIC')
     s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
     s.out(s.code('return 0.8 * Skin;', dict(Skin=(skin, '')), 1), '', 'OPACITY')
@@ -269,8 +308,8 @@ def masters():
     # sleeves and gloves that go with the dyed clothes
     s = Sheet('M_Wear', two_sided=True)
     c, m, v, p = base(s)
-    s.out(dyed(s, s.code(PAINTED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, '')))), '', 'BASE_COLOR')
-    s.out(s.scalar('Roughness', .8), '', 'ROUGHNESS')
+    color, rough = soiled(s, (dyed(s, s.code(PAINTED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, '')))), ''), (s.scalar('Roughness', .8), ''))
+    s.out(color, '', 'BASE_COLOR'); s.out(rough, '', 'ROUGHNESS')
     s.out(s.scalar('Metallic', 0.0), '', 'METALLIC')
     s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
     S['wear'] = s.finish('SKELETAL_MESH', 'MORPH_TARGETS')
@@ -280,8 +319,9 @@ def masters():
     c, m, v, p = base(s)
     uv = s.add('TextureCoordinate', -1400)
     weave = s.code('float2 q = UV * Tile * 24.0; float near = saturate(1.7 - D / 75.0) * Weave; float w = 0.5 + 0.25 * (sin(6.2832 * (q.y + 0.7 * abs(frac(q.x) - 0.5))) + cos(6.2832 * q.x)); return 1.0 + near * (w - 0.5) * 0.7;', dict(UV=(uv, ''), Tile=(s.scalar('Tile', 0.0), ''), Weave=(s.scalar('Weave', 0.0), ''), D=(s.add('PixelDepth', -1400), '')), 1)
-    s.out(s.code(PAINTED.replace('return', 'return W * (Side > 0.0 ? 1.0 : 0.5) *'), dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), W=(weave, ''), Side=(s.add('TwoSidedSign', -1400), ''))), '', 'BASE_COLOR')
-    s.out(s.code('return clamp(Roughness * M.g, 0.1, 1.0);', dict(Roughness=(s.scalar('Roughness', .9), ''), M=(s.picture('Mix', WHITE, flat=True), 'RGB')), 1), '', 'ROUGHNESS')
+    clean = s.code(PAINTED.replace('return', 'return W * (Side > 0.0 ? 1.0 : 0.5) *'), dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), W=(weave, ''), Side=(s.add('TwoSidedSign', -1400), '')))
+    color, rough = soiled(s, (clean, ''), (s.code('return clamp(Roughness * M.g, 0.1, 1.0);', dict(Roughness=(s.scalar('Roughness', .9), ''), M=(s.picture('Mix', WHITE, flat=True), 'RGB')), 1), ''))
+    s.out(color, '', 'BASE_COLOR'); s.out(rough, '', 'ROUGHNESS')
     s.out(s.scalar('Metallic', 0.0), '', 'METALLIC')
     s.out(s.scalar('Sheen', .3), '', 'SPECULAR')
     s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
@@ -404,6 +444,41 @@ def masters():
     s.out(s.code('float r = length(UV - 0.5) * 2.0, e = max(fwidth(r), 0.004) * 1.2 + Soft; return saturate(Alpha) * smoothstep(Inner - e, Inner + 0.0001, r) * (1.0 - smoothstep(Outer - e, Outer, r));', dict(UV=(uv, ''), Inner=(s.scalar('Inner', -1.0), ''), Outer=(s.scalar('Outer', .98), ''), Soft=(s.scalar('Soft', 0.0), ''), Alpha=(s.scalar('Alpha', 1.0), '')), 1), '', 'OPACITY')
     s.finish()
 
+    # mud: a wet surface with every print and rut in it, and puddles that mirror the sky. The heights come from JadeMud.cpp, metres
+    s = Sheet('M_Mud', blend_mode=U.BlendMode.BLEND_MASKED, tangent_space_normal=False)
+    uv, box, heights = s.add('TextureCoordinate', -1400), s.vector('Box', (0, 0, 30, 30)), s.add('TextureObjectParameter', -1000, parameter_name='Heights', texture=eas.load_asset(PLAIN), sampler_type=U.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    shape = dict(UV=(uv, ''), Box=(box, 'RGBA'), H=(heights, ''))
+    s.out(s.code('float4 q = H.SampleLevel(HSampler, UV + 0.0275 / Box.zw, 0); float y = max(q.r, q.g > 0.6 ? -0.107 : -1.0); return float3(0, 0, y * 100.0);', shape), '', 'WORLD_POSITION_OFFSET')
+    one, two = (s.code(t, dict(UV=(uv, ''), Box=(box, 'RGBA')), 2) for t in ('return UV * Box.zw * 0.62;', 'float2 w = UV * Box.zw; return float2(w.x * 0.8 - w.y * 0.6, w.x * 0.6 + w.y * 0.8) * 0.17;'))
+    s1, s2, relief = s.picture('Soil', WHITE), s.picture('Soil2', WHITE), s.picture('Relief', BUMP, relief=True)
+    for e, at in ((s1, one), (s2, two), (relief, one)): mel.connect_material_expressions(at, '', e, 'Coordinates')
+    seen = dict(shape, S1=(s1, 'RGB'), S2=(s2, 'RGB'), Far=(s.add('PixelDepth', -1400), ''))
+    MIRE = '''struct Speck { float h(int2 p) { uint k = uint(p.x + 4096) * 374761393u + uint(p.y + 4096) * 668265263u; k = (k ^ (k >> 13)) * 1274126177u; return float((k ^ (k >> 16)) & 65535u) / 65535.0; }
+  float n(float2 p) { float2 i = floor(p), f = p - i; f = f * f * (3.0 - 2.0 * f); int2 k = int2(i); return lerp(lerp(h(k), h(k + int2(1, 0)), f.x), lerp(h(k + int2(0, 1)), h(k + int2(1, 1)), f.x), f.y); } }; Speck K;
+float2 mw = UV * Box.zw, px = 0.055 / Box.zw, mt = UV + 0.5 * px; float4 mq = H.SampleLevel(HSampler, mt, 0);
+float ma = H.SampleLevel(HSampler, mt + float2(px.x, 0), 0).r, mb = H.SampleLevel(HSampler, mt - float2(px.x, 0), 0).r, mc = H.SampleLevel(HSampler, mt + float2(0, px.y), 0).r, md = H.SampleLevel(HSampler, mt - float2(0, px.y), 0).r, away = smoothstep(500.0, 3800.0, Far);
+float2 slope = float2(ma - mb, mc - md) / 0.11; float curve = (ma + mb + mc + md) * 0.25 - mq.r, grit = dot(S1, 0.33) / 0.06, n1 = K.n(mw * 1.7), n2 = K.n(mw * 0.31 + 4.0), fine = K.n(mw * 21.0);
+float deep = -0.105 - mq.r + (grit - 1.0) * 0.0035, pool = smoothstep(-0.003, 0.006, deep) * step(0.55, mq.g), above = max(0.0, -deep);
+float wet = saturate(1.18 - above * 5.6 + (n1 - 0.5) * 0.55 + (n2 - 0.5) * 0.7 + mq.b * 0.62 - curve * -9.0) * smoothstep(0.15, 0.7, mq.g), film = smoothstep(0.30, 0.95, wet);
+'''
+    s.out(s.code(MIRE + '''float3 dry = lerp(float3(0.150, 0.105, 0.068), float3(0.205, 0.150, 0.102), n2), damp = lerp(float3(0.046, 0.029, 0.0175), float3(0.066, 0.042, 0.025), n1);
+float3 mud = lerp(dry, damp, smoothstep(0.0, 0.62, wet)) * lerp(clamp(0.52 + 0.48 * grit, 0.4, 1.9), 1.0, 0.45 * wet) * (0.88 + 0.24 * fine); mud *= 1.0 - clamp(curve * 13.0, -0.25, 0.42);
+float3 murk = lerp(float3(0.050, 0.033, 0.020), float3(0.082, 0.058, 0.037), n2); return lerp(mud, lerp(mud * 0.62, murk, 1.0 - exp(-max(deep, 0.0) * 34.0)), pool);''', seen), '', 'BASE_COLOR')
+    s.out(s.code(MIRE + 'return min(1.0, lerp(lerp(0.93, 0.30, film) + (fine - 0.5) * 0.10 * film + (1.0 - film) * 0.04, 0.045, pool) + away * 0.10 * (1.0 - pool));', seen, 1), '', 'ROUGHNESS')
+    s.out(s.code(MIRE + 'return smoothstep(0.06, 0.34, mq.g + (grit - 1.0) * 0.10 + (fine - 0.5) * 0.10) + (K.n(mw * 61.0) - 0.5) * 0.7;', seen, 1), '', 'OPACITY_MASK')
+    rings = dict(('R%d' % i, (s.vector('Ring%d' % i, (0, 0, 0, 0)), 'RGBA')) for i in range(8))
+    s.out(s.code(MIRE + '''float g = lerp(0.95, 0.40, film) * (1.0 - pool) * (1.0 - 0.6 * mq.b); float2 sl = slope * (1.0 - pool) * 1.15;
+float w0 = K.n(mw * 9.0), wx = K.n((mw + float2(0.045, 0)) * 9.0) - w0, wz = K.n((mw + float2(0, 0.045)) * 9.0) - w0; sl += float2(wx, wz) * 0.30 * film * (1.0 - pool) * (1.0 - away);
+if (pool > 0.0) { float2 t = float2(T * 0.11, -T * 0.07), q = mw * 5.0; float r0 = K.n(q + t), rx = K.n(q + t + float2(0.12, 0)) - r0, rz = K.n(q + t + float2(0, 0.12)) - r0; float2 w = float2(rx, rz) * 0.085; float4 R[8] = { R0, R1, R2, R3, R4, R5, R6, R7 };
+  for (int i = 0; i < 8; i++) { float4 r = R[i]; if (r.w <= 0.0) continue; float2 d = mw - r.xy; float l = length(d) + 0.001, f = l - r.z * 0.62; w += d / l * sin(f * 46.0) * exp(-f * f * 34.0) * exp(-r.z * 1.7) * r.w * 0.30 / (0.5 + l); } sl += w * pool; }
+return normalize(float3(-sl.x + N.x * g, -sl.y + N.y * g, 1.0));''', dict(seen, T=(s.add('Time', -1400), ''), N=(relief, 'RGB'), **rings)), '', 'NORMAL')
+    S['mud'] = s.finish()
+
+    # a lump of it that flies
+    s = Sheet('M_Lump')
+    s.out(s.vector('Color', (.115, .074, .045, 1)), '', 'BASE_COLOR'); s.out(s.scalar('Roughness', .32), '', 'ROUGHNESS')
+    s.finish('INSTANCED_STATIC_MESHES')
+
     # the mark of a bullet
     s = Sheet('M_Hole', material_domain=U.MaterialDomain.MD_DEFERRED_DECAL, blend_mode=U.BlendMode.BLEND_TRANSLUCENT)
     uv = s.add('TextureCoordinate', -1000)
@@ -431,6 +506,7 @@ def surfaces(looks, S, pics, pre):
         elif cut or name == 'k_blade': kind = 'leaf'
         elif l.get('grain'): kind = 'road'
         elif l.get('coat', 0) > .3: kind = 'paint'
+        elif pre == 'Models': kind = 'shell'   # vehicles, where mud can stick
         asset, path = 'MI_' + name, folder + '/MI_' + name
         i = eas.load_asset(path) if eas.does_asset_exist(path) else tools.create_asset(asset, folder, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
         mel.clear_all_material_instance_parameters(i)   # nothing stays from a surface that had this name before
@@ -461,15 +537,15 @@ def surfaces(looks, S, pics, pre):
             if name in ('k_concrete', 'k_paving'): scalar('Brightest', .46)   # paving stones, not snow
             if kind == 'road': picture('Grain', 'T_asphalt'); picture('Relief', 'T_asphalt_n')
             elif kind not in ('glow', 'glass', 'body'): scalar('Metallic', l.get('metal', 0))
-            if kind in ('surface', 'paint', 'leaf', 'skin', 'body', 'cloth', 'wear', 'dead') and l.get('normal'): picture('Relief', l['normal']); scalar('ReliefStrength', l.get('normalScale', 1))
-            if kind == 'surface' and max(glow) > 0: vector('Glow', glow); scalar('GlowPower', 3.0); picture('GlowMap', l.get('glowMap'))
+            if kind in ('surface', 'shell', 'paint', 'leaf', 'skin', 'body', 'cloth', 'wear', 'dead') and l.get('normal'): picture('Relief', l['normal']); scalar('ReliefStrength', l.get('normalScale', 1))
+            if kind in ('surface', 'shell') and max(glow) > 0: vector('Glow', glow); scalar('GlowPower', 3.0); picture('GlowMap', l.get('glowMap'))
             if kind == 'paint': scalar('Coat', l.get('coat', 1)); scalar('CoatRoughness', l.get('coatRough', .04))
             if kind == 'skin' and name.startswith('o_robin'): scalar('Depth', .35)   # arms and legs like her hands
             if kind == 'body': picture('Mix', l['mix']); scalar('Metal', l.get('metal', 1) if l.get('face') else 1); scalar('Skin', 1 if l.get('face') else 0); scalar('Depth', 0 if pre == 'Jade' else .5)
             if kind == 'cloth': picture('Mix', l.get('mix')); scalar('Tile', l.get('tile', 0)); scalar('Weave', l.get('weave', 0) if l.get('map') else 0); scalar('Loose', l.get('loose', 0)); scalar('Sheen', .5 if l.get('rough', .9) < .6 else .3)
             if kind == 'leaf': picture('Cut', l.get('alphaMap')); scalar('Wind', 2.2 if name == 'k_blade' else 1.1)
             if kind == 'glass': scalar('Alpha', alpha if alpha < .99 else .92); scalar('MapAlpha', 1 if l.get('map') else 0)
-        two = bool(l.get('two')) and kind in ('surface', 'paint')
+        two = bool(l.get('two')) and kind in ('surface', 'shell', 'paint')
         if two or i.get_editor_property('base_property_overrides').get_editor_property('override_two_sided'):
             try:
                 o = i.get_editor_property('base_property_overrides'); put(o, override_two_sided=two, two_sided=two); i.set_editor_property('base_property_overrides', o)
@@ -522,7 +598,8 @@ def split(path, clear):
     return out
 
 
-def still(path, folder, name, mats, nanite=True, solid=True, leafy=False):
+def still(path, folder, name, mats, nanite=True, solid=True, leafy=False, exact=False):
+    # exact: what one walks on is a second, simpler copy of the model, and here it may not be simpler: for the ground, which has fine holes in coarse land
     target = folder + '/' + name
     if KEEP and eas.does_asset_exist(target):
         return eas.load_asset(target)
@@ -546,7 +623,8 @@ def still(path, folder, name, mats, nanite=True, solid=True, leafy=False):
         n = mesh.get_editor_property('nanite_settings'); was = n.get_editor_property('enabled')
         n.set_editor_property('enabled', nanite)
         if leafy: put(n, shape_preservation=unreal.NaniteShapePreservation.PRESERVE_AREA)
-        if leafy or was != nanite: sms.set_nanite_settings(mesh, n, True)
+        if exact: put(n, fallback_target=unreal.NaniteFallbackTarget.PERCENT_TRIANGLES, fallback_percent_triangles=1.0)
+        if leafy or exact or was != nanite: sms.set_nanite_settings(mesh, n, True)
     except Exception as e:
         note('%s: %s' % (name, str(e)[:100]))
     eas.save_loaded_asset(mesh, False)
@@ -725,12 +803,15 @@ def level(land, meshes):
     # the lake
     water = actors.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), V(6600, 600, -150))
     water.set_actor_scale3d(V(156, 156, 1)); water.set_actor_label('Lake')
-    water.static_mesh_component.set_material(0, eas.load_asset(GAME + '/Materials/M_Water')); water.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    water.static_mesh_component.set_material(0, eas.load_asset(GAME + '/Materials/M_Water'))
     # the sea in the west
     sea = actors.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), V(-2065000, 0, -150))   # out to the horizon, also for whoever falls from a plane
     sea.set_actor_scale3d(V(40000, 60000, 1)); sea.set_actor_label('Sea')
-    sea.static_mesh_component.set_material(0, eas.load_asset(GAME + '/Materials/M_Water')); sea.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
-    for w in (water, sea): put(w.static_mesh_component, affect_distance_field_lighting=False, affect_dynamic_indirect_lighting=False, cast_shadow=False)   # else the water mirrors itself: a dark square around the camera
+    sea.static_mesh_component.set_material(0, eas.load_asset(GAME + '/Materials/M_Water'))
+    for w in (water, sea):
+        put(w.static_mesh_component, use_default_collision=False)   # else the plane is as solid as it was made, whatever is said here
+        w.static_mesh_component.set_collision_profile_name('NoCollision')
+        put(w.static_mesh_component, affect_distance_field_lighting=False, affect_dynamic_indirect_lighting=False, cast_shadow=False)   # else the water mirrors itself: a dark square around the camera
     # sun, sky, clouds and air
     sun = spawn(unreal.DirectionalLight, 'Sun', V(0, 0, 3000), R(0, -41, 128)).get_component_by_class(unreal.DirectionalLightComponent)
     put(sun, mobility=unreal.ComponentMobility.MOVABLE, intensity=9.0, light_source_angle=.6, atmosphere_sun_light=True, use_temperature=True, temperature=6900.0, cast_cloud_shadows=False)
@@ -822,6 +903,26 @@ def sky():
     if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
 
 
+def mud():
+    """The mud holes: how they look, what one stands on in there, and the ground around them, which is lower under the mud."""
+    S, folder = masters(), GAME + '/Land'
+    pics = pictures({'T_soil': ('T_soil.png', False, False), 'T_soil_n': ('T_soil_n.png', True, False)})
+    path = GAME + '/Materials/MI_mud'
+    i = eas.load_asset(path) if eas.does_asset_exist(path) else tools.create_asset('MI_mud', GAME + '/Materials', unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(i, S['mud'])
+    for n, k in (('Soil', 'T_soil'), ('Soil2', 'T_soil'), ('Relief', 'T_soil_n')): mel.set_material_instance_texture_parameter_value(i, n, pics[k])
+    mel.update_material_instance(i); eas.save_loaded_asset(i, False)
+    mats = {n: eas.load_asset('%s/Materials/Land/MI_%s' % (GAME, n)) for n in ('ground', 'k_dark')}
+    with open(os.path.join(IMPORT, 'world/mud.txt')) as f: many = int(f.readline())
+    for name in ['Ground_%d' % n for n in range(7)] + ['Mudfloor_%d' % n for n in range(many)] + ['Mud_net', 'Mud_lump']:
+        still(os.path.join(IMPORT, 'models/land', name + '.glb'), folder, name, mats, nanite=name.startswith('Ground'), solid=name.startswith(('Ground', 'Mudfloor')), exact=name.startswith('Ground'))
+        tidy_up()
+    sounds()
+    shutil.copyfile(os.path.join(IMPORT, 'world/mud.txt'), os.path.join(ROOT, 'Content/Jade/World/mud.txt'))
+    eas.save_directory(GAME + '/Materials', True, True)
+    if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
+
+
 def last_stop():
     """The game Last Stop: its station, those who come up into it, and their sounds."""
     S, station = masters(), read('station.json')
@@ -860,8 +961,9 @@ def run():
     if os.environ.get('JADE_ONLY') == 'guns': return guns()
     if os.environ.get('JADE_ONLY') == 'sky': return sky()
     if os.environ.get('JADE_ONLY') == 'last': return last_stop()
-    if os.environ.get('JADE_ONLY') == 'track': return race_track()
+    if os.environ.get('JADE_ONLY') == 'mud': return mud()
     if os.environ.get('JADE_ONLY') == 'moves': return moves()
+    if os.environ.get('JADE_ONLY') == 'track': return race_track()
     if os.environ.get('JADE_ONLY') == 'skin':   # one material after a change
         wardrobe = read('outfits.json')
         surfaces({n: l for n, l in wardrobe['looks'].items() if l['type'] == 'skin'}, masters(), {}, 'Outfit')

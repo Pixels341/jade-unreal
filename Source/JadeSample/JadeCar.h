@@ -12,6 +12,7 @@ class UMaterialInstanceDynamic;
 class USpotLightComponent;
 class UStaticMeshComponent;
 struct FCarSpec;
+struct FCarPart;
 struct FJadeState;
 class APlayerController;
 struct FJadeCourse;
@@ -81,6 +82,7 @@ public:
 	int32 Gear() const { return GearNow; }
 	bool InShop() const;
 	bool Inside() const { return bInside; }
+	FString MudNote() const;
 	bool HasTop() const { return Joints.Contains(TEXT("softtop")); }
 	/** What kind of vehicle this is: Sort in JadeCars.h. */
 	enum class ESort : int32 { Car, Bike, Quad, Copter, Pod };
@@ -104,7 +106,7 @@ public:
 	void Use(const FVector& From);
 
 private:
-	struct FWheel { FVector At = FVector::ZeroVector; bool bFront = false; float Drop = 0.f, Press = 0.f, Spin = 0.f, Bob = 0.f; bool bOnGround = false; };
+	struct FWheel { FVector At = FVector::ZeroVector; bool bFront = false; float Drop = 0.f, Press = 0.f, Spin = 0.f, Bob = 0.f; bool bOnGround = false; float Mud = 0.f, Water = 0.f, Whirl = 0.f, Due = 0.f; FVector Was = FVector::ZeroVector; };
 
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UBoxComponent> Hull;
 	/** The game's own frame: forward is +Y in here. */
@@ -142,6 +144,14 @@ private:
 	void Build();
 	int32 At(const FVector& From) const;   // 1 the doors at the back, 2 the left rear door, 3 the right one, 0 nothing
 	void Ride(float Dt);
+	// mud (JadeMire.cpp)
+	void Placed(UStaticMeshComponent* C, const FCarPart& P);
+	float Mired(FWheel& W, const FVector& Ground);
+	void Muddy(float Dt);
+	TWeakObjectPtr<class AJadeMud> Mire;
+	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Outside;
+	FVector3f Coat = FVector3f::ZeroVector, CoatShown = FVector3f(-1.f, -1.f, -1.f);   // mud on the body, on the wheels, and how wet it is
+	float CoatWait = 0.f, RingWait = 0.f, SayWait = 0.f;
 	void Fly(float Dt);
 	void Tip(float Want, float Dt);
 	void Drive(float Dt);

@@ -1,0 +1,33 @@
+# the bike and a car through the mud
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+be 0
+goto -2168 -397 110 150
+wait 1
+press F
+release F
+wait 1.6
+goto 2100 -3000 130 -90
+wait 1.5
+orbit 60 -12 480 0 55
+press W
+wait 1.2
+shot mc-01-bike
+wait .3
+shot mc-02-bike
+dirt
+wait .3
+shot mc-03-bike
+wait .5
+shot mc-04-bike
+wait 1
+release W
+wait 1.5
+shot mc-05-after
+dirt
+orbit 60 -4 260 -40 50
+wait .4
+shot mc-05b-near
+quit

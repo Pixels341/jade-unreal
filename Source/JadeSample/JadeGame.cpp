@@ -6,6 +6,7 @@
 #include "JadeLink.h"
 #include "JadeLast.h"
 #include "JadeMine.h"
+#include "JadeMud.h"
 #include "JadeRange.h"
 #include "CanvasItem.h"
 #include "Engine/Canvas.h"
@@ -42,6 +43,7 @@ void AJadeHUD::BeginPlay()
 	Super::BeginPlay();
 	if (PlayerOwner) { PlayerOwner->SetInputMode(FInputModeGameOnly()); PlayerOwner->SetShowMouseCursor(false); }
 	AJadeRange::Open(*GetWorld());
+	if (!AJadeMud::Of(this)) GetWorld()->SpawnActor<AJadeMud>();
 	UGameplayStatics::SetGamePaused(this, true);
 }
 

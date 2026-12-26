@@ -140,6 +140,7 @@ void AJadeCar::Build()
 			C->RegisterComponent();
 			const TArray<FName> Slots = C->GetMaterialSlotNames();
 			for (int32 I = 0; I < Slots.Num(); ++I) if (Slots[I].ToString().Contains(TEXT("car_paint"))) Paints.Add(C->CreateDynamicMaterialInstance(I));
+			Placed(C, P);
 			Shapes.Add(C);
 			if (!First) First = C;
 		}
@@ -521,7 +522,7 @@ void AJadeCar::Ride(float Dt)
 		const FVector Head = T.TransformPosition(W.At + FVector(0.f, 0.f, Rest)), End = Head - Up * (Rest + Travel + Radius);
 		FHitResult Hit;
 		W.bOnGround = GetWorld()->LineTraceSingleByChannel(Hit, Head, End, ECC_WorldDynamic, Query);
-		const float Free = Rest + Travel, Long = W.bOnGround ? FMath::Clamp(Hit.Distance - Radius, 0.f, Free) : Free;
+		const float Dip = W.bOnGround ? Mired(W, Hit.ImpactPoint) : 0.f, Free = Rest + Travel, Long = W.bOnGround ? FMath::Clamp(Hit.Distance + Dip - Radius, 0.f, Free) : Free;
 		const float Was = W.Drop;
 		W.Drop = Rest - Long;                                    // how far the wheel sits above its middle place
 		if (!W.bOnGround) { W.Press = 0.f; W.Spin += Along / Radius * Dt; continue; }
@@ -535,7 +536,7 @@ void AJadeCar::Ride(float Dt)
 		const float Angle = W.bFront ? Steer * Lock : 0.f;
 		const FVector Ahead = FVector::VectorPlaneProject(Forward.RotateAngleAxis(Angle, Up), Hit.ImpactNormal).GetSafeNormal(), Side = FVector::CrossProduct(Hit.ImpactNormal, Ahead);
 		const FVector Point = Hull->GetPhysicsLinearVelocityAtPoint(Hit.ImpactPoint);
-		const float Slide = FVector::DotProduct(Point, Side), Roll = FVector::DotProduct(Point, Ahead), Share = Mass / 4.f, Most = W.Press * Grip * (bHand && !W.bFront ? .42f : 1.f);
+		const float Slide = FVector::DotProduct(Point, Side), Roll = FVector::DotProduct(Point, Ahead), Share = Mass / 4.f, Most = W.Press * Grip * (bHand && !W.bFront ? .42f : 1.f) * (1.f - (Sort() == ESort::Car ? .56f : .40f) * W.Mud);
 
 		float Sideways = -Slide * Share / FMath::Max(Dt, 1.f / 120.f) * .34f, Push = 0.f;
 		if (Is->Drive == 2 || W.bFront == (Is->Drive == 1))      // the wheels that the engine is on
@@ -543,7 +544,7 @@ void AJadeCar::Ride(float Dt)
 			const float Watts = Is->Power * FMath::Abs(Gas) / Driven, Metres = FMath::Max(FMath::Abs(Along) / 100.f, 7.5f);
 			Push = FMath::Clamp(FMath::Sign(Gas) * Watts / Metres * 100.f * (Gas < 0.f && Along < -900.f ? 0.f : 1.f) * FMath::Clamp((Is->Top - FMath::Abs(Along)) / 400.f, 0.f, 1.f), -.84f * Most, .84f * Most);   // a little is kept for holding the lane
 		}
-		float Hold = Brake * Weight * Stopping * (W.bFront ? 1.30f : .75f) + (bHand && !W.bFront ? Weight * .9f : 0.f) + (FMath::Abs(Gas) < .05f ? Weight * .035f : 0.f);
+		float Hold = Brake * Weight * Stopping * (W.bFront ? 1.30f : .75f) + (bHand && !W.bFront ? Weight * .9f : 0.f) + (FMath::Abs(Gas) < .05f ? Weight * .035f : 0.f) + Weight * .11f * W.Mud;
 		Hold = FMath::Min(Hold, FMath::Abs(Roll) * Share / FMath::Max(Dt, 1.f / 120.f));
 		Push -= FMath::Sign(Roll) * Hold;
 		FVector2D F(Push, Sideways);
@@ -615,7 +616,7 @@ void AJadeCar::Tick(float Dt)
 	Hands(Dt);
 	const float Step = FMath::Min(Dt, 1.f / 25.f);
 	if (Sort() == ESort::Copter) Fly(Step);
-	if (!bFlying) Ride(Step);
+	if (!bFlying) { Ride(Step); Muddy(Step); }
 	if (Engine->IsPlaying())
 	{
 		// the loops were made at 3,000 revolutions, the helicopter's blades at 880

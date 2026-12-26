@@ -1,0 +1,46 @@
+# two players: this one watches how the other gets dirty
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 9
+press Escape
+release Escape
+wait .6
+press Two
+release Two
+wait .4
+press J
+release J
+wait .4
+press Four
+release Four
+wait .2
+press Eight
+release Eight
+wait .2
+press Two
+release Two
+wait .2
+press Six
+release Six
+wait .2
+press Escape
+release Escape
+meet
+goto 2450 -3300 130 180
+look 180 -10
+wait 5.5
+shot mg-1
+wait 1.5
+shot mg-2
+dirt
+wait 1
+shot mg-3
+wait 2
+shot mg-4
+wait 3.5
+shot mg-5
+other
+wait 1
+quit

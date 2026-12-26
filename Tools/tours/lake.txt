@@ -1,0 +1,30 @@
+# the lake: what a car does in it (wading is in mudlake.txt)
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 2
+be 0
+goto -3770 1950 100 180
+wait 1
+press F
+release F
+wait 2.5
+goto 2300 -1400 100 0
+wait 2
+orbit 60 -10 720 0 55
+where
+press W
+wait 1.5
+shot la-3
+wait 1.5
+where
+shot la-4
+release W
+wait 1
+where
+dirt
+shot la-5
+press S
+wait 3
+where
+quit

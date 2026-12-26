@@ -1,0 +1,42 @@
+# two players: this one wades, dives and crawls through the mud, washes in the lake and gets on the four-wheeler
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 1
+press Escape
+release Escape
+wait .6
+press H
+release H
+wait 3
+press Escape
+release Escape
+meet
+be 1
+goto 2100 -3700 130 90
+look 90 -6
+wait 5
+press W
+wait 2
+release W
+dirt
+press LeftShift
+wait .2
+press LeftControl
+wait .4
+release LeftControl
+release LeftShift
+wait 2
+press W
+wait 2
+release W
+dirt
+shot mh-1
+press SpaceBar
+release SpaceBar
+wait 3
+dirt
+other
+wait 12
+quit

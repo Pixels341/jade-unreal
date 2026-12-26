@@ -6,6 +6,7 @@
 #include "JadeArms.h"
 #include "JadeLink.h"
 #include "JadeMoves.h"
+#include "JadeDirt.h"
 #include "JadeDown.h"
 #include "JadePlay.h"
 #include "JadeSail.h"
@@ -123,6 +124,10 @@ public:
 	void ComeUp();
 	void OffGround();
 	FJadeDown Prone;
+	// mud and water on her (JadeDirt.cpp)
+	FJadeDirt Grime;
+	void Splashed(float Much);
+	FString MudNote() const;
 	/** One of the claymores went off. */
 	void MineGone();
 	void Tell(const TCHAR* What, float Seconds = 1.6f);
@@ -227,6 +232,9 @@ private:
 	void Flatten(float Dt);
 	void Grovel(struct FJadePose& P) const;
 	void Dust(int32 Many, float Strong) const;
+	void Soil(float Dt);
+	void Counted();
+	TWeakObjectPtr<class AJadeMud> Mud;
 	void Shrink(float HalfHeight);
 	bool CanStand() const;
 	void Racketing(float Dt);

@@ -1,0 +1,31 @@
+# the four-wheeler through the mud
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+be 0
+goto -1950 -807 110 150
+wait 1
+press F
+release F
+wait 2
+goto 2100 -2700 130 -90
+wait 2.5
+orbit 60 -10 480 0 55
+press W
+wait .9
+shot mc-13-quad
+wait .3
+shot mc-14-quad
+dirt
+wait .3
+shot mc-15-quad
+press A
+wait .8
+shot mc-16-quad
+release A
+wait .5
+release W
+wait 1
+shot mc-17-after
+quit
