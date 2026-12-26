@@ -1,0 +1,48 @@
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+exec sg.ReflectionQuality 1
+wait 10
+press Escape
+release Escape
+wait .6
+press J
+release J
+wait .4
+press Four
+release Four
+wait .2
+press Eight
+release Eight
+wait .2
+press Two
+release Two
+wait .2
+press Six
+release Six
+wait 1
+press Escape
+release Escape
+meet
+wait 14
+last?
+goto 300180 300300 92 180
+wait 1
+hurt 200
+wait .6
+last?
+shot t1-down
+wait 9
+last?
+shot t1-up
+hunt 1
+press LeftMouseButton
+wait 4
+last?
+shot t1-fight
+release LeftMouseButton
+rise 1
+wait 20
+last?
+quit

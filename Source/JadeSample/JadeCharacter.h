@@ -16,6 +16,9 @@ class UPointLightComponent;
 class USoundBase;
 class UStaticMeshComponent;
 
+/** What a game makes of the rifle: how much ammunition there is besides what is in it (below 0: without end), and how it behaves. */
+struct FJadeArms { int32 Spare = -1; float Spread = 1.f, Kick = 1.f, Load = 2.15f, Rate = .095f; };
+
 UCLASS()
 class JADESAMPLE_API AJadeCharacter : public ACharacter
 {
@@ -35,7 +38,15 @@ public:
 	bool bGuest = false;
 	void Mirror(const FJadeState& S);
 	FJadeState Shown() const;
-	void Hurt(float Much);
+	/** By: the seat of whoever did it, -1 nobody. */
+	void Hurt(float Much, int32 By = -1);
+	/** Up again, or simply well again. */
+	void Rise(float Health, bool bLoaded = false);
+	void Heal(float Much) { if (Down <= 0.f) Life = FMath::Min(100.f, Life + Much); }
+	/** Put somewhere else: the camera is there at once. */
+	void Settle() { Eye = FVector::ZeroVector; }
+	bool ThroughEyes() const { return Eyes(); }
+	FJadeArms Arms;
 	void Vanish();
 	float Health() const { return Life; }
 	bool Lying() const { return Down > 0.f; }
@@ -99,7 +110,7 @@ private:
 	void SitIn(AJadeCar* Which, bool bAsMate);
 	void Wounds(float Dt);
 	const JadeMoves::FBody& Me() const { return JadeMoves::Bodies[FMath::Max(Who, 0)]; }
-	bool Eyes() const { return View == 2; }
+	bool Eyes() const { return View == 2 && !Lying(); }            // lying on the ground there is nothing to see through them
 	bool Ducked() const;
 	void HeadOff(bool bOff);
 	void Swing(float Dt);

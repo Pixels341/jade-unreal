@@ -1,5 +1,5 @@
-// Two players. The computers talk directly to each other (WebRTC, JadeRtc.h). A public PeerJS server is used only to introduce them, as in the browser game:
-// the host waits there under a 4-digit code, both tell each other how they can be reached, and leave it once they are connected.
+// Up to four players. The computers talk directly to each other (WebRTC, JadeRtc.h): each guest with the host, and the host passes on what is meant for the others.
+// A public PeerJS server is used only to introduce them, as in the browser game: the host waits there under a 4-digit code until everybody is there.
 #pragma once
 #include "CoreMinimal.h"
 #include "Subsystems/WorldSubsystem.h"
@@ -10,7 +10,7 @@ class AJadeCharacter;
 class FJadeRtc;
 class IWebSocket;
 
-/** What the other player sees of somebody, thirty times a second. */
+/** What the others see of somebody, thirty times a second. */
 struct FJadeState
 {
 	uint32 Count = 0;
@@ -30,6 +30,9 @@ class JADESAMPLE_API UJadeLink : public UTickableWorldSubsystem
 
 public:
 	enum class EPhase : uint8 { Alone, Asking, Waiting, Joining, Meeting, Together };
+	/** Players in one game. The host has seat 0, the guests 1 to 3. */
+	static constexpr int32 Seats = 4;
+	static constexpr int32 All = 255;
 
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void Deinitialize() override;
@@ -44,43 +47,65 @@ public:
 	EPhase Phase() const { return Now; }
 	bool Together() const { return Now == EPhase::Together; }
 	const FString& Code() const { return Digits4; }
+	/** Somebody else can still come in with the code. */
+	bool Open() const { return bHost && bLive && Broker && Peers.Num() < Seats - 1; }
 	/** One line for the screen: what is going on, or why it ended. */
 	const FString& Words() const { return Said; }
-	int32 Ping() const { return FMath::RoundToInt(Delay * 1000.f); }
-	AJadeCharacter* Other() const { return Them; }
+	/** To the host, or from the host to the slowest guest. */
+	int32 Ping() const;
+	int32 Seat() const { return Mine; }
+	/** The one on that seat, if somebody else sits there; without a number the first one of the others. */
+	AJadeCharacter* Other(int32 Which = -1) const;
+	int32 Others() const;
+	int32 SeatOf(const AJadeCharacter* Who) const;
 	/** The person of the one who plays at this computer, on foot or in a car. */
 	AJadeCharacter* Own() const;
-	/** How often this player has put the other one down. */
+	/** How often this player has put somebody down. */
 	int32 Score() const { return Points; }
 
 	bool Hosting() const { return bHost; }
-	/** How loud something of the other player's is from where this player watches: 1 beside it, 0 beyond its reach. */
+	/** How loud something of another player's is from where this player watches: 1 beside it, 0 beyond its reach. */
 	static float Loud(const UWorld* World, const FVector& At, float Reach);
 
-	/** Tells the other player something that must arrive. */
-	void Tell(const FString& What, const TArray<float>& Numbers = {});
+	/** Tells the others, or one of them, something that must arrive. */
+	void Tell(const FString& What, const TArray<float>& Numbers = {}, int32 To = All);
 
 private:
+	/** One of the direct lines: the host has one to every guest, a guest only the one to the host. */
+	struct FPeer
+	{
+		int32 Seat = 0;
+		FString Dst, Talk;                                // Talk: the number of this conversation, so that nothing of an earlier one is taken
+		TSharedPtr<FJadeRtc> Rtc;
+		bool bMet = false, bAnswered = false;
+		float Since = 0.f, Quiet = 0.f, Delay = 0.f;
+	};
+
 	EPhase Now = EPhase::Alone;
-	bool bHost = false, bLive = false, bAnswered = false;
-	FString Digits4, Said, Id, Dst, Talk;             // Talk: the number of this conversation, so that nothing of an earlier one is taken
-	int32 Tries = 0, Points = 0;
-	float Since = 0.f, NextCars = 0.f, Beat = 0.f, NextState = 0.f, Quiet = 0.f, Delay = 0.f, NextPing = 0.f, Clock = 0.f;
+	bool bHost = false, bLive = false;
+	FString Digits4, Said, Id;
+	int32 Tries = 0, Points = 0, Mine = 0;
+	float Away[Seats] = {};                              // until when nothing late of somebody who left is listened to
+	float Since = 0.f, NextCars = 0.f, Beat = 0.f, NextState = 0.f, NextHorde = 0.f, NextPing = 0.f, Clock = 0.f;
 	TSharedPtr<IWebSocket> Broker;
-	TSharedPtr<FJadeRtc> Rtc;
-	uint32 Sent = 0, Heard = 0;
-	UPROPERTY() TObjectPtr<AJadeCharacter> Them;
+	TArray<TSharedPtr<FPeer>> Peers;
+	uint32 Sent = 0, Heard[Seats] = {}, HordeSent = 0, HordeHeard = 0;
+	UPROPERTY() TObjectPtr<AJadeCharacter> Them[Seats];
 
 	void Enter(const FString& Name);
 	void Signal(const FString& Text);
-	void Write(const TCHAR* Type, const TSharedRef<class FJsonObject>& What);
+	void Write(const FPeer& P, const TCHAR* Type, const TSharedRef<class FJsonObject>& What);
 	void DropBroker();
 	void End(const TCHAR* Why);
-	/** No direct way was found: the host goes on waiting, the guest gives up. */
-	void Broken();
-	bool Open();
-	void Hear();
-	void Met();
-	void Obey(const FString& What, const TArray<float>& Numbers);
-	void Post(const FString& What, const TArray<float>& Numbers);
+	/** Somebody is gone: for the host only that one, for a guest the game for all of them. */
+	void Lose(const TSharedPtr<FPeer>& P, const TCHAR* Why);
+	void Gone(int32 Which);
+	TSharedPtr<FPeer> Line();
+	void Hear(const TSharedPtr<FPeer>& P);
+	void Quick(FPeer& P, const TArray<uint8>& Data);
+	void Sure(const TSharedPtr<FPeer>& P, const TArray<uint8>& Data);
+	/** Somebody else is there from now on. */
+	void Come(int32 Which);
+	void Obey(int32 From, const FString& What, const TArray<float>& Numbers);
+	static void Post(const FPeer& P, int32 From, int32 To, const FString& What, const TArray<float>& Numbers);
 };

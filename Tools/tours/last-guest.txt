@@ -1,0 +1,62 @@
+# the one who joins, see last-host.txt
+exec t.MaxFPS 30
+exec r.ScreenPercentage 50
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+exec sg.ReflectionQuality 1
+wait 9
+press Escape
+release Escape
+wait .6
+press J
+release J
+wait .4
+press Four
+release Four
+wait .2
+press Eight
+release Eight
+wait .2
+press Two
+release Two
+wait .2
+press Six
+release Six
+wait 1
+press Escape
+release Escape
+meet
+wait 8
+last?
+shot lg-start
+goto 300180 300300 92 180
+wait 3
+hurt 200
+wait .6
+shot lg-down
+last?
+wait 9
+shot lg-up
+last?
+rise 1
+hunt 1
+press LeftMouseButton
+wait 5
+last?
+shot lg-fight
+rise 1
+wait 5
+last?
+rise 1
+wait 5
+last?
+rise 1
+wait 5
+last?
+rise 1
+shot lg-late
+wait 14
+last?
+shot lg-alone
+wait .3
+quit

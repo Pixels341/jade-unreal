@@ -18,6 +18,7 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerStart.h"
 #include "JadeGame.h"
+#include "JadeLast.h"
 #include "InputCoreTypes.h"
 #include "CollisionQueryParams.h"
 #include "Kismet/GameplayStatics.h"
@@ -179,7 +180,8 @@ void AJadeCharacter::Hands(float Dt)
 	if (Want.SizeSquared() > 1.) Want.Normalize();
 	const FRotator Flat(0.f, Now.Yaw, 0.f);
 	FVector Onward = Flat.RotateVector(FVector(Want.X, Want.Y, 0.));
-	if (!Onward.IsNearlyZero())                                   // not into deep water and not out of the country, but along its edge
+	AJadeLast* Game = AJadeLast::Of(GetWorld());
+	if (!Game && !Onward.IsNearlyZero())                                   // not into deep water and not out of the country, but along its edge
 	{
 		const FCollisionQueryParams Query(SCENE_QUERY_STAT(JadeBorder), false, this);
 		const FVector P = GetActorLocation();
@@ -194,7 +196,8 @@ void AJadeCharacter::Hands(float Dt)
 		if (GetCharacterMovement()->IsMovingOnGround()) GetCharacterMovement()->SetMovementMode(MOVE_Falling);
 		GetCharacterMovement()->Velocity.Z = FMath::FInterpTo(GetCharacterMovement()->Velocity.Z, FMath::Min(Under * 3., 260.), Dt, 6.f);
 	}
-	if (GetActorLocation().Z < -9000.) SetActorLocation(FVector(-1950., 500., 110.), false, nullptr, ETeleportType::TeleportPhysics);
+	if (Game && GetActorLocation().Z < -600.) Game->Stand();
+	else if (GetActorLocation().Z < -9000.) SetActorLocation(FVector(-1950., 500., 110.), false, nullptr, ETeleportType::TeleportPhysics);
 
 	const bool bFire = bRifle && (PC->IsInputKeyDown(EKeys::LeftMouseButton) || PC->GetInputAnalogKeyState(EKeys::Gamepad_RightTriggerAxis) > .4f);
 	const bool bAim = bRifle && Reload <= 0.f && (PC->IsInputKeyDown(EKeys::RightMouseButton) || PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftTriggerAxis) > .4f);
@@ -204,8 +207,8 @@ void AJadeCharacter::Hands(float Dt)
 	if (PC->WasInputKeyJustPressed(EKeys::SpaceBar) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom)) { if (Ducked()) UnCrouch(); else { bLeap = Dash > .5f; Jump(); } }
 	if (PC->WasInputKeyJustPressed(EKeys::V) || PC->WasInputKeyJustPressed(EKeys::Gamepad_Special_Left)) { View = (View + 1) % 3; Eye = FVector::ZeroVector; }
 	if (PC->WasInputKeyJustPressed(EKeys::X)) Shoulder = -Shoulder;
-	if (PC->WasInputKeyJustPressed(EKeys::One) || PC->WasInputKeyJustPressed(EKeys::H) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top)) bRifle = !bRifle;
-	if (bRifle && Reload <= 0.f && Rounds < 30 && (PC->WasInputKeyJustPressed(EKeys::R) || (bFire && Rounds == 0))) Reload = 2.15f;
+	if ((!Game && PC->WasInputKeyJustPressed(EKeys::One)) || PC->WasInputKeyJustPressed(EKeys::H) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top)) bRifle = !bRifle;
+	if (bRifle && Reload <= 0.f && Rounds < 30 && Arms.Spare != 0 && (PC->WasInputKeyJustPressed(EKeys::R) || (bFire && Rounds == 0))) Reload = Arms.Load;
 	if (NearCar && (PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left))) { GetIn(NearCar); return; }
 	if (NearCar && PC->WasInputKeyJustPressed(EKeys::E)) NearCar->Use(GetActorLocation());
 
@@ -218,7 +221,7 @@ void AJadeCharacter::Hands(float Dt)
 	C->MaxWalkSpeed = bRun ? SprintSpeed : FMath::Lerp(WalkSpeed * (1.f - .10f * Aside - .18f * Behind), AimSpeed, Aim);
 
 	Cool -= Dt;
-	if (Reload > 0.f) { Reload -= Dt; if (Reload <= 0.f) { Reload = 0.f; Rounds = 30; } }
+	if (Reload > 0.f) { Reload -= Dt; if (Reload <= 0.f) { Reload = 0.f; const int32 In = Arms.Spare < 0 ? 30 - Rounds : FMath::Min(30 - Rounds, Arms.Spare); Rounds += In; if (Arms.Spare > 0) Arms.Spare -= In; } }
 	else if (bFire && Rounds > 0 && Cool <= 0.f && Dash < .35f) Fire();
 	if (Cool < .045f && Flash->IsVisible()) Flash->SetVisibility(false);
 }
@@ -229,20 +232,27 @@ void AJadeCharacter::Fire()
 	if (!PC) return;
 	--Rounds; ++Fired;
 	FRotator Now = PC->GetControlRotation();
-	Now.Pitch += FMath::Lerp(.34f, .22f, Aim);
-	Now.Yaw += FMath::FRandRange(-.16f, .16f);
+	Now.Pitch += FMath::Lerp(.34f, .22f, Aim) * Arms.Kick;
+	Now.Yaw += FMath::FRandRange(-.16f, .16f) * Arms.Kick;
 	PC->SetControlRotation(Now);
 	Flare();
 
 	FVector From; FRotator Turned;
 	PC->GetPlayerViewPoint(From, Turned);
-	const FVector Way3 = FMath::VRandCone(Turned.Vector(), FMath::Lerp(.021f, .0028f, Aim));
+	const FVector Way3 = FMath::VRandCone(Turned.Vector(), FMath::Lerp(.021f, .0028f, Aim) * Arms.Spread);
 	FCollisionQueryParams Query(SCENE_QUERY_STAT(JadeShot), true, this);
 	FHitResult Hit;
-	if (!GetWorld()->LineTraceSingleByChannel(Hit, From, From + Way3 * 40000.f, ECC_Visibility, Query)) return;
+	const bool bMet = GetWorld()->LineTraceSingleByChannel(Hit, From, From + Way3 * 40000.f, ECC_Visibility, Query);
+	AJadeLast* Game = AJadeLast::Of(GetWorld());
+	if (Game)                                                      // the camera may stand behind her: whoever is behind her too is not in the way
+	{
+		const double Skip = Eyes() ? 0. : FMath::Max(0., FVector::DotProduct(GetActorLocation() - From, Way3));
+		if (Game->Shot(From + Way3 * Skip, Way3, (bMet ? Hit.Distance : 40000.) - Skip, Rounds == 0)) return;
+	}
+	if (!bMet) return;
 	if (const AJadeCharacter* Struck1 = Cast<AJadeCharacter>(Hit.GetActor()))
 	{
-		if (UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>()) Link->Tell(TEXT("hit"), { Hit.ImpactPoint.Z - Struck1->GetActorLocation().Z > 52.f ? 46.f : 17.f });
+		if (UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>()) Link->Tell(TEXT("hit"), { (Hit.ImpactPoint.Z - Struck1->GetActorLocation().Z > 52.f ? 46.f : 17.f) * (Game ? .12f : 1.f) }, Link->SeatOf(Struck1));
 		return;
 	}
 	if (UPrimitiveComponent* Thing = Hit.GetComponent()) if (Thing->IsSimulatingPhysics()) Thing->AddImpulseAtLocation(Way3 * 9000.f, Hit.ImpactPoint);
@@ -252,8 +262,9 @@ void AJadeCharacter::Fire()
 /** What a shot looks and sounds like, whoever fires it. */
 void AJadeCharacter::Flare()
 {
-	Cool = .095f; Hot = 1.6f;
+	Cool = Arms.Rate; Hot = 1.6f;
 	Kick += FMath::Lerp(1.15f, .62f, Aim);
+	Flash->SetIntensity(AJadeLast::Of(GetWorld()) ? 24.f : 160.f);      // eyes that are used to the dark
 	Flash->SetVisibility(true);
 	if (Bang) UGameplayStatics::PlaySoundAtLocation(this, Bang, Rifle->GetComponentLocation(), bGuest ? .8f * UJadeLink::Loud(GetWorld(), GetActorLocation(), 16000.f) : .8f, FMath::FRandRange(.96f, 1.04f));
 }
@@ -295,12 +306,12 @@ void AJadeCharacter::Follow(float Dt)
 	if (Car && (Want != Car || bAsMate != bMate)) GetOut();
 	if (Want && !Car)
 	{
-		if (!bAsMate && Want->Taken())                          // both went for the wheel at once: it belongs to the host
+		if (bAsMate ? !Want->Room() : Want->Taken())            // both went for the same seat at once: it belongs to whoever came into the game first
 		{
 			const UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();
-			if (!Link || Link->Hosting() || !Want->Own()) return;
-			Want->Own()->bMate = true;
-			Want->MoveOver(Want->Own());
+			AJadeCharacter* Mine = Want->Own();
+			if (!Link || !Mine || Mine->bMate != bAsMate || Link->SeatOf(this) > Link->Seat()) return;
+			if (!bAsMate && Want->Room()) { Mine->bMate = true; Want->MoveOver(Mine); } else Mine->GetOut();
 		}
 		SitIn(Want, bAsMate);
 	}
@@ -322,14 +333,22 @@ void AJadeCharacter::Follow(float Dt)
 
 void AJadeCharacter::Vanish() { if (Car) GetOut(); Destroy(); }
 
-void AJadeCharacter::Hurt(float Much)
+void AJadeCharacter::Hurt(float Much, int32 By)
 {
 	if (Down > 0.f || Much <= 0.f) return;
 	Life -= Much; Calm = 5.f; Sting = 1.f;
 	if (Life > 0.f) return;
 	Life = 0.f; Down = 3.2f;
 	if (Car) GetOut();
-	if (UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>()) Link->Tell(TEXT("down"));
+	if (AJadeLast* Game = AJadeLast::Of(GetWorld())) { Down = 1e9f; Reload = 0.f; Game->Fell(); return; }   // there somebody has to help
+	if (UJadeLink* Link = By >= 0 ? GetWorld()->GetSubsystem<UJadeLink>() : nullptr) Link->Tell(TEXT("down"), {}, By);
+}
+
+void AJadeCharacter::Rise(float Health, bool bLoaded)
+{
+	Down = 0.f; Life = Health; Sting = 0.f; Reload = 0.f;
+	if (bLoaded) Rounds = 30;
+	Eye = FVector::ZeroVector;
 }
 
 /** Wounds close after a while; who went down stands up again at the start. */
@@ -337,7 +356,9 @@ void AJadeCharacter::Wounds(float Dt)
 {
 	Sting = FMath::Max(0.f, Sting - Dt * 2.2f);
 	Calm = FMath::Max(0.f, Calm - Dt);
-	if (!bGuest && Down > 0.f && (Down -= Dt) <= 0.f)
+	const bool bGame = AJadeLast::Of(GetWorld()) != nullptr;
+	if (bGame) {}                                                  // there it takes first aid
+	else if (!bGuest && Down > 0.f && (Down -= Dt) <= 0.f)
 	{
 		Down = 0.f; Life = 100.f; Rounds = 30; Reload = 0.f;
 		for (TActorIterator<APlayerStart> It(GetWorld()); It; ++It) { SetActorLocation(It->GetActorLocation() + FVector(FMath::FRandRange(-250.f, 250.f), FMath::FRandRange(-250.f, 250.f), 0.f), false, nullptr, ETeleportType::TeleportPhysics); break; }
@@ -481,7 +502,7 @@ void AJadeCharacter::Animate(float Dt)
 	}
 
 	const float Pitch = Down > 0.f ? 0.f : FRotator::NormalizeAxis(Look().Pitch);
-	const float Dip = Reload > 0.f ? FMath::Sin(PI * FMath::Clamp(Reload / 2.15f, 0.f, 1.f)) * -16.f : 0.f;
+	const float Dip = Reload > 0.f ? FMath::Sin(PI * FMath::Clamp(Reload / Arms.Load, 0.f, 1.f)) * -16.f : 0.f;
 	P.bEyes = Eyes();
 	P.Pitch = Eyes() ? Pitch + Dip : bRifle ? Pitch * (1.f - .7f * Dash) + Dip : 0.f;
 	P.Kick = Kick;

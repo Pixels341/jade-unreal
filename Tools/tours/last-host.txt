@@ -1,0 +1,74 @@
+# Last Stop for two on one computer: this one makes the game (start it with -JadeCode=4826), the other one plays last-guest.txt
+exec t.MaxFPS 30
+exec r.ScreenPercentage 50
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+exec sg.ReflectionQuality 1
+wait 1
+press Escape
+release Escape
+wait .6
+press H
+release H
+wait 3
+press Escape
+release Escape
+meet
+wait 1
+press Escape
+release Escape
+wait .5
+press L
+release L
+wait .5
+shot lh-menu
+press Two
+release Two
+wait 3
+last?
+shot lh-start
+# the guest goes down 12 seconds after meeting; this one helps
+wait 6.5
+last?
+goto 300000 300300 92 0
+wait .3
+shot lh-wave
+hunt 1
+press LeftMouseButton
+wait 3
+last?
+release LeftMouseButton
+hunt 0
+rise 1
+goto 300100 300300 92 0
+wait .3
+shot lh-help
+press E
+wait 2
+shot lh-help2
+wait 2.2
+release E
+last?
+other
+rise 1
+hunt 1
+press LeftMouseButton
+wait 6
+last?
+rise 1
+shot lh-fight
+wait 6
+last?
+rise 1
+wait 6
+rise 1
+last?
+wait 6
+rise 1
+last?
+wait 6
+rise 1
+last?
+shot lh-late
+wait 2
+quit

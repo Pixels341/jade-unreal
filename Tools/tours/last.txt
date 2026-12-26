@@ -1,0 +1,103 @@
+# Last Stop: the station, two waves with a hand that aims by itself, the cards, going down, and up again
+wait 1
+last 1
+wait 1.2
+shot l-start
+where
+last?
+goto 298500 300300 92 0
+look 0 -2
+wait .6
+shot l-hall
+goto 300000 299200 92 180
+look 200 0
+wait .6
+shot l-mezz
+goto 301800 300600 92 0
+look 150 -4
+wait .6
+shot l-tracks
+goto 299800 300700 92 0
+look 10 -3
+pace start
+wait 4
+pace station
+last?
+hunt 1
+wait 1.5
+shot l-first
+press LeftMouseButton
+wait 1.2
+shot l-fight
+wait 1.2
+shot l-fight2
+wait 3
+last?
+rise 1
+press G
+release G
+wait 1.5
+shot l-flare
+wait 5.5
+last?
+rise 1
+wait 2
+last?
+rise 1
+press B
+release B
+wait 2
+last?
+rise 1
+wait 2
+last?
+rise 1
+wait 1
+shot l-cards
+last?
+wait 1
+press One
+release One
+wait 1.5
+last?
+wait 6
+last?
+shot l-wave2
+release LeftMouseButton
+hunt 0
+wait 4
+shot l-near
+rise 1
+press V
+release V
+wait .1
+press V
+release V
+wait 1
+hunt 1
+wait .5
+shot l-eyes
+press RightMouseButton
+press LeftMouseButton
+wait 1
+shot l-sight
+release LeftMouseButton
+release RightMouseButton
+last?
+hurt 200
+wait .8
+shot l-down
+wait 3.5
+shot l-end
+last?
+press Enter
+release Enter
+wait 2
+last?
+up
+wait 2.5
+where
+last?
+shot l-up
+wait .3
+quit

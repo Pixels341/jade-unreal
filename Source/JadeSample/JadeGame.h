@@ -30,7 +30,10 @@ private:
 	float Told = 0.f, Waited = 0.f, Calm = 0.f, Bar = 0.f;
 	uint32 Most = 0;
 	bool bResting = false, bPaused = false, bBusy = true, bTyping = false;
-	bool bDress = false;
+	bool bDress = false, bLast = false;
+	void Last(class AJadeLast& Game, float W, float H, float K);
+	void LastMenu(float W, float H, float K);
+	void Middle(const TArray<TPair<FString, FLinearColor>>& Parts, float X, float Y, float Size);
 	FString Typed;
 	void Trip(const class AJadeCar& Car, float W, float H, float K);
 	void Wardrobe(class AJadeCharacter& Me, float W, float H, float K);

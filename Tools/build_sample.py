@@ -289,6 +289,27 @@ def masters():
     s.out(s.code('float3 q = P * 0.01; float w = sin(q.x * 19.0 + q.z * 15.0 - T * 9.0) + 0.6 * sin(q.y * 23.0 - q.z * 12.0 - T * 13.0); return N * Loose * Flow * (0.5 + 0.31 * w) * 0.6;', dict(P=(s.add('PreSkinnedPosition', -1400), ''), T=(s.add('Time', -1400), ''), N=(s.add('VertexNormalWS', -1400), ''), Loose=(s.scalar('Loose', 0.0), ''), Flow=(flow, ''))), '', 'WORLD_POSITION_OFFSET')
     S['cloth'] = s.finish('SKELETAL_MESH')
 
+    # the zombies: a shirt and trousers in two colors, worn, dirty towards the ground and stained; every one brings its own twelve numbers
+    s = Sheet('M_Dead', two_sided=True)
+    own = lambda n, name, value=1.0: s.add('ScalarParameter', -1400, parameter_name=name, default_value=value, use_custom_primitive_data=True, primitive_data_index=n)
+    m = s.picture('Map', WHITE)
+    numbers = {n: (own(i, n, v), '') for i, (n, v) in enumerate((('Light', 1.0), ('Color', .7), ('Struck', 0.0), ('Dyed', .92), ('ShirtR', .1), ('ShirtG', .1), ('ShirtB', .1), ('LegsR', .05), ('LegsG', .05), ('LegsB', .05), ('Seed', .5)))}
+    s.out(s.code(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dead.hlsl'), encoding='utf8').read(), dict(Map=(m, 'RGB'), A=(s.add('TextureCoordinate', -1400, coordinate_index=1), ''), B=(s.add('TextureCoordinate', -1400, coordinate_index=2), ''), **numbers)), '', 'BASE_COLOR')
+    s.out(s.scalar('Roughness', .86), '', 'ROUGHNESS')
+    s.out(s.scalar('Metallic', 0.0), '', 'METALLIC')
+    s.out(s.scalar('Shine', .25), '', 'SPECULAR')
+    s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
+    S['dead'] = s.finish('SKELETAL_MESH')
+
+    # signs made of light in the game Last Stop: the ring in which points count twice, and what hangs over the boxes
+    for name, color, text in (
+            ('M_Ring', (.08, .75, .62), 'float r = length(UV - 0.5) * 2.0; float edge = smoothstep(0.955, 0.965, r) * (1.0 - smoothstep(0.992, 1.0, r)); return Color.rgb * (edge * (1.6 + 0.6 * sin(T * 3.0)) + 0.05 * step(r, 0.96));'),
+            ('M_MarkAmmo', (1.0, .54, .05), 'float2 p = abs(UV - 0.5); float box = max(p.x, p.y), rim = smoothstep(0.40, 0.42, box) * (1.0 - smoothstep(0.45, 0.47, box)); float2 q = float2(frac((UV.x - 0.23) / 0.18) - 0.5, UV.y - 0.52); float shell = step(abs(q.x), 0.32) * step(abs(q.y), 0.19) * step(0.23, UV.x) * step(UV.x, 0.77); return Color.rgb * (rim + shell) * 1.6;'),
+            ('M_MarkAid', (.20, .85, .36), 'float2 p = abs(UV - 0.5); float box = max(p.x, p.y), rim = smoothstep(0.40, 0.42, box) * (1.0 - smoothstep(0.45, 0.47, box)); float plus1 = max(step(p.x, 0.08) * step(p.y, 0.25), step(p.y, 0.08) * step(p.x, 0.25)); return Color.rgb * (rim + plus1) * 1.6;')):
+        s = Sheet(name, shading_model=U.MaterialShadingModel.MSM_UNLIT, blend_mode=U.BlendMode.BLEND_ADDITIVE, two_sided=True)
+        s.out(s.code(text, dict(UV=(s.add('TextureCoordinate', -1000), ''), T=(s.add('Time', -1000), ''), Color=(s.vector('Color', (*color, 1)), ''))), '', 'EMISSIVE_COLOR')
+        s.finish()
+
     s = Sheet('M_Glow', shading_model=U.MaterialShadingModel.MSM_UNLIT)
     c, m, v, p = base(s)
     s.out(s.code('float3 c = Color.rgb * Map.rgb; float3 v = pow(max(Vertex.rgb, 0.0), 2.2); return c * lerp(float3(1, 1, 1), v, Painted) * Power;', dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), Power=(s.scalar('GlowPower', 4.0), ''))), '', 'EMISSIVE_COLOR')
@@ -353,6 +374,7 @@ def surfaces(looks, S, pics, pre):
         kind = 'surface'
         if name == 'ground': kind = 'ground'
         elif l.get('type') == 'cloth': kind = 'cloth'
+        elif l.get('type') == 'dead': kind = 'dead'
         elif re.search('Jade_(sleeve_cloth|cloth_inside|glove_leather)$', name): kind = 'wear'
         elif l.get('type') == 'skin': kind = 'body' if l.get('mix') else 'skin'
         elif l.get('plain'): kind = 'glow'
@@ -390,7 +412,7 @@ def surfaces(looks, S, pics, pre):
             if name in ('k_concrete', 'k_paving'): scalar('Brightest', .46)   # paving stones, not snow
             if kind == 'road': picture('Grain', 'T_asphalt'); picture('Relief', 'T_asphalt_n')
             elif kind not in ('glow', 'glass', 'body'): scalar('Metallic', l.get('metal', 0))
-            if kind in ('surface', 'paint', 'leaf', 'skin', 'body', 'cloth', 'wear') and l.get('normal'): picture('Relief', l['normal']); scalar('ReliefStrength', l.get('normalScale', 1))
+            if kind in ('surface', 'paint', 'leaf', 'skin', 'body', 'cloth', 'wear', 'dead') and l.get('normal'): picture('Relief', l['normal']); scalar('ReliefStrength', l.get('normalScale', 1))
             if kind == 'surface' and max(glow) > 0: vector('Glow', glow); scalar('GlowPower', 3.0); picture('GlowMap', l.get('glowMap'))
             if kind == 'paint': scalar('Coat', l.get('coat', 1)); scalar('CoatRoughness', l.get('coatRough', .04))
             if kind == 'skin' and name.startswith('o_robin'): scalar('Depth', .35)   # arms and legs like her hands
@@ -501,22 +523,23 @@ def whole(path):
     if not eas.does_asset_exist(path): return False
     try:
         bones = eas.load_asset(path).get_editor_property('skeleton')
-        return bool(bones) and bones.get_path_name().startswith(GAME + '/Character/')
+        return bool(bones) and not bones.get_path_name().startswith(GAME + '/_Work')
     except Exception:   # it has lost them
         return False
 
 
-def person(who, S, pics):
+def person(who, S, pics, home='/Character/'):
+    """home: '/Character/' for people, '/Dead/' for those of the game Last Stop."""
     j = read(who + '.json')
     name = j.get('name', 'Jade')
-    folder = GAME + '/Character/Moves' + ('' if who == 'jade' else '_' + name)
+    folder = GAME + home + 'Moves' + ('' if who == 'jade' else '_' + name)
     mats = surfaces(j['looks'], S, pics, name)
-    if KEEP and eas.does_asset_exist(GAME + '/Character/' + name) and all(whole(folder + '/' + c) for c in j['clips']):
-        dress(eas.load_asset(GAME + '/Character/' + name), mats, True)
-        eas.save_asset(GAME + '/Character/' + name, False)
-        resting(name, mats)
+    if KEEP and eas.does_asset_exist(GAME + home + name) and all(whole(folder + '/' + c) for c in j['clips']):
+        dress(eas.load_asset(GAME + home + name), mats, True)
+        eas.save_asset(GAME + home + name, False)
+        if home == '/Character/': resting(name, mats)
         return
-    came = model(os.path.join(IMPORT, 'models', who, name + '.glb'), GAME + '/_Work/' + name, True)
+    came = model(os.path.join(IMPORT, 'models', 'dead' if home == '/Dead/' else who, name + '.glb'), GAME + '/_Work/' + name, True)
     parts = [a for a in came if isinstance(a, unreal.SkeletalMesh)]
     if not parts:
         note('%s did not come out of the file' % name)
@@ -525,16 +548,16 @@ def person(who, S, pics):
     mesh = parts[0]
     # the bones first: whatever is saved before they are at their place looks for them where they were
     skeleton = mesh.get_editor_property('skeleton')
-    if skeleton: eas.save_loaded_asset(move(skeleton, GAME + '/Character/' + name + 'Bones'), False)
+    if skeleton: eas.save_loaded_asset(move(skeleton, GAME + home + name + 'Bones'), False)
     for a in came:
         if isinstance(a, unreal.AnimSequence):
             clip = next((c for c in sorted(j['clips'], key=len, reverse=True) if a.get_name() == c or a.get_name().endswith('_' + c) or a.get_name().endswith(c)), None)
             if clip: eas.save_loaded_asset(move(a, folder + '/' + clip), False)
             else: note('unknown movement ' + a.get_name())
-    mesh = move(mesh, GAME + '/Character/' + name)
+    mesh = move(mesh, GAME + home + name)
     dress(mesh, mats, True)
     eas.save_loaded_asset(mesh, False)
-    resting(name, mats)
+    if home == '/Character/': resting(name, mats)
     missing = [c for c in j['clips'] if not whole(folder + '/' + c)]
     if missing: note('movements of %s missing: %s' % (name, ', '.join(missing)))
 
@@ -701,7 +724,23 @@ def vehicles(mats):
     still(os.path.join(IMPORT, 'models/gun/Goshawk.glb'), GAME + '/Gun', 'Goshawk', mats, nanite=False, solid=False)
 
 
+def last_stop():
+    """The game Last Stop: its station, those who come up into it, and their sounds."""
+    S, station = masters(), read('station.json')
+    mats = surfaces(station['looks'], S, pictures({n: (n + '.png', p['flat'], p['green']) for n, p in station['pictures'].items()}), 'Station')
+    if surroundings(station, mats) is None: return
+    for who in ('dead_d', 'dead_pixels', 'dead_robin'):
+        person(who, S, pictures({n: (p['file'], 'relief' if p['flat'] else False, p['green']) for n, p in read(who + '.json')['pictures'].items()}), '/Dead/')
+        tidy_up()
+    sounds()
+    os.makedirs(os.path.join(ROOT, 'Content/Jade/World'), exist_ok=True)
+    shutil.copyfile(os.path.join(IMPORT, 'world/station.json'), os.path.join(ROOT, 'Content/Jade/World/station.json'))
+    eas.save_directory(GAME + '/Materials', True, True)
+    if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
+
+
 def run():
+    if os.environ.get('JADE_ONLY') == 'last': return last_stop()
     if os.environ.get('JADE_ONLY') == 'skin':   # one material after a change
         wardrobe = read('outfits.json')
         surfaces({n: l for n, l in wardrobe['looks'].items() if l['type'] == 'skin'}, masters(), {}, 'Outfit')
@@ -753,7 +792,7 @@ def run():
             eas.save_directory(GAME, True, True)
             return
         vehicles(mats)
-        sounds()
+        last_stop()
         slow.enter_progress_frame(1, 'Surroundings')
         ground = surfaces(land['looks'], S, pics, 'Land')
         meshes = surroundings(land, ground)

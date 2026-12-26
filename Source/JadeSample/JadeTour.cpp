@@ -3,6 +3,7 @@
 #include "JadeCar.h"
 #include "JadeCharacter.h"
 #include "JadeLink.h"
+#include "JadeLast.h"
 #include "Camera/CameraTypes.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
@@ -110,6 +111,12 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 		UE_LOG(LogTemp, Display, TEXT("Tour: other %s at %s, person %d, %d ms; own at %s, health %.0f, points %d, %s"), They ? TEXT("is") : TEXT("is not"), They ? *They->GetActorLocation().ToCompactString() : TEXT("-"), They ? They->Person() : -1, Link ? Link->Ping() : 0, I ? *I->GetActorLocation().ToCompactString() : TEXT("-"), I ? I->Health() : 0.f, Link ? Link->Score() : 0, Link ? *Link->Words() : TEXT(""));
 		for (TActorIterator<AJadeCar> It(GetWorld()); I && It; ++It) if (FVector::Dist(It->GetActorLocation(), I->GetActorLocation()) < 600.) UE_LOG(LogTemp, Display, TEXT("Tour: %s at %s, driver %d, room %d, in reach %d, near %d, down %d"), *It->Kind.ToString(), *It->GetActorLocation().ToCompactString(), It->Taken(), It->Room(), It->Reaches(I->GetActorLocation()), I->Near() == *It, I->Lying());
 	}
+	else if (Verb == TEXT("last")) AJadeLast::Open(*GetWorld(), FMath::RoundToInt(Number(1, 1.f)));
+	else if (Verb == TEXT("up")) { if (AJadeLast* Game = AJadeLast::Of(GetWorld())) Game->Leave(); }
+	else if (Verb == TEXT("hunt")) bHunt = Number(1) > 0.f;
+	else if (Verb == TEXT("hurt") && Jade) Jade->Hurt(Number(1));
+	else if (Verb == TEXT("rise") && Jade) Jade->Rise(100.f, true);
+	else if (Verb == TEXT("last?")) { if (const AJadeLast* Game = AJadeLast::Of(GetWorld())) Note(Game->Tale()); else Note(TEXT("no game")); }
 	else if (Verb == TEXT("exec") && PC) PC->ConsoleCommand(Line.Mid(5));
 	else if (Verb == TEXT("quit")) UKismetSystemLibrary::QuitGame(this, PC, EQuitPreference::Quit, false);
 }
@@ -121,6 +128,12 @@ void UJadeTour::Tick(float Dt)
 	const AJadeHUD* Screen = PC ? Cast<AJadeHUD>(PC->GetHUD()) : nullptr;
 	if (!Screen || Screen->Busy()) return;
 	++Frames; Worst = FMath::Max(Worst, Dt * 1000.f);
+	if (APlayerController* Hand = GetWorld()->GetFirstPlayerController(); bHunt && Hand)
+	{
+		FVector Eye, Head; FRotator Turned;
+		Hand->GetPlayerViewPoint(Eye, Turned);
+		if (const AJadeLast* Game = AJadeLast::Of(GetWorld()); Game && Game->Target(Head)) Hand->SetControlRotation((Head - Eye).Rotation());
+	}
 	Wait -= Dt;
 	while (Wait <= 0.f && At < Lines.Num())
 	{

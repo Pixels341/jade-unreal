@@ -31,6 +31,7 @@ private:
 	int32 At = 0, Pictures = 0;
 	float Wait = 0.f;
 	double Since = 0.;
+	bool bHunt = false;             // aims at the nearest of the dead by itself
 	int32 Frames = 0;
 	float Worst = 0.f, Patience = 0.f;
 

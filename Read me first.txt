@@ -33,7 +33,10 @@ On foot   W A S D walk, Shift sprint, Space jump, C or Ctrl crouch
           V view (shoulder, further back, first person), X other shoulder
           F get into the nearest car, E back doors of Peppermint
           Esc menu: 1 to 4 choose the person, C the wardrobe (W S choose, A D turn, Enter done),
-          H start a game for two, J join with a code, Q quits
+          L the zombie game Last Stop, H start a game for up to four, J join with a code, Q quits
+
+Last Stop B put the points away, G flare, F flashlight, T overdrive, Y roulette,
+          E boxes (hold it to help a friend up), 1 2 3 choose an upgrade, H rifle away
 
 Driving   W gas, S brake and reverse, A D steer, Space handbrake
           V inside or outside, L lights, R back on its wheels, F get out
@@ -54,10 +57,10 @@ In:   four people with strands of hair and their own recorded movements,
       65 outfits with skirts and dresses that swing,
       the rifle with recoil and bullet holes, twelve cars with their insides,
       a motorbike, a four-wheeler, a helicopter and a car that drives itself,
-      two players with a 4-digit code,
+      the zombie game Last Stop for one to four, up to four players with one 4-digit code,
       driving on springs, the whole country with its coast, village, pier, lighthouse,
       woods and trails, grass that grows around you, sun, sky and clouds.
-Not:  mixing outfits, battle royale, Last Stop,
+Not:  mixing outfits, battle royale,
       bowling, tennis and the arcade.
 
 
