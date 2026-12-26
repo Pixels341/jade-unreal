@@ -1,0 +1,12 @@
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+Content/
+Import/moves/
+Compile log.txt
+Build result.txt
+.vs/
+*.sln
+*.slnx

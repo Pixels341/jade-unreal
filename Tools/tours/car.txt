@@ -1,0 +1,61 @@
+# into the car, driving, the view from inside, lamps, the paint shop
+wait 3
+goto -1700 330 100 0
+wait 0.6
+where
+bounds
+shot 21-beside
+press F
+release F
+wait 1.5
+shot 22-in
+orbit -60 -8 620 30 45
+shot 23-side
+orbit 120 -10 620 30 45
+shot 24-front
+orbit
+press V
+release V
+wait 0.4
+shot 25-inside
+press V
+release V
+pace start
+press W
+wait 2.5
+where
+shot 26-driving
+press D
+wait 0.8
+shot 27-turning
+release D
+release W
+press S
+wait 2
+where
+release S
+pace drive
+press L
+release L
+wait 0.4
+shot 28-lamps
+goto -1500 3420 75 90
+wait 1.5
+press E
+release E
+wait 0.4
+shot 29-shop
+orbit 150 -12 560 30 60
+shot 30-shop-front
+orbit
+goto -1500 900 75 90
+wait 2.5
+press F
+release F
+wait 1
+shot 31-out
+press Escape
+release Escape
+wait 0.1
+shot 32-pause
+quit

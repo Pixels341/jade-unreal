@@ -1,0 +1,573 @@
+"""Builds the sample inside Unreal: brings in the models, pictures, sounds and movements from the Import folder,
+makes the surfaces and puts everything on the map. Started by "Build sample.bat"; it can be run again at any time."""
+import json, os, traceback
+import unreal
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..'))
+IMPORT = os.path.join(ROOT, 'Import')
+GAME = '/Game/Jade'
+eas = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+tools = unreal.AssetToolsHelpers.get_asset_tools()
+mel = unreal.MaterialEditingLibrary
+problems = []
+KEEP = os.environ.get('JADE_KEEP') == '1'   # models that are there already stay as they are; only surfaces and the map are made again
+
+
+def ours(name):
+    return unreal.load_class(None, '/Script/JadeSample.' + name)
+
+
+def read(name):
+    with open(os.path.join(IMPORT, name), encoding='utf8') as f:
+        return json.load(f)
+
+
+def note(text):
+    problems.append(text)
+    unreal.log_warning('Jade: ' + text)
+
+
+def put(thing, **values):
+    """Sets what this version of Unreal knows and says what it does not."""
+    for name, value in values.items():
+        try:
+            thing.set_editor_property(name, value)
+        except Exception as e:
+            note('%s has no %s (%s)' % (type(thing).__name__, name, str(e)[:120]))
+
+
+# ---------------------------------------------------------------- bringing files in
+def task(path, folder, name):
+    t = unreal.AssetImportTask()
+    for k, v in dict(filename=path, destination_path=folder, destination_name=name, automated=True, replace_existing=True, save=False).items():
+        t.set_editor_property(k, v)
+    return t
+
+
+def pictures(wanted):
+    """wanted: name -> (file, flat, turn green round). Gives name -> texture."""
+    folder, out = GAME + '/Pictures', {}
+    jobs = [task(os.path.join(IMPORT, 'textures', f), folder, n) for n, (f, _, _) in wanted.items() if not eas.does_asset_exist(folder + '/' + n)]
+    if jobs:
+        tools.import_asset_tasks(jobs)
+    for n, (f, flat, green) in wanted.items():
+        t = eas.load_asset(folder + '/' + n)
+        if not t:
+            note('picture is missing: ' + f)
+            continue
+        relief = n.endswith('_n') or flat == 'relief'
+        put(t, srgb=not flat, compression_settings=unreal.TextureCompressionSettings.TC_NORMALMAP if relief else unreal.TextureCompressionSettings.TC_MASKS if flat else unreal.TextureCompressionSettings.TC_DEFAULT)
+        if relief:
+            put(t, flip_green_channel=bool(green), lod_group=unreal.TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP)
+        eas.save_loaded_asset(t, False)
+        out[n] = t
+    return out
+
+
+PIPE = None
+
+
+def pipeline(skeletal):
+    """The settings for reading models: one shape for each file, no surfaces of its own."""
+    path = '%s/_Work/%s' % (GAME, 'PipeSkeletal' if skeletal else 'PipeStatic')
+    if eas.does_asset_exist(path):
+        return path
+    source = next((s for s in ('/Interchange/Pipelines/DefaultGLTFAssetsPipeline', '/Interchange/Pipelines/DefaultAssetsPipeline') if eas.does_asset_exist(s)), None)
+    if not source or not eas.duplicate_asset(source, path):
+        note('no import settings to copy')
+        return None
+    p = eas.load_asset(path)
+    for part, values in {
+        'material_pipeline': dict(import_materials=False),
+        'mesh_pipeline': dict(import_static_meshes=not skeletal, import_skeletal_meshes=skeletal, combine_static_meshes_behavior=unreal.InterchangeCombineStaticMeshesBehavior.ALL, combine_skeletal_meshes_behavior=unreal.InterchangeCombineSkeletalMeshesBehavior.BY_SKELETON, import_morph_targets=True, generate_lightmap_u_vs=False, build_nanite=False, create_physics_asset=False),
+        'animation_pipeline': dict(import_animations=skeletal),
+    }.items():
+        try:
+            put(p.get_editor_property(part), **values)
+        except Exception as e:
+            note('import settings %s: %s' % (part, str(e)[:120]))
+    try:
+        put(p.get_editor_property('material_pipeline').get_editor_property('texture_pipeline'), import_textures=False)
+    except Exception as e:
+        note('import settings for pictures: ' + str(e)[:120])
+    eas.save_loaded_asset(p, False)
+    return path
+
+
+def model(path, folder, skeletal=False):
+    """Reads one .glb and gives everything that came out of it."""
+    before = set(eas.list_assets(folder, True, False))
+    done, pipe = False, pipeline(skeletal)
+    try:
+        source, how = unreal.InterchangeManager.create_source_data(path), unreal.ImportAssetParameters()
+        put(how, is_automated=True, replace_existing=True)
+        if pipe:
+            how.set_editor_property('override_pipelines', [unreal.SoftObjectPath(pipe + '.' + pipe.rsplit('/', 1)[1])])
+        done = unreal.InterchangeManager.get_interchange_manager_scripted().import_asset(folder, source, how) is not False
+    except Exception as e:
+        note('new importer: ' + str(e)[:160])
+    if not done or not (set(eas.list_assets(folder, True, False)) - before):
+        tools.import_asset_tasks([task(path, folder, '')])
+    return [eas.load_asset(a) for a in eas.list_assets(folder, True, False) if a not in before]
+
+
+def move(asset, path):
+    if asset.get_path_name().split('.')[0] == path:
+        return asset
+    if eas.does_asset_exist(path):
+        eas.delete_asset(path)
+    if not eas.rename_loaded_asset(asset, path):
+        note('could not name ' + path)
+    return eas.load_asset(path) or asset
+
+
+# ---------------------------------------------------------------- surfaces
+class Sheet:
+    """A little help for drawing a material."""
+    def __init__(self, name, **settings):
+        path = GAME + '/Materials/' + name
+        self.m = eas.load_asset(path) if eas.does_asset_exist(path) else tools.create_asset(name, GAME + '/Materials', unreal.Material, unreal.MaterialFactoryNew())
+        mel.delete_all_material_expressions(self.m)   # drawn anew, but whatever uses it keeps it
+        put(self.m, **settings)
+        self.y = 0
+
+    def add(self, kind, x=-600, **values):
+        self.y += 160
+        e = mel.create_material_expression(self.m, getattr(unreal, 'MaterialExpression' + kind), x, self.y)
+        put(e, **values)
+        return e
+
+    def scalar(self, name, value):
+        return self.add('ScalarParameter', -1000, parameter_name=name, default_value=value)
+
+    def vector(self, name, value):
+        return self.add('VectorParameter', -1000, parameter_name=name, default_value=unreal.LinearColor(*value))
+
+    def picture(self, name, default, relief=False, flat=False):
+        kind = unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL if relief else unreal.MaterialSamplerType.SAMPLERTYPE_MASKS if flat else unreal.MaterialSamplerType.SAMPLERTYPE_COLOR
+        return self.add('TextureSampleParameter2D', -1000, parameter_name=name, texture=eas.load_asset(PLAIN if flat else default), sampler_type=kind)
+
+    def code(self, text, inputs, size=3):
+        """A few lines of shader code. inputs: name -> (expression, output)."""
+        kinds = {1: unreal.CustomMaterialOutputType.CMOT_FLOAT1, 2: unreal.CustomMaterialOutputType.CMOT_FLOAT2, 3: unreal.CustomMaterialOutputType.CMOT_FLOAT3, 4: unreal.CustomMaterialOutputType.CMOT_FLOAT4}
+        slots = []
+        for name in inputs:
+            i = unreal.CustomInput()
+            i.set_editor_property('input_name', name)
+            slots.append(i)
+        e = self.add('Custom', -400, code=text, output_type=kinds[size], inputs=slots)
+        for name, (source, output) in inputs.items():
+            if not mel.connect_material_expressions(source, output, e, name):
+                note('%s: %s is not connected' % (self.m.get_name(), name))
+        return e
+
+    def out(self, e, output, prop):
+        if not mel.connect_material_property(e, output, getattr(unreal.MaterialProperty, 'MP_' + prop)):
+            note('%s: %s is not connected' % (self.m.get_name(), prop))
+
+    def finish(self, *usage):
+        for u in usage:
+            try:
+                mel.set_base_material_usage(self.m, getattr(unreal.MaterialUsage, 'MATUSAGE_' + u))
+            except Exception as e:
+                note('usage %s: %s' % (u, str(e)[:80]))
+        mel.recompile_material(self.m)
+        eas.save_loaded_asset(self.m, False)
+        return self.m
+
+
+WHITE, BUMP, PLAIN = '/Engine/EngineResources/WhiteSquareTexture', '/Engine/EngineMaterials/DefaultNormal', GAME + '/Pictures/T_plain'
+PAINTED = 'float3 c = Color.rgb * Map.rgb; float3 v = pow(max(Vertex.rgb, 0.0), 2.2); return c * lerp(float3(1, 1, 1), v, Painted);'
+RELIEF = 'return normalize(float3(N.xy * S, max(N.z, 0.05)));'
+
+
+def masters():
+    U, S = unreal, {}
+    # white as a plain number, not as a color: the placeholder for pictures that hold measures
+    if not eas.does_asset_exist(PLAIN):
+        plain = eas.duplicate_asset(WHITE, PLAIN)
+        put(plain, srgb=False, compression_settings=U.TextureCompressionSettings.TC_MASKS)
+        eas.save_loaded_asset(plain, False)
+    base = lambda s: (s.vector('Color', (1, 1, 1, 1)), s.picture('Map', WHITE), s.add('VertexColor', -1000), s.scalar('Painted', 0.0))
+
+    def common(s, relief=True):
+        c, m, v, p = base(s)
+        s.out(s.code(PAINTED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''))), '', 'BASE_COLOR')
+        s.out(s.scalar('Roughness', .8), '', 'ROUGHNESS')
+        s.out(s.scalar('Metallic', 0.0), '', 'METALLIC')
+        if relief:
+            s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
+        return c, m, v, p
+
+    def shade(s, v, p):
+        s.out(s.code('return lerp(1.0, saturate(0.35 + 0.65 * A), Painted);', dict(A=(v, 'A'), Painted=(p, '')), 1), '', 'AMBIENT_OCCLUSION')
+
+    s = Sheet('M_Surface')
+    c, m, v, p = common(s)
+    shade(s, v, p)
+    s.out(s.code('return Glow.rgb * Map.rgb * Power;', dict(Glow=(s.vector('Glow', (0, 0, 0, 1)), ''), Map=(s.picture('GlowMap', WHITE), 'RGB'), Power=(s.scalar('GlowPower', 1.0), ''))), '', 'EMISSIVE_COLOR')
+    S['surface'] = s.finish('SKELETAL_MESH', 'INSTANCED_STATIC_MESHES', 'NANITE', 'MORPH_TARGETS')
+
+    s = Sheet('M_Paint', shading_model=U.MaterialShadingModel.MSM_CLEAR_COAT)
+    common(s)
+    s.out(s.scalar('Coat', 1.0), '', 'CUSTOM_DATA0')
+    s.out(s.scalar('CoatRoughness', .04), '', 'CUSTOM_DATA1')
+    S['paint'] = s.finish('NANITE')
+
+    s = Sheet('M_Leaf', blend_mode=U.BlendMode.BLEND_MASKED, shading_model=U.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE, two_sided=True)
+    c, m, v, p = common(s)
+    shade(s, v, p)
+    s.out(s.code('float3 v = pow(max(Vertex.rgb, 0.0), 2.2); return Color.rgb * Map.rgb * lerp(float3(1, 1, 1), v, Painted) * float3(0.85, 1.0, 0.35) * 0.8;', dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''))), '', 'SUBSURFACE_COLOR')
+    s.out(s.picture('Cut', WHITE, flat=True), 'G', 'OPACITY_MASK')
+    s.out(s.code('float t = T; return float3(sin(t * 1.3 + P.x * 0.011 + P.z * 0.02) + 0.4 * sin(t * 3.1 + P.y * 0.03), cos(t * 1.1 + P.y * 0.012), 0.3 * sin(t * 2.3 + P.x * 0.02)) * Wind;', dict(T=(s.add('Time', -1000), ''), P=(s.add('WorldPosition', -1000), ''), Wind=(s.scalar('Wind', 1.1), ''))), '', 'WORLD_POSITION_OFFSET')
+    S['leaf'] = s.finish('INSTANCED_STATIC_MESHES', 'NANITE')
+
+    s = Sheet('M_Glass', blend_mode=U.BlendMode.BLEND_TRANSLUCENT, two_sided=True, translucency_lighting_mode=U.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
+    c, m, v, p = common(s, relief=False)
+    s.out(s.code('return Alpha * lerp(1.0, M, MapAlpha);', dict(Alpha=(s.scalar('Alpha', .3), ''), M=(m, 'A'), MapAlpha=(s.scalar('MapAlpha', 0.0), '')), 1), '', 'OPACITY')
+    S['glass'] = s.finish('INSTANCED_STATIC_MESHES')
+
+    s = Sheet('M_Skin', shading_model=U.MaterialShadingModel.MSM_SUBSURFACE_PROFILE, two_sided=True)
+    c, m, v, p = common(s)
+    s.out(s.scalar('Soft', .8), '', 'OPACITY')   # how much light spreads under the skin
+    S['skin'] = s.finish('SKELETAL_MESH', 'MORPH_TARGETS')
+
+    # her one picture holds skin and clothes: only what has the colour of skin lets light through
+    s = Sheet('M_Body', shading_model=U.MaterialShadingModel.MSM_SUBSURFACE_PROFILE, two_sided=True)
+    c, m, v, p = base(s)
+    s.out(s.code(PAINTED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''))), '', 'BASE_COLOR')
+    mix = s.picture('Mix', WHITE, flat=True)
+    s.out(s.code('return clamp(M.g, 0.28, 1.0);', dict(M=(mix, 'RGB')), 1), '', 'ROUGHNESS')
+    s.out(s.code('return M.b * 0.6;', dict(M=(mix, 'RGB')), 1), '', 'METALLIC')
+    s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
+    s.out(s.code('float3 a = Map.rgb; return 0.8 * saturate((a.r - a.b) * 3.2 - 0.25) * saturate(a.r * 4.0 - 0.5);', dict(Map=(m, 'RGB')), 1), '', 'OPACITY')
+    S['body'] = s.finish('SKELETAL_MESH', 'MORPH_TARGETS')
+
+    s = Sheet('M_Glow', shading_model=U.MaterialShadingModel.MSM_UNLIT)
+    c, m, v, p = base(s)
+    s.out(s.code('float3 c = Color.rgb * Map.rgb; float3 v = pow(max(Vertex.rgb, 0.0), 2.2); return c * lerp(float3(1, 1, 1), v, Painted) * Power;', dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), Power=(s.scalar('GlowPower', 4.0), ''))), '', 'EMISSIVE_COLOR')
+    S['glow'] = s.finish('INSTANCED_STATIC_MESHES', 'NANITE')
+
+    # the ground: grass, soil, rock and sand, as much of each as is painted on the corners
+    s = Sheet('M_Ground')
+    names = ('grass', 'soil', 'rock', 'sand')
+    vertex, P = s.add('VertexColor', -1400), s.add('WorldPosition', -1400)
+    h1, h2 = s.add('TextureCoordinate', -1400, coordinate_index=1), s.add('TextureCoordinate', -1400, coordinate_index=2)
+    near, far = (s.code('return P.xy / 100.0 * %s;' % k, dict(P=(P, '')), 2) for k in ('0.5', '0.115'))
+    colours, reliefs = dict(V=(vertex, ''), A=(vertex, 'A'), H1=(h1, ''), H2=(h2, '')), dict(V=(vertex, ''), A=(vertex, 'A'))
+    for i, t in enumerate(names):
+        for tag, at in (('N', near), ('F', far)):
+            e = s.picture('Map_%s_%s' % (t, tag), WHITE)
+            mel.connect_material_expressions(at, '', e, 'Coordinates')
+            colours['%s%d' % (tag, i)] = (e, 'RGB')
+        e = s.picture('Relief_' + t, BUMP, relief=True)
+        mel.connect_material_expressions(near, '', e, 'Coordinates')
+        reliefs['R%d' % i] = (e, 'RGB')
+    share = 'float4 k = float4(pow(max(V.rgb, 0.0), 2.2), A); k = k * k; k /= max(dot(k, 1.0), 0.0001);'
+    s.out(s.code(share + ' float3 g = lerp(N0, F0, 0.45) * 1.45, e = lerp(N1, F1, 0.35) * float3(0.98, 1.06, 1.10), r = lerp(N2, F2, 0.5) * 1.35, d = lerp(N3, F3, 0.4) * 1.05; return (g * k.x + e * k.y + r * k.z + d * k.w) * float3(H1.x, H1.y, H2.x);', colours), '', 'BASE_COLOR')
+    s.out(s.code(share + ' return normalize(R0 * k.x + R1 * k.y + R2 * k.z + R3 * k.w);', reliefs), '', 'NORMAL')
+    s.out(s.scalar('Roughness', .97), '', 'ROUGHNESS')
+    S['ground'] = s.finish('NANITE')
+
+    # painted yards and roads with the grain of asphalt
+    s = Sheet('M_Road')
+    c, m, v, p = base(s)
+    at = s.code('return P.xy / 100.0 / Size;', dict(P=(s.add('WorldPosition', -1400), ''), Size=(s.scalar('GrainSize', 2.0), '')), 2)
+    grain, relief = s.picture('Grain', WHITE), s.picture('Relief', BUMP, relief=True)
+    for e in (grain, relief):
+        mel.connect_material_expressions(at, '', e, 'Coordinates')
+    s.out(s.code('float g = dot(G, 0.3333) / Mean; float3 paint = lerp(float3(1, 1, 1), pow(max(Vertex.rgb, 0.0), 2.2), Painted); float3 a = Color.rgb * Map.rgb * paint * lerp(1.0, clamp(g, 0.35, 2.6), lerp(0.8, 0.3, Painted)); return a * lerp(float3(0.90, 1.0, 1.12), float3(1, 1, 1), Painted);', dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), G=(grain, 'RGB'), Mean=(s.scalar('GrainMean', .0245), ''))), '', 'BASE_COLOR')
+    s.out(relief, 'RGB', 'NORMAL')
+    s.out(s.scalar('Roughness', .9), '', 'ROUGHNESS')
+    S['road'] = s.finish('NANITE')
+
+    s = Sheet('M_Water')
+    s.out(s.vector('Color', (.010, .030, .036, 1)), '', 'BASE_COLOR')
+    s.out(s.scalar('Roughness', .06), '', 'ROUGHNESS')
+    s.out(s.code('float2 p = P.xy / 100.0; float a = 0, b = 0; for (int i = 0; i < 5; i++) { float2 d = float2(cos(i * 2.4 + 0.5), sin(i * 2.4 + 0.5)); float f = 0.7 * pow(1.75, i), w = cos(dot(p, d) * f + T * sqrt(f) * 1.6) * 0.030; a += d.x * w; b += d.y * w; } return normalize(float3(a, b, 1.0));', dict(P=(s.add('WorldPosition', -1400), ''), T=(s.add('Time', -1400), ''))), '', 'NORMAL')
+    S['water'] = s.finish()
+
+    # the mark of a bullet
+    s = Sheet('M_Hole', material_domain=U.MaterialDomain.MD_DEFERRED_DECAL, blend_mode=U.BlendMode.BLEND_TRANSLUCENT)
+    uv = s.add('TextureCoordinate', -1000)
+    s.out(s.code('float r = length(UV - 0.5) * 2.0; return lerp(float3(0.004, 0.004, 0.004), float3(0.16, 0.15, 0.14), smoothstep(0.35, 0.75, r));', dict(UV=(uv, ''))), '', 'BASE_COLOR')
+    s.out(s.code('float2 q = UV - 0.5; float a = atan2(q.y, q.x), r = length(q) * 2.0; return 1.0 - smoothstep(0.55, 0.95, r + 0.08 * sin(a * 7.0) + 0.05 * sin(a * 13.0));', dict(UV=(uv, '')), 1), '', 'OPACITY')
+    s.out(s.scalar('Roughness', .95), '', 'ROUGHNESS')
+    s.finish()
+    return S
+
+
+def surfaces(looks, S, pics, pre):
+    """One instance for every surface of the game. Gives name -> material."""
+    out, folder = {}, GAME + '/Materials/' + pre
+    for name, l in looks.items():
+        color, alpha, glow = l.get('color') or [1, 1, 1], l.get('alpha', 1), l.get('glow') or [0, 0, 0]
+        cut = l.get('cut') or l.get('alphaMap')
+        kind = 'surface'
+        if name == 'ground': kind = 'ground'
+        elif l.get('type') == 'skin': kind = 'body' if l.get('mix') else 'skin'
+        elif l.get('plain'): kind = 'glow'
+        elif l.get('clear') or alpha < .99: kind = 'glass'
+        elif cut or name == 'k_blade': kind = 'leaf'
+        elif l.get('grain'): kind = 'road'
+        elif l.get('coat', 0) > .3: kind = 'paint'
+        asset, path = 'MI_' + name, folder + '/MI_' + name
+        i = eas.load_asset(path) if eas.does_asset_exist(path) else tools.create_asset(asset, folder, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(i, S[kind])
+        scalar = lambda n, v: mel.set_material_instance_scalar_parameter_value(i, n, float(v))
+        vector = lambda n, v: mel.set_material_instance_vector_parameter_value(i, n, unreal.LinearColor(v[0], v[1], v[2], 1.0))
+
+        def picture(n, key):
+            if key and pics.get(key):
+                mel.set_material_instance_texture_parameter_value(i, n, pics[key])
+        if kind == 'ground':
+            for t in ('grass', 'soil', 'rock', 'sand'):
+                picture('Map_%s_N' % t, 'T_' + t); picture('Map_%s_F' % t, 'T_' + t); picture('Relief_' + t, 'T_%s_n' % t)
+        else:
+            # nothing real is blacker than about 3 in 100; darker paint turns into a hole as soon as it is in the shade
+            if pre == 'Land' and kind == 'surface' and not l.get('map') and max(color) < .03: color = [max(.028, c) for c in color]
+            if name in ('poly', 'polyrib'): color = (.045, .046, .050)
+            if name == 'k_dark': color = (.060, .058, .055)
+            if kind == 'glass' and not l.get('map') and not l.get('painted'):
+                # clear glass has no color of its own, only what it mirrors; red and amber lenses keep theirs
+                own = .05 + .95 * (max(color) - min(color)) / max(max(color), .001)
+                color = [c * own for c in color]
+            vector('Color', color)
+            scalar('Painted', 1 if l.get('painted') else 0)
+            picture('Map', l.get('map'))
+            if kind not in ('glow', 'body'): scalar('Roughness', max(.03, l.get('rough', .8)))
+            if kind == 'road': picture('Grain', 'T_asphalt'); picture('Relief', 'T_asphalt_n')
+            elif kind not in ('glow', 'glass', 'body'): scalar('Metallic', l.get('metal', 0))
+            if kind in ('surface', 'paint', 'leaf', 'skin', 'body') and l.get('normal'): picture('Relief', l['normal']); scalar('ReliefStrength', l.get('normalScale', 1))
+            if kind == 'surface' and max(glow) > 0: vector('Glow', glow); scalar('GlowPower', 3.0); picture('GlowMap', l.get('glowMap'))
+            if kind == 'paint': scalar('Coat', l.get('coat', 1)); scalar('CoatRoughness', l.get('coatRough', .04))
+            if kind == 'body': picture('Mix', l['mix'])
+            if kind == 'leaf': picture('Cut', l.get('alphaMap')); scalar('Wind', 2.2 if name == 'k_blade' else 1.1)
+            if kind == 'glass': scalar('Alpha', alpha if alpha < .99 else .92); scalar('MapAlpha', 1 if l.get('map') else 0)
+        if l.get('two') and kind in ('surface', 'paint'):
+            try:
+                o = i.get_editor_property('base_property_overrides'); put(o, override_two_sided=True, two_sided=True); i.set_editor_property('base_property_overrides', o)
+            except Exception as e:
+                note('two sides of %s: %s' % (name, str(e)[:80]))
+        mel.update_material_instance(i)
+        eas.save_loaded_asset(i, False)
+        out[name] = i
+    return out
+
+
+def dress(mesh, mats, skeletal=False):
+    """Gives a model its surfaces, by the names that its parts carry."""
+    kind, slots = 'materials' if skeletal else 'static_materials', []
+    for old in mesh.get_editor_property(kind):
+        s = old.copy()
+        name = str(s.get_editor_property('material_slot_name'))
+        if name not in mats: name = str(s.get_editor_property('imported_material_slot_name'))
+        if name in mats: s.set_editor_property('material_interface', mats[name])
+        else: note('no surface for %s in %s' % (name, mesh.get_name()))
+        slots.append(s)
+    mesh.set_editor_property(kind, slots)   # all at once: Unreal builds the model anew after every change
+    bare = [str(s.get_editor_property('material_slot_name')) for s in mesh.get_editor_property(kind) if not s.get_editor_property('material_interface')]
+    if bare: note('%s stayed without a surface on %s' % (mesh.get_name(), ', '.join(bare)))
+
+
+def split(path, clear):
+    """Takes a model apart into what light goes through and the rest, because Unreal's fast way of drawing (Nanite) has no glass. Gives two files."""
+    with open(path, 'rb') as f:
+        data = f.read()
+    n = int.from_bytes(data[12:16], 'little')
+    doc, rest, folder, out = data[20:20 + n], data[20 + n:], os.path.join(ROOT, 'Intermediate', 'Jade'), []
+    os.makedirs(folder, exist_ok=True)
+    for tag, glass in (('', False), ('_glass', True)):
+        d = json.loads(doc)
+        for m in d['meshes']:
+            m['primitives'] = [p for p in m['primitives'] if (d['materials'][p['material']]['name'] in clear) == glass]
+        left = [i for i, m in enumerate(d['meshes']) if m['primitives']]
+        for node in d['nodes']:
+            if 'mesh' in node:
+                if node['mesh'] in left: node['mesh'] = left.index(node['mesh'])
+                else: del node['mesh']
+        d['meshes'] = [d['meshes'][i] for i in left]
+        text = json.dumps(d).encode('utf8')
+        text += b' ' * (-len(text) % 4)
+        whole = b'glTF' + (2).to_bytes(4, 'little') + (20 + len(text) + len(rest)).to_bytes(4, 'little') + len(text).to_bytes(4, 'little') + b'JSON' + text + rest
+        out.append(os.path.join(folder, os.path.basename(path)[:-4] + tag + '.glb'))
+        with open(out[-1], 'wb') as f:
+            f.write(whole)
+    return out
+
+
+def still(path, folder, name, mats, nanite=True, solid=True, leafy=False):
+    target = folder + '/' + name
+    if KEEP and eas.does_asset_exist(target):
+        return eas.load_asset(target)
+    came = [a for a in model(path, '%s/_Work/%s' % (GAME, name)) if isinstance(a, unreal.StaticMesh)]
+    if not came:
+        note('nothing came out of ' + path)
+        return None
+    mesh = move(came[0], target)
+    dress(mesh, mats)
+    sms = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    try:
+        b = sms.get_lod_build_settings(mesh, 0); put(b, use_full_precision_u_vs=True, generate_lightmap_u_vs=False, recompute_normals=False, recompute_tangents=True); sms.set_lod_build_settings(mesh, 0, b)
+    except Exception as e:
+        note('%s: %s' % (name, str(e)[:100]))
+    try:
+        mesh.get_editor_property('body_setup').set_editor_property('collision_trace_flag', unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE if solid else unreal.CollisionTraceFlag.CTF_USE_DEFAULT)
+    except Exception as e:
+        note('%s: %s' % (name, str(e)[:100]))
+    try:
+        n = mesh.get_editor_property('nanite_settings'); n.set_editor_property('enabled', nanite)
+        if leafy: put(n, shape_preservation=unreal.NaniteShapePreservation.PRESERVE_AREA)
+        sms.set_nanite_settings(mesh, n, True)
+    except Exception as e:
+        note('%s: %s' % (name, str(e)[:100]))
+    eas.save_loaded_asset(mesh, False)
+    return mesh
+
+
+# ---------------------------------------------------------------- the pieces
+def jade(S, pics):
+    j = read('jade.json')
+    mats = surfaces(j['looks'], S, pics, 'Jade')
+    if KEEP and eas.does_asset_exist(GAME + '/Character/Jade') and all(eas.does_asset_exist(GAME + '/Character/Moves/' + c) for c in j['clips']):
+        return
+    came = model(os.path.join(IMPORT, 'models/jade/Jade.glb'), GAME + '/_Work/Jade', True)
+    parts = [a for a in came if isinstance(a, unreal.SkeletalMesh)]
+    if not parts:
+        note('Jade did not come out of her file')
+        return
+    if len(parts) > 1: note('Jade came in %d parts: %s' % (len(parts), ', '.join(a.get_name() for a in parts)))
+    mesh = parts[0]
+    for a in came:
+        if isinstance(a, unreal.AnimSequence):
+            name = next((c for c in sorted(j['clips'], key=len, reverse=True) if a.get_name() == c or a.get_name().endswith('_' + c) or a.get_name().endswith(c)), None)
+            if name: eas.save_loaded_asset(move(a, GAME + '/Character/Moves/' + name), False)
+            else: note('unknown movement ' + a.get_name())
+    skeleton = mesh.get_editor_property('skeleton')
+    if skeleton: eas.save_loaded_asset(move(skeleton, GAME + '/Character/JadeBones'), False)
+    mesh = move(mesh, GAME + '/Character/Jade')
+    dress(mesh, mats, True)
+    eas.save_loaded_asset(mesh, False)
+    missing = [c for c in j['clips'] if not eas.does_asset_exist(GAME + '/Character/Moves/' + c)]
+    if missing: note('movements missing: ' + ', '.join(missing))
+
+
+def sounds():
+    folder = os.path.join(IMPORT, 'sounds')
+    names = [f[:-4] for f in os.listdir(folder) if f.endswith('.wav')]
+    tools.import_asset_tasks([task(os.path.join(folder, n + '.wav'), GAME + '/Sound', n) for n in names])
+    for n in names:
+        s = eas.load_asset(GAME + '/Sound/' + n)
+        if not s: note('sound missing: ' + n); continue
+        if n == 'Engine': put(s, looping=True)
+        eas.save_loaded_asset(s, False)
+
+
+def level(land, meshes):
+    les, actors = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem), unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    path = GAME + '/Maps/Lot'
+    if eas.does_asset_exist(path):
+        les.load_level(path)
+        actors.destroy_actors([a for a in actors.get_all_level_actors() if not isinstance(a, (unreal.WorldSettings, unreal.Brush))])
+    elif not les.new_level(path):
+        note('the map could not be made')
+        return
+    V, R = unreal.Vector, unreal.Rotator
+
+    def spawn(kind, name, at=None, turn=None):
+        a = actors.spawn_actor_from_class(kind, at or V(0, 0, 0), turn or R(0, 0, 0))
+        a.set_actor_label(name)
+        return a
+    transform = lambda p: unreal.Transform(V(*p['at']), unreal.Quat(*p['turn']).rotator(), V(*p['size']))
+    for t in land['things']:
+        soft = t['kind'] == 'bush'
+        for mesh in meshes.get(t['name'], []):
+            if not mesh: continue
+            if len(t['places']) > 1 or soft or t['kind'] == 'tree':
+                spawn(ours('JadeCrowd'), mesh.get_name()).fill(mesh, [transform(p) for p in t['places']], not soft)
+            else:
+                a = actors.spawn_actor_from_object(mesh, V(0, 0, 0)); a.set_actor_transform(transform(t['places'][0]), False, False); a.set_actor_label(mesh.get_name())
+                # their thin walls are lost in the rough outline Unreal lights the world with, and then turn black in the shade
+                if t['name'] in ('Tennis_court', 'arcade'): put(a.static_mesh_component, affect_distance_field_lighting=False)
+    # the lake
+    water = actors.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), V(6600, 600, -150))
+    water.set_actor_scale3d(V(156, 156, 1)); water.set_actor_label('Lake')
+    water.static_mesh_component.set_material(0, eas.load_asset(GAME + '/Materials/M_Water')); water.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    # sun, sky, clouds and air
+    sun = spawn(unreal.DirectionalLight, 'Sun', V(0, 0, 3000), R(0, -41, 128)).get_component_by_class(unreal.DirectionalLightComponent)
+    put(sun, mobility=unreal.ComponentMobility.MOVABLE, intensity=9.0, light_source_angle=.6, atmosphere_sun_light=True, use_temperature=True, temperature=6900.0, cast_cloud_shadows=False)
+    spawn(unreal.SkyAtmosphere, 'Sky')
+    light = spawn(unreal.SkyLight, 'Sky light', V(0, 0, 2000)).get_component_by_class(unreal.SkyLightComponent)
+    put(light, mobility=unreal.ComponentMobility.MOVABLE, real_time_capture=True, intensity=1.25)
+    spawn(unreal.VolumetricCloud, 'Clouds')
+    fog = spawn(unreal.ExponentialHeightFog, 'Air', V(0, 0, -200)).get_component_by_class(unreal.ExponentialHeightFogComponent)
+    put(fog, fog_density=.006, fog_height_falloff=.12)
+    look = spawn(unreal.PostProcessVolume, 'Picture')
+    put(look, unbound=True)
+    s = look.get_editor_property('settings')
+    put(s, override_auto_exposure_bias=True, auto_exposure_bias=.35, override_film_toe=True, film_toe=.5, override_auto_exposure_speed_up=True, auto_exposure_speed_up=4.0, override_auto_exposure_speed_down=True, auto_exposure_speed_down=2.0, override_bloom_intensity=True, bloom_intensity=.45, override_vignette_intensity=True, vignette_intensity=.25, override_motion_blur_amount=True, motion_blur_amount=0.0)
+    look.set_editor_property('settings', s)
+    # the start: beside the car, looking at the paint shop
+    spawn(unreal.PlayerStart, 'Start', V(-1950, 500, 110), R(0, 0, 60))
+    spawn(ours('JadeCar'), 'Dandelion', V(-1550, 300, 75), R(0, 0, 90 - 18.3))
+    les.save_current_level()
+
+
+def run():
+    land, models = read('land.json'), read('models.json')
+    j = read('jade.json')
+    with unreal.ScopedSlowTask(5, 'Building the Jade sample') as slow:
+        slow.make_dialog(False)
+        slow.enter_progress_frame(1, 'Pictures')
+        wanted = {n: (n + '.png', p['flat'], p['green']) for n, p in land['pictures'].items()}
+        for source in (models['pictures'], j['pictures']): wanted.update({n: (p['file'], 'relief' if p['flat'] and not n.endswith('_mr') else p['flat'], p['green']) for n, p in source.items()})
+        pics = pictures(wanted)
+        slow.enter_progress_frame(1, 'Surfaces')
+        S = masters()
+        slow.enter_progress_frame(1, 'Jade, car and rifle')
+        jade(S, pics)
+        mats = surfaces(models['looks'], S, pics, 'Models')
+        put_paint(mats)
+        for p in read('car.json')['parts']: still(os.path.join(IMPORT, 'models/car', p['name'] + '.glb'), GAME + '/Car', p['name'], mats, nanite=False, solid=False)
+        still(os.path.join(IMPORT, 'models/gun/Goshawk.glb'), GAME + '/Gun', 'Goshawk', mats, nanite=False, solid=False)
+        sounds()
+        slow.enter_progress_frame(1, 'Surroundings')
+        ground = surfaces(land['looks'], S, pics, 'Land')
+        meshes = {}
+        for t in land['things']:
+            name, path, clear = t['name'], os.path.join(IMPORT, 'models/land', t['name'] + '.glb'), [k for k in t['surfaces'] if land['looks'].get(k, {}).get('clear')]
+            how = dict(solid=t['kind'] != 'bush', leafy=t['kind'] in ('tree', 'bush'))
+            if clear and len(clear) < len(t['surfaces']):
+                body, glass = split(path, clear)
+                meshes[name] = [still(body, GAME + '/Land', name, ground, **how), still(glass, GAME + '/Land', name + '_glass', ground, nanite=False, **how)]
+            else: meshes[name] = [still(path, GAME + '/Land', name, ground, nanite=not clear, **how)]
+        slow.enter_progress_frame(1, 'Map')
+        level(land, meshes)
+    if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
+    eas.save_directory(GAME, False, True)
+
+
+def put_paint(mats):
+    """The colour the car leaves the works with."""
+    m = mats.get('car_paint')
+    if m:
+        mel.set_material_instance_vector_parameter_value(m, 'Color', unreal.LinearColor(.939, .565, .004, 1))
+        mel.update_material_instance(m)
+        eas.save_loaded_asset(m, False)
+    else: note('no paint on the car')
+
+
+def main():
+    try:
+        run()
+    except Exception:
+        note('stopped: ' + traceback.format_exc())
+    with open(os.path.join(ROOT, 'Build result.txt'), 'w', encoding='utf8') as f:
+        f.write('Everything is in place.\n' if not problems else 'Done, with %d notes:\n%s\n' % (len(problems), '\n'.join(sorted(set(problems)))))
+    if os.environ.get('JADE_QUIT') == '1':
+        unreal.SystemLibrary.quit_editor()
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,315 @@
+{
+ "parts": [
+  {
+   "name": "Car_body",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "triangles": 487215,
+   "surfaces": [
+    "car_band",
+    "car_gloss",
+    "car_liner",
+    "car_paint",
+    "car_satin",
+    "car_shut",
+    "car_barlite",
+    "car_bumper",
+    "car_chrome",
+    "car_clear",
+    "car_led_L",
+    "car_led_R",
+    "car_marker",
+    "car_projector",
+    "car_redlens2",
+    "car_reflex",
+    "car_reverse",
+    "car_rimlite",
+    "car_seqa_L",
+    "car_seqa_R",
+    "car_seqb_L",
+    "car_seqb_R",
+    "car_seqc_L",
+    "car_seqc_R",
+    "car_tailglow",
+    "car_badge",
+    "car_darkplate",
+    "car_gunmetal",
+    "car_red",
+    "car_steel",
+    "car_tag_b",
+    "car_tag_f",
+    "car_button",
+    "car_ink",
+    "car_domelens",
+    "car_lampr",
+    "car_leather",
+    "car_glass",
+    "car_rubber",
+    "car_brushed",
+    "car_carpet",
+    "car_greycloth",
+    "car_perf",
+    "car_plastic",
+    "car_stitch",
+    "car_suede",
+    "car_belt",
+    "car_dial",
+    "car_fabric",
+    "car_gauge",
+    "car_info",
+    "car_leather2",
+    "car_mirror",
+    "car_needle",
+    "car_screen",
+    "car_tglass"
+   ],
+   "bytes": 17845872
+  },
+  {
+   "name": "Car_door_L",
+   "at": [
+    0.8980000019073486,
+    0,
+    0.8479999899864197
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "triangles": 26375,
+   "surfaces": [
+    "car_amber",
+    "car_brushed",
+    "car_carpet",
+    "car_chrome",
+    "car_gloss",
+    "car_greycloth",
+    "car_leather",
+    "car_leather2",
+    "car_mirror",
+    "car_paint",
+    "car_plastic",
+    "car_rubber",
+    "car_satin",
+    "car_speaker",
+    "car_steel",
+    "car_stitch",
+    "car_suede"
+   ],
+   "bytes": 980476
+  },
+  {
+   "name": "Car_door_R",
+   "at": [
+    -0.8980000019073486,
+    0,
+    0.8479999899864197
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "triangles": 26375,
+   "surfaces": [
+    "car_amber",
+    "car_brushed",
+    "car_carpet",
+    "car_chrome",
+    "car_gloss",
+    "car_greycloth",
+    "car_leather",
+    "car_leather2",
+    "car_mirror",
+    "car_paint",
+    "car_plastic",
+    "car_rubber",
+    "car_satin",
+    "car_speaker",
+    "car_steel",
+    "car_stitch",
+    "car_suede"
+   ],
+   "bytes": 980456
+  },
+  {
+   "name": "Car_steering",
+   "at": [
+    0.38499999046325684,
+    0.871999979019165,
+    0.08500000089406967
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "triangles": 16064,
+   "surfaces": [
+    "car_brushed",
+    "car_chrome",
+    "car_gloss",
+    "car_leather",
+    "car_perf",
+    "car_plastic",
+    "car_satin",
+    "car_shut",
+    "car_stitch"
+   ],
+   "bytes": 813300
+  },
+  {
+   "name": "Car_wheel_FL",
+   "at": [
+    0.8199999928474426,
+    0.3619999885559082,
+    1.475000023841858
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "triangles": 18024,
+   "surfaces": [
+    "car_gloss",
+    "car_gunmetal",
+    "car_liner",
+    "car_satin",
+    "car_shut",
+    "car_steel",
+    "car_tyre"
+   ],
+   "bytes": 733128
+  },
+  {
+   "name": "Car_wheel_FR",
+   "at": [
+    -0.8199999928474426,
+    0.3619999885559082,
+    1.475000023841858
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "triangles": 18024,
+   "surfaces": [
+    "car_gloss",
+    "car_gunmetal",
+    "car_liner",
+    "car_satin",
+    "car_shut",
+    "car_steel",
+    "car_tyre"
+   ],
+   "bytes": 733128
+  },
+  {
+   "name": "Car_wheel_RL",
+   "at": [
+    0.8259999752044678,
+    0.3619999885559082,
+    -1.475000023841858
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "triangles": 18024,
+   "surfaces": [
+    "car_gloss",
+    "car_gunmetal",
+    "car_liner",
+    "car_satin",
+    "car_shut",
+    "car_steel",
+    "car_tyre"
+   ],
+   "bytes": 733136
+  },
+  {
+   "name": "Car_wheel_RR",
+   "at": [
+    -0.8259999752044678,
+    0.3619999885559082,
+    -1.475000023841858
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "triangles": 18024,
+   "surfaces": [
+    "car_gloss",
+    "car_gunmetal",
+    "car_liner",
+    "car_satin",
+    "car_shut",
+    "car_steel",
+    "car_tyre"
+   ],
+   "bytes": 733136
+  },
+  {
+   "name": "Car_needle_rpm",
+   "at": [
+    0.48899999260902405,
+    0.9390000104904175,
+    0.40139999985694885
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "triangles": 144,
+   "surfaces": [
+    "car_gloss",
+    "car_needle"
+   ],
+   "bytes": 8780
+  },
+  {
+   "name": "Car_needle_speed",
+   "at": [
+    0.2809999883174896,
+    0.9390000104904175,
+    0.40139999985694885
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "triangles": 144,
+   "surfaces": [
+    "car_gloss",
+    "car_needle"
+   ],
+   "bytes": 8784
+  }
+ ]
+}

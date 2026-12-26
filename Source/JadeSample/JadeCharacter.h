@@ -1,0 +1,68 @@
+// Jade on foot: walking, sprinting, crouching, jumping, the rifle, and the camera over her shoulder or through her eyes.
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "JadeStride.h"
+#include "JadeCharacter.generated.h"
+
+class AJadeCar;
+class UAnimSequence;
+class UMaterialInterface;
+class UPointLightComponent;
+class USoundBase;
+class UStaticMeshComponent;
+
+UCLASS()
+class JADESAMPLE_API AJadeCharacter : public ACharacter
+{
+	GENERATED_BODY()
+
+public:
+	AJadeCharacter();
+	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
+	virtual void Landed(const FHitResult& Hit) override;
+	virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
+
+	void GetIn(AJadeCar* Which);
+	void GetOut();
+
+	AJadeCar* Near() const { return NearCar; }
+	bool HasRifle() const { return bRifle; }
+	int32 RoundsLeft() const { return Rounds; }
+	bool Loading() const { return Reload > 0.f; }
+	float Aimed() const { return Aim; }
+	bool Sprinting() const { return Dash > .5f; }
+
+private:
+	/** The recorded movements by name, and what is known about them. */
+	UPROPERTY() TMap<FName, TObjectPtr<UAnimSequence>> Clips;
+	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UStaticMeshComponent> Rifle;
+	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UPointLightComponent> Flash;
+	UPROPERTY() TObjectPtr<AJadeCar> NearCar;
+	UPROPERTY() TObjectPtr<AJadeCar> Car;
+	UPROPERTY() TObjectPtr<UMaterialInterface> Hole;
+	UPROPERTY() TArray<TObjectPtr<USoundBase>> Steps;
+	UPROPERTY() TObjectPtr<USoundBase> Bang;
+	UPROPERTY() TObjectPtr<USoundBase> Rattle;
+
+	FJadeStride Stride;
+	int32 View = 0;                 // 0 over the shoulder, 1 further back, 2 through her eyes
+	float Shoulder = 1.f, ShoulderNow = 1.f, Phase = .23f, Dash = 0.f, Trot = 0.f, Aim = 0.f, Low = 0.f, Move = 0.f, Air = 0.f, AirTime = 0.f, Push = 0.f, Fall = 0.f, Clock = 0.f, Kick = 0.f, Cool = 0.f, Reload = 0.f, LastSpeed = 0.f, Seat = 0.f, Hot = 0.f, Between = 0.f;
+	int32 Rounds = 30;
+	bool bRifle = true, bLeap = false, bHeadOff = false;
+	FVector2D Way = FVector2D(1., 0.), Sway = FVector2D::ZeroVector, SwayRate = FVector2D::ZeroVector;
+	FVector SeatFrom = FVector::ZeroVector, WasSpeed = FVector::ZeroVector, Eye = FVector::ZeroVector;
+	FQuat SeatTurn = FQuat::Identity;
+	float Fov = 74.f, Distance = 155.f, Side = 40.f, High = 5.f;
+
+	bool Eyes() const { return View == 2; }
+	bool Ducked() const;
+	void HeadOff(bool bOff);
+	void Hands(float Dt);
+	void Legs(float Dt);
+	void Fire();
+	void Animate(float Dt);
+	void Step(bool bLeft);
+	const UAnimSequence* Clip(const TCHAR* Name) const;
+};

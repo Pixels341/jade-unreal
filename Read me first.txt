@@ -1,0 +1,59 @@
+JADE SAMPLE FOR UNREAL ENGINE 5
+Jade, one car (Dandelion), one rifle (Goshawk) and the parking lot with the paint shop.
+
+
+WHAT YOU INSTALL ONCE
+
+1. Epic Games Launcher, from Epic's own site. Sign in (or make an account),
+   open "Unreal Engine" on the left, then "Library", press the plus sign and
+   install version 5.9. It needs about 35 GB. A fast inside drive is better than
+   a USB drive.
+
+2. Visual Studio Community (free, from Microsoft). In its installer tick
+   "Game development with C++". Then, under "Individual components", tick
+   ".NET Framework 4.8 SDK" too: without it Unreal does not compile anything.
+
+
+HOW YOU BUILD AND START IT
+
+3. Double click "Build sample.bat". It compiles the code, opens Unreal, brings in
+   the models by itself and closes Unreal again. Leave it alone while it does:
+   its window does not move for a long time and looks frozen, but it is working.
+   At the end it says "Everything is in place" or lists what did not work.
+
+4. Double click "Play sample.bat". The first start is slow, because Unreal
+   prepares the surfaces for your graphics card. Esc pauses, then Q quits. F11 fills the screen.
+
+
+KEYS
+
+On foot   W A S D walk, Shift sprint, Space jump, C or Ctrl crouch
+          Left mouse shoot, right mouse aim, R reload, 1 rifle away or out
+          V view (shoulder, further back, first person), X other shoulder
+          F get into the car, Esc pause and quit
+
+Driving   W gas, S brake and reverse, A D steer, Space handbrake
+          V inside or outside, L lights, R back on its wheels, F get out
+          Q E paint color, inside the paint shop
+
+
+WHAT IS IN HERE AND WHAT IS NOT
+
+In:   Jade with her strands of hair, her recorded movements with the new sprint,
+      the rifle with recoil and bullet holes, the car with its inside, driving
+      on springs, the lot with the shops around it, sun, sky and clouds.
+Not:  the other people and cars, multiplayer, outfits, battle royale, Last Stop,
+      bowling, tennis, the arcade and the rest of the map.
+
+
+IF SOMETHING STOPS
+
+"Compile log.txt" says why the code did not compile, "Build result.txt" what did
+not work while the models were brought in. Send Claude the one it stopped at.
+To have one model read again, delete it in Content\Jade and run Build sample.bat.
+
+
+FOLDERS
+
+Source   the game code (C++)          Import   models, pictures, sounds, movements
+Tools    build_sample.py makes the map; from-game takes the models out of the browser game

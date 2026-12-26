@@ -1,0 +1,69 @@
+# Jade from all sides, then walking, sprinting, aiming, shooting, her own eyes
+wait 3
+orbit 180 -4 260 10 45
+shot 01-front
+orbit 180 0 70 62 40
+shot 02-face
+orbit 90 -4 260 10 45
+shot 03-left
+orbit -90 -4 260 10 45
+shot 04-right
+orbit 150 5 110 30 45
+shot 05-hands
+orbit
+shot 06-behind
+press RightMouseButton
+wait 0.8
+shot 07-aim
+orbit 140 -4 220 20 45
+shot 08-aim-front
+orbit
+press LeftMouseButton
+wait 0.25
+shot 09-shoot
+release LeftMouseButton
+release RightMouseButton
+wait 0.5
+press W
+wait 1
+orbit -90 -4 300 0 45
+shot 10-walk
+press LeftShift
+wait 1
+where
+shot 11-sprint
+wait 0.12
+shot 12-sprint
+orbit 150 -4 300 0 45
+shot 13-sprint-front
+orbit
+shot 14-sprint-behind
+release LeftShift
+release W
+wait 0.6
+press V
+release V
+wait 0.1
+press V
+release V
+wait 0.5
+shot 15-eyes
+press RightMouseButton
+wait 0.6
+shot 16-eyes-aim
+release RightMouseButton
+press V
+release V
+press C
+release C
+wait 0.6
+orbit 140 -4 260 0 45
+shot 17-crouch
+press C
+release C
+press One
+release One
+wait 0.8
+orbit 180 -4 260 10 45
+shot 18-no-rifle
+quit

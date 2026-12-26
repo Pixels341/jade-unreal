@@ -1,0 +1,18 @@
+# the shade on every side; Unreal gathers the light of the sky for a second after every cut
+wait 3
+orbit -60 -10 520 0 60
+wait 2
+shot L1-court
+orbit 150 -8 420 40 60
+wait 2
+shot L2-arcade
+goto -1500 -2600 100 -90
+orbit
+look -90 0
+wait 2
+shot L3-arcade-front
+goto -1500 3300 100 90
+look 90 0
+wait 2
+shot L4-shop
+quit
