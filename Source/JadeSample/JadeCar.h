@@ -1,7 +1,8 @@
-// The cars: a body on four springs that are lines to the ground, an engine, brakes and tyres with a limit. JadeCars.h has the measures of each one; everything that is seen comes from the browser game's models.
+// Everything that can be driven, ridden and flown: a body on four springs that are lines to the ground, an engine, brakes and tyres with a limit. JadeCars.h has the measures of each one; everything that is seen comes from the browser game's models.
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Pawn.h"
+#include "JadeWay.h"
 #include "JadeCar.generated.h"
 
 class AJadeCharacter;
@@ -61,9 +62,22 @@ public:
 	bool InShop() const;
 	bool Inside() const { return bInside; }
 	bool HasTop() const { return Joints.Contains(TEXT("softtop")); }
+	/** What kind of vehicle this is: Sort in JadeCars.h. */
+	enum class ESort : int32 { Car, Bike, Quad, Copter, Pod };
+	ESort Sort() const;
+	/** In the air with the helicopter, and how high in feet. */
+	bool Flying() const { return bFlying || (Sort() == ESort::Copter && Above > 120.f); }
+	float Feet() const { return FMath::Max(0.f, Above) / 30.48f; }
+	/** The car that drives itself: where it is going, how far in metres, and what it says. */
+	const FJadeWay& Way() const { return Going; }
+	int32 Picked() const { return Pick; }
+	/** The movement that somebody on this seat makes, and how far along it they are (0..1; below 0: it just goes on). */
+	const TCHAR* Pose(bool bAsMate, float& Along, float& Still) const;
 	USceneComponent* Seat() const { return Rig; }
 	/** How far this car's seat is from the one that sitting was recorded in, in the frame of Seat(). */
 	FVector SeatShift(bool bMate = false) const;
+	/** Leaning over with the whole bike, in radians, to the right. */
+	float Leaning() const { return Lean; }
 	const FCarSpec& Spec() const { return *Is; }
 	/** What somebody on foot at this place can open or shut with E; empty if nothing. */
 	FString Offers(const FVector& From) const;
@@ -90,7 +104,13 @@ private:
 	float Steer = 0.f, Gas = 0.f, Brake = 0.f, Revs = 0.f, DoorOpen = 0.f, DoorWant = 0.f, Away = 0.f, LookYaw = 0.f, LookPitch = -8.f, LookIdle = 0.f, Risen = 0.f, Top = 0.f, MateOpen = 0.f, MateWant = 0.f, Back = 0.f, Hind[2] = { 0.f, 0.f };
 	bool bHand = true, bInside = false, bLampsOn = false, bTop = false, bBack = false, bHind[2] = { false, false };
 	int32 GearNow = 1, Colour = 0;
-	FVector Eye = FVector::ZeroVector;
+	float Lean = 0.f, LeanRate = 0.f, Bars = 0.f, Prop = 1.f;                                                   // the bike
+	float Rotor = 0.f, Blade = 0.f, Nose = 0.f, Bank = 0.f, Rise = 0.f, WantRise = 0.f, Above = 0.f, WantAhead = 0.f;   // the helicopter
+	float Held = 0.f;
+	bool bFlying = false;
+	FJadeWay Going;
+	int32 Pick = 0;
+	FVector Eye = FVector::ZeroVector, Dry = FVector::ZeroVector;   // Dry: where it last stood well
 
 	bool Led() const;
 	void Light(bool bOn);
@@ -98,6 +118,10 @@ private:
 	void Build();
 	int32 At(const FVector& From) const;   // 1 the doors at the back, 2 the left rear door, 3 the right one, 0 nothing
 	void Ride(float Dt);
+	void Fly(float Dt);
+	void Tip(float Want, float Dt);
+	void Drive(float Dt);
+	void Saddle(float Dt);
 	void Hands(float Dt);
 	void Recolour(int32 Which);
 };

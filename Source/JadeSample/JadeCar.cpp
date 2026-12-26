@@ -1,5 +1,6 @@
 #include "JadeCar.h"
 #include "JadeCars.h"
+#include "JadeBorder.h"
 #include "JadeCharacter.h"
 #include "JadeGame.h"
 #include "JadeLink.h"
@@ -29,6 +30,37 @@ namespace
 
 	float Soft(float T) { T = FMath::Clamp(T, 0.f, 1.f); return T * T * (3.f - 2.f * T); }
 	FQuat Around(const FVector& Axis, float Angle) { return FQuat(Axis, Angle); }
+
+	/** How far a bike leans over at most (radians) at these speeds (m/s). */
+	float LeanMost(float V)
+	{
+		constexpr float At[] = { 3.f, 6.f, 10.f, 16.f }, Most[] = { .34f, .60f, .78f, .87f };
+		if (V <= At[0]) return Most[0];
+		for (int32 I = 1; I < 4; ++I) if (V < At[I]) return FMath::Lerp(Most[I - 1], Most[I], (V - At[I - 1]) / (At[I] - At[I - 1]));
+		return Most[3];
+	}
+	/** Unreal's own easing, with the order of the browser game: from, to, value. */
+	float Between(float From, float To, float V) { return FMath::SmoothStep(From, To, V); }
+	constexpr float LeanAll = .85f;                              // the recorded riders lean this far to either side
+}
+
+AJadeCar::ESort AJadeCar::Sort() const { return static_cast<ESort>(Is->Sort); }
+
+/** Which recorded movement somebody on this seat makes. Along: 0 leaning or steering all the way to the left, 1 to the right, below 0: the movement just goes on. Still: how much of a foot is on the ground. */
+const TCHAR* AJadeCar::Pose(bool bAsMate, float& Along, float& Still) const
+{
+	Still = 0.f; Along = -1.f;
+	switch (Sort())
+	{
+	case ESort::Bike:
+		Along = FMath::Clamp(.5f + .5f * Lean / LeanAll, 0.f, 1.f);
+		if (!bAsMate) Still = Soft(1.f - (GetVelocity().Size2D() / 100.f - .5f) / 1.7f);
+		return bAsMate ? TEXT("bike_back") : TEXT("bike_ride");
+	case ESort::Quad: if (!bAsMate) Along = FMath::Clamp(.5f + .5f * Steer, 0.f, 1.f); return bAsMate ? TEXT("quad_back") : TEXT("quad_ride");
+	case ESort::Copter: return bAsMate ? TEXT("copter_mate") : TEXT("copter_fly");
+	case ESort::Pod: return bAsMate ? TEXT("pod_mate") : TEXT("pod_sit");
+	default: return bAsMate ? TEXT("car_mate") : TEXT("sit");
+	}
 }
 
 AJadeCar::AJadeCar()
@@ -81,11 +113,12 @@ void AJadeCar::Build()
 	Is = &JadeCars::Get(Kind);
 	Hull->SetBoxExtent(FVector(Is->HalfLong - 7.f, Is->HalfWide - 6.f, 34.f));
 	Hull->SetMassOverrideInKg(NAME_None, Is->Mass, true);
-	Hull->SetCenterOfMass(FVector(8.f, 0.f, -16.f));
+	const bool bBike = Sort() == ESort::Bike;
+	Hull->SetCenterOfMass(bBike ? FVector(0.f, 0.f, -40.f) : Sort() == ESort::Quad ? FVector(0.f, 0.f, -34.f) : Sort() == ESort::Copter ? FVector(0.f, 0.f, -20.f) : FVector(8.f, 0.f, -16.f));
 	for (int32 I = 0; I < 4; ++I)
 	{
 		Wheels[I].bFront = I < 2;
-		Wheels[I].At = FVector(I < 2 ? Is->HalfBase : -Is->HalfBase, I % 2 ? Is->HalfTrack : -Is->HalfTrack, Is->Radius - Lift);
+		Wheels[I].At = FVector(I < 2 ? Is->HalfBase : -Is->HalfBase, (I % 2 ? 1.f : -1.f) * (bBike ? 22.f : Is->HalfTrack), Is->Radius - Lift);   // a bike stands on four invisible points; that it leans is only drawn
 	}
 	for (int32 I = 0; I < 2; ++I) Lamps[I]->SetRelativeLocation(FVector(Is->Lamp.Y + 1.f, I ? Is->Lamp.X : -Is->Lamp.X, Is->Lamp.Z - Lift));
 	for (const FCarPart& P : Is->Parts)
@@ -113,7 +146,7 @@ void AJadeCar::Build()
 	if (USoundBase* Hum = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Jade/Sound/%s.%s"), Is->Sound, Is->Sound))) Engine->SetSound(Hum);
 }
 
-FVector AJadeCar::SeatShift(bool bMate) const { FVector Hip = Is->Hip; if (bMate) Hip.X = -Hip.X; return Hip - JadeCars::All()[0].Hip; }
+FVector AJadeCar::SeatShift(bool bMate) const { if (Sort() != ESort::Car) return FVector::ZeroVector; FVector Off = Is->Hip - JadeCars::All()[0].Hip; if (bMate) Off.X = -Off.X; return Off; }   // the others were recorded each in its own
 FVector AJadeCar::DoorPlace(bool bMate) const { return GetActorTransform().TransformPosition(FVector(Is->Hip.Y - 2.f, (bMate ? 1.f : -1.f) * (Is->HalfWide + 52.f), 0.f)); }
 AJadeCharacter* AJadeCar::Own() const { return Driver && !Driver->bGuest ? Driver : Mate && !Mate->bGuest ? Mate : nullptr; }
 bool AJadeCar::Led() const { return Driver && Driver->bGuest; }
@@ -167,6 +200,7 @@ void AJadeCar::MoveOver(AJadeCharacter* Who)
 	if (Driver != Who) return;
 	Driver = nullptr; Mate = Who;
 	Gas = Brake = 0.f;
+	bFlying = false;
 }
 
 void AJadeCar::Leave(AJadeCharacter* Who)
@@ -181,6 +215,8 @@ void AJadeCar::Leave(AJadeCharacter* Who)
 	}
 	const bool bWasLed = Led();
 	Driver = nullptr;
+	bFlying = false; WantRise = WantAhead = 0.f;
+	Going.Stop();
 	Hull->SetEnableGravity(true);
 	if (UJadeLink* Link = bWasLed ? nullptr : GetWorld()->GetSubsystem<UJadeLink>()) Link->Tell(TEXT("car"), Tale());
 	Gas = Brake = 0.f;
@@ -285,28 +321,167 @@ void AJadeCar::Hands(float Dt)
 	if (PC && !bBusy && Own())
 	{
 		Look(*PC, Along, Dt);
-		if ((PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left)) && FMath::Abs(Along) < 250.f && Away <= 0.f) { Own()->GetOut(); return; }
+		if ((PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left)) && FMath::Abs(Along) < 250.f && Away <= 0.f && !Flying()) { Own()->GetOut(); return; }
 	}
 	if (Led()) return;                                         // Follow() has set gas and wheel
+	if (Sort() == ESort::Pod) { Drive(Dt); return; }
 	if (PC && Driver && !bBusy)
 	{
 		const float Stick = PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftX);
 		const float Go = FMath::Max(PC->IsInputKeyDown(EKeys::W) ? 1.f : 0.f, PC->GetInputAnalogKeyState(EKeys::Gamepad_RightTriggerAxis)), Stop = FMath::Max(PC->IsInputKeyDown(EKeys::S) ? 1.f : 0.f, PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftTriggerAxis));
 		WantSteer = FMath::Clamp((PC->IsInputKeyDown(EKeys::D) ? 1.f : 0.f) - (PC->IsInputKeyDown(EKeys::A) ? 1.f : 0.f) + (FMath::Abs(Stick) > .12f ? Stick : 0.f), -1.f, 1.f);
 		// S brakes first and goes backwards once the car stands
+		WantAhead = Go - Stop;
+		WantRise = (PC->IsInputKeyDown(EKeys::SpaceBar) || PC->IsInputKeyDown(EKeys::Gamepad_RightShoulder) ? 1.f : 0.f) - (PC->IsInputKeyDown(EKeys::C) || PC->IsInputKeyDown(EKeys::LeftControl) || PC->IsInputKeyDown(EKeys::Gamepad_LeftShoulder) ? 1.f : 0.f);
 		if (Go > 0.f) { if (Along < -60.f) WantBrake = Go; else WantGas = Go; }
 		if (Stop > 0.f) { if (Along > 60.f) WantBrake = Stop; else WantGas = -.55f * Stop; }
 		bHand = PC->IsInputKeyDown(EKeys::SpaceBar) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom);
 		if (PC->WasInputKeyJustPressed(EKeys::L)) Light(!bLampsOn);
-		if (PC->WasInputKeyJustPressed(EKeys::R)) { const FRotator Flat(0.f, GetActorRotation().Yaw, 0.f); SetActorLocationAndRotation(GetActorLocation() + FVector(0.f, 0.f, 80.f), Flat, false, nullptr, ETeleportType::TeleportPhysics); Hull->SetPhysicsLinearVelocity(FVector::ZeroVector); Hull->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector); }
+		if (PC->WasInputKeyJustPressed(EKeys::R) && !bFlying) { const FRotator Flat(0.f, GetActorRotation().Yaw, 0.f); SetActorLocationAndRotation(GetActorLocation() + FVector(0.f, 0.f, 80.f), Flat, false, nullptr, ETeleportType::TeleportPhysics); Hull->SetPhysicsLinearVelocity(FVector::ZeroVector); Hull->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector); }
 		if (PC->WasInputKeyJustPressed(EKeys::T)) bTop = !bTop;
 		if (InShop() && PC->WasInputKeyJustPressed(EKeys::E)) Recolour(Colour + 1);
 		if (InShop() && PC->WasInputKeyJustPressed(EKeys::Q)) Recolour(Colour - 1);
 	}
+	else WantAhead = WantRise = 0.f;
+	if (Sort() == ESort::Copter)                              // nothing rolls: the stick turns it, and on the ground it stands still
+	{
+		Gas = FMath::FInterpTo(Gas, WantAhead, Dt, 6.f);
+		Steer = FMath::FInterpConstantTo(Steer, WantSteer, Dt, 3.2f);
+		Brake = bFlying ? 0.f : 1.f; bHand = !bFlying;
+		return;
+	}
 	Gas = FMath::FInterpTo(Gas, WantGas, Dt, 7.f);
 	Brake = FMath::FInterpTo(Brake, WantBrake, Dt, 10.f);
+	if (Sort() == ESort::Bike) { Tip(WantSteer, Dt); return; }
 	const float Calm = 1.f / (1.f + FMath::Square(FMath::Abs(Along) / 2100.f));   // the faster, the smaller the turn of the wheels
 	Steer = FMath::FInterpConstantTo(Steer, WantSteer * FMath::Lerp(.16f, 1.f, Calm), Dt, (WantSteer == 0.f ? 3.6f : 2.6f) * Is->Quick);
+}
+
+/** A bike turns because it leans. At walking pace the handlebars do the turning, faster than that the lean does. */
+void AJadeCar::Tip(float Want, float Dt)
+{
+	Dt = FMath::Min(Dt, 1.f / 25.f);
+	const float Base = Is->HalfBase * .02f, Ahead = FVector::DotProduct(Hull->GetPhysicsLinearVelocity(), GetActorForwardVector()) / 100.f, V = FMath::Abs(Ahead);
+	Bars = FMath::FInterpTo(Bars, Want, Dt, 1.f + 5.f * Is->Quick);                                              // the hands are quick, but not at once
+	const float Soft1 = FMath::Lerp(1.f, FMath::Abs(Bars), .35f * FMath::Clamp((V - 5.f) / 12.f, 0.f, 1.f)), Most = FMath::Min(Is->Lock, FMath::Atan(Base * Is->Grip * 1.3f * 9.81f * .92f / FMath::Max(1.f, V * V)));
+	const float To = Bars * Soft1 * Most, K = Ahead > 0.f ? Between(2.f, 6.f, V) : 0.f, Over = LeanMost(V);
+	const float Goal = FMath::Clamp(FMath::Atan(V * V * FMath::Tan(To) / Base / 9.81f), -Over, Over), Q = 11.f * FMath::Lerp(1.f, .76f, FMath::Clamp((V - 9.f) / 20.f, 0.f, 1.f));
+	LeanRate = FMath::Clamp(LeanRate + ((Goal - Lean) * Q * Q - 2.f * Q * LeanRate) * Dt, -3.6f, 3.6f);
+	Lean += LeanRate * Dt;
+	const float Turn = FMath::Lerp(Ahead * FMath::Tan(To) / Base, 9.81f * FMath::Tan(Lean) / FMath::Max(V, 2.f), K);   // radians a second
+	Steer = FMath::Clamp((FMath::Lerp(To, FMath::Atan(Turn * Base / FMath::Max(V, 2.f)), K) - .020f * LeanRate * K) / Is->Lock, -1.f, 1.f);
+}
+
+/** The car that drives itself: you say where to, it does the rest. */
+void AJadeCar::Drive(float Dt)
+{
+	const APlayerController* PC = Cast<APlayerController>(GetController());
+	const AJadeHUD* Screen = PC ? Cast<AJadeHUD>(PC->GetHUD()) : nullptr;
+	const FVector Forward = GetActorForwardVector(), Here = GetActorLocation();
+	const FVector2D At(Here), Looks = FVector2D(Forward).GetSafeNormal();
+	const float Along = FVector::DotProduct(Hull->GetPhysicsLinearVelocity(), Forward);
+	if (PC && Driver && !(Screen && Screen->Menu()))
+	{
+		const int32 N = FJadeRoads::Get().Places.Num();
+		const auto Hit = [PC](std::initializer_list<FKey> Keys) { for (const FKey& Key : Keys) if (PC->WasInputKeyJustPressed(Key)) return true; return false; };
+		if (Going.Moving()) { if (Hit({ EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Bottom })) Going.Stop(); }
+		else if (N > 0)
+		{
+			Pick = (Pick + (Hit({ EKeys::S, EKeys::Down, EKeys::MouseScrollDown, EKeys::Gamepad_DPad_Down }) ? 1 : 0) - (Hit({ EKeys::W, EKeys::Up, EKeys::MouseScrollUp, EKeys::Gamepad_DPad_Up }) ? 1 : 0) + N) % N;
+			if (Hit({ EKeys::Enter, EKeys::E, EKeys::Gamepad_FaceButton_Bottom })) Going.Go(Pick, At, Looks);
+		}
+		if (PC->WasInputKeyJustPressed(EKeys::L)) Light(!bLampsOn);
+	}
+	// what stands or walks in the way, seen a little around the bend
+	float Room = 1e5f;
+	if (Going.Moving())
+	{
+		FCollisionQueryParams Query(SCENE_QUERY_STAT(JadeSees), false, this);
+		if (Driver) Query.AddIgnoredActor(Driver);
+		if (Mate) Query.AddIgnoredActor(Mate);
+		FCollisionObjectQueryParams What;
+		What.AddObjectTypesToQuery(ECC_Pawn); What.AddObjectTypesToQuery(ECC_PhysicsBody);
+		const FVector Front = Here + Forward * (Is->HalfLong - 40.f), Way1 = Forward.RotateAngleAxis(FMath::RadiansToDegrees(Steer * Is->Lock) * .5f, FVector::UpVector);
+		const float Far = Along * Along / 480.f + 900.f;
+		FHitResult Seen;
+		if (GetWorld()->SweepSingleByObjectType(Seen, Front, Front + Way1 * Far, FQuat::Identity, What, FCollisionShape::MakeSphere(85.f), Query)) Room = Seen.Distance;
+	}
+	const FJadeWay::FOrder Do = Going.Think(Dt, At, Looks, Along, Room, Is->HalfBase * 2.f, Is->Lock * 1.03f);
+	Gas = FMath::FInterpTo(Gas, Do.Gas, Dt, 7.f);
+	Brake = FMath::FInterpTo(Brake, Do.Brake, Dt, 10.f);
+	Steer = FMath::FInterpConstantTo(Steer, Do.Steer, Dt, 2.4f);
+	bHand = Do.bHand;
+}
+
+/** The helicopter: it holds its height and slows to a hover by itself when nothing is pressed. */
+void AJadeCar::Fly(float Dt)
+{
+	if (!Hull->IsSimulatingPhysics() || Dt <= 0.f) return;
+	FCollisionQueryParams Query(SCENE_QUERY_STAT(JadeFly), true, this);
+	if (Driver) Query.AddIgnoredActor(Driver);
+	if (Mate) Query.AddIgnoredActor(Mate);
+	const FVector P = GetActorLocation();
+	const auto Ground = [&](const FVector& At, double Up) { FHitResult Hit; return GetWorld()->LineTraceSingleByChannel(Hit, At + FVector(0., 0., Up), FVector(At.X, At.Y, -8000.), ECC_WorldDynamic, Query) ? Hit.ImpactPoint.Z : -8000.; };
+	const double Under = Ground(P, 0.), Floor = FMath::Max(Under, JadeBorder::Water + 90.);
+	Above = static_cast<float>(P.Z - Lift - Under);
+	Rotor = FMath::Clamp(Rotor + (Driver ? Dt / 1.7f : -Dt / 6.f), 0.f, 1.f);
+	Revs = Rotor * FMath::Clamp((880.f + 50.f * FMath::Abs(Gas) + 30.f * FMath::Max(0.f, WantRise)) / Is->Redline, 0.f, 1.f);
+	if (Led()) return;
+	if (!bFlying && Driver && Rotor >= .8f && WantRise > .1f) { bFlying = true; Hull->SetEnableGravity(false); Rise = 0.f; }
+	if (!bFlying) return;
+
+	const FVector V = Hull->GetPhysicsLinearVelocity();
+	const float Yaw = GetActorRotation().Yaw;
+	const FVector Ahead = FRotator(0.f, Yaw, 0.f).Vector(), Side(-Ahead.Y, Ahead.X, 0.);
+	float F = static_cast<float>(FVector::DotProduct(V, Ahead)), L = static_cast<float>(FVector::DotProduct(V, Side));
+	const float Was = F, Fast = FMath::Sqrt(F * F + L * L), High = static_cast<float>(P.Z - Lift - Floor), Low = FMath::Clamp(Above / 200.f, 0.f, 1.f);
+	const float Pull = WantAhead > 0.f ? (F < 0.f ? 1200.f : 1100.f * (1.f - FMath::Square(F / 6200.f))) * WantAhead : WantAhead < 0.f ? (F > 50.f ? 1200.f : 600.f * FMath::Clamp((F + 1300.f) / 400.f, 0.f, 1.f)) * WantAhead : -FMath::Clamp(F * .5f, -600.f, 600.f);
+	F += Pull * FMath::Lerp(.25f, 1.f, Low) * Dt;
+	L *= FMath::Exp(-Dt * 3.2f);
+	const float Turn = Steer * 1.2f * FMath::Lerp(1.f, .58f, FMath::Clamp(Fast / 5500.f, 0.f, 1.f)) * FMath::Lerp(.35f, 1.f, Low);
+	{
+		const FVector Next = P + V * (Dt + .2f);                 // not out of the country
+		if (Next.X < JadeBorder::X0 || Next.X > JadeBorder::X1 || Next.Y < JadeBorder::Y0 || Next.Y > JadeBorder::Y1) { F *= -.2f; L *= -.2f; }
+	}
+
+	// up and down: the keys, a hillside ahead, the ceiling, and the ground when it wants to land
+	float Want = WantRise > 0.f ? 1300.f * WantRise : WantRise < 0.f ? FMath::Max(950.f * WantRise, -(65.f + FMath::Max(0.f, High) * .8f)) : 0.f, Need = 0.f;
+	double Crest = Floor;
+	for (const float T : { .4f, .8f, 1.3f, 2.f, 2.8f, 3.6f })
+	{
+		const double Top1 = FMath::Max(Ground(P + FVector(V.X, V.Y, 0.) * T, 6000.), static_cast<double>(JadeBorder::Water));
+		Crest = FMath::Max(Crest, Top1);
+		if (Fast > 700.f) Need = FMath::Max(Need, static_cast<float>(Top1 + 500. + Lift - P.Z) / T);
+	}
+	if (Need > 0.f) Want = FMath::Max(Want, FMath::Min(Need * 1.3f, 2400.f));
+	const float Ceiling = static_cast<float>(Crest + 28000. - P.Z);
+	if (Ceiling < 600.f) Want = FMath::Min(Want, Ceiling * 1.2f);
+	bool bLand = false;
+	if (Want < 0.f && High < 320.f)
+	{
+		double Lowest = 1e9, Highest = -1e9;
+		for (const FWheel& W : Wheels) { const double Z = Ground(GetActorTransform().TransformPosition(W.At), 60.); Lowest = FMath::Min(Lowest, Z); Highest = FMath::Max(Highest, Z); }
+		bLand = Fast < 600.f && Lowest > JadeBorder::Water + 10. && Highest - Lowest < 70.;
+		if (!bLand) Want = FMath::Max(Want, (180.f - High) * 1.6f);
+	}
+	else if (WantRise <= 0.f && High < 110.f) Want = FMath::Max(Want, (110.f - High) * 2.f);
+	if (FMath::Abs(V.Z - Rise) > 300.) Rise = static_cast<float>(V.Z);                                               // something is in its way
+	Rise += (Want - Rise) * (1.f - FMath::Exp(-Dt * (WantRise < 0.f && High < 700.f ? 13.f : 2.8f)));
+	if (bLand && High < 6.f)
+	{
+		bFlying = false; Nose = Bank = Rise = 0.f;
+		Hull->SetEnableGravity(true);
+		Hull->SetPhysicsLinearVelocity(V * .3);
+		return;
+	}
+	// the nose goes down to pull away and comes up to brake; it leans into its turns
+	const float Pulled = FMath::Clamp((F - Was) / Dt / 100.f, -12.f, 12.f), Free = Between(20.f, 240.f, Above);
+	Nose = FMath::FInterpTo(Nose, FMath::Clamp(.026f * Pulled + .00003f * F, -.34f, .36f) * Free, Dt, 2.6f);
+	Bank = FMath::FInterpTo(Bank, (.62f * Steer * FMath::Clamp(Fast / 2400.f, .10f, 1.f) + FMath::Clamp(L * .00012f, -.12f, .12f)) * Free, Dt, 2.6f);
+	FQuat Rest1 = FRotator(FMath::RadiansToDegrees(-Nose), Yaw, FMath::RadiansToDegrees(Bank)).Quaternion() * GetActorQuat().Inverse();
+	Rest1.EnforceShortestArcWith(FQuat::Identity);
+	Hull->SetPhysicsAngularVelocityInRadians(Rest1.ToRotationVector() * 6. + FVector(0., 0., Turn));
+	Hull->SetPhysicsLinearVelocity(Ahead * F + Side * L + FVector(0., 0., Rise));
 }
 
 void AJadeCar::Ride(float Dt)
@@ -324,6 +499,7 @@ void AJadeCar::Ride(float Dt)
 	const bool bLed = Led();
 
 	int32 Grounded = 0;
+	FVector Flat = FVector::ZeroVector;
 	for (FWheel& W : Wheels)
 	{
 		const FVector Head = T.TransformPosition(W.At + FVector(0.f, 0.f, Rest)), End = Head - Up * (Rest + Travel + Radius);
@@ -334,6 +510,7 @@ void AJadeCar::Ride(float Dt)
 		W.Drop = Rest - Long;                                    // how far the wheel sits above its middle place
 		if (!W.bOnGround) { W.Press = 0.f; W.Spin += Along / Radius * Dt; continue; }
 		++Grounded;
+		Flat += Hit.ImpactNormal;
 		const float In = G + W.Drop, Rate = FMath::Clamp((W.Drop - Was) / Dt, -260.f, 260.f);
 		W.Press = FMath::Clamp(Stiff * In + Damp * Rate, 0.f, Weight * 3.4f);
 		if (bLed) { W.Spin += (bHand && !W.bFront ? 0.f : Along / Radius) * Dt; continue; }
@@ -355,25 +532,81 @@ void AJadeCar::Ride(float Dt)
 		Push -= FMath::Sign(Roll) * Hold;
 		FVector2D F(Push, Sideways);
 		if (F.Size() > Most) F *= Most / F.Size();               // a tyre can only do so much at once
-		Hull->AddForceAtLocation(Ahead * F.X + Side * F.Y, Hit.ImpactPoint + Up * 14.f);
+		// a bike is held by whoever rides it, so its tyres do not tip it over
+		Hull->AddForceAtLocation(Ahead * F.X + Side * F.Y, Sort() == ESort::Bike ? Hit.ImpactPoint + Up * 21.f : Hit.ImpactPoint + Up * 14.f);
 		W.Spin += (bHand && !W.bFront ? 0.f : Roll / Radius) * Dt;
 	}
 	if (!bLed) Hull->AddForce(-Speed * Speed.Size() * .0042f * Mass / 1000.f);                                   // air
 	if (Grounded > 1 && !bLed) Hull->AddForce(-Up * FMath::Min(Along * Along * .00055f, 900.f) * Mass / 4.f);  // pressed down by it
 
+	if (!bLed && (Sort() == ESort::Bike || Sort() == ESort::Quad))                            // back upright, on the ground and in the air
+	{
+		const FVector N = Grounded ? Flat.GetSafeNormal() : FVector::UpVector, Off = FVector::CrossProduct(Up, N), Spin = Hull->GetPhysicsAngularVelocityInRadians();
+		const float K = Sort() == ESort::Bike ? 90.f : 26.f, D = Sort() == ESort::Bike ? 14.f : 5.f;
+		Hull->AddTorqueInRadians(Forward * (FVector::DotProduct(Off, Forward) * K - FVector::DotProduct(Spin, Forward) * D), NAME_None, true);
+		if (!Grounded) Hull->AddTorqueInRadians(Right * (FVector::DotProduct(Off, Right) * 10.f - FVector::DotProduct(Spin, Right) * 4.f), NAME_None, true);
+	}
+
+	// not into deep water and not out of the country
+	if (!bLed && Speed.SizeSquared2D() > 400.)
+	{
+		const FVector Here = T.GetLocation();
+		const double Now = JadeBorder::Beyond(*GetWorld(), Here, Query, 55.);
+		bool bShut = Now > 0.;
+		for (const float End : { Is->HalfLong - 20.f, 20.f - Is->HalfLong }) if (End * Along > 0.f) if (const double To = JadeBorder::Beyond(*GetWorld(), Here + Forward * End, Query, 55.); To > 0. && To >= Now) bShut = true;
+		if (!bShut) Dry = Here;
+		else if (!Dry.IsZero() && FVector::DistSquared(Dry, Here) < 250000.) { Hull->SetPhysicsLinearVelocity(FVector((Dry - Here) * 2. - Speed * .25) * FVector(1., 1., 0.) + FVector(0., 0., FMath::Min(Speed.Z, 0.))); }
+		else if (!Dry.IsZero()) { SetActorLocation(Dry + FVector(0., 0., 40.), false, nullptr, ETeleportType::TeleportPhysics); Hull->SetPhysicsLinearVelocity(FVector::ZeroVector); }
+	}
+
+	if (Sort() == ESort::Copter) return;
 	int32 Want = 1;
 	while (Want < Is->GearCount && Mph > Is->Gears[Want - 1] * .97f) ++Want;
 	if (Want < GearNow && Mph > Is->Gears[Want - 1] * .80f) Want = GearNow;
 	GearNow = Want;
 	Revs = FMath::FInterpTo(Revs, Driver ? FMath::Clamp(FMath::Max(Is->Idle / Is->Redline + .16f * FMath::Abs(Gas), Mph / Is->Gears[GearNow - 1]), 0.f, 1.f) : 0.f, Dt, 7.f);
-	if (Engine->IsPlaying()) { /* the loops were made at 3,000 revolutions */ Engine->SetPitchMultiplier(Revs * Is->Redline / 3000.f); Engine->SetVolumeMultiplier((.35f + .55f * FMath::Abs(Gas)) * (Own() ? 1.f : UJadeLink::Loud(GetWorld(), GetActorLocation(), 9000.f))); }
+}
+
+/** How a bike and a four-wheeler are drawn: the bars with the fork and the front wheel turn about their column, the bike leans about the line where its tyres touch the ground. */
+void AJadeCar::Saddle(float Dt)
+{
+	const bool bBike = Sort() == ESort::Bike;
+	const float T = FMath::DegreesToRadians(Is->Tilt);
+	const FQuat Bar = Around(FVector(0.f, -FMath::Cos(T), FMath::Sin(T)), Steer * Is->Lock);
+	if (UStaticMeshComponent* Rim = Joint(TEXT("steering"))) Rim->SetRelativeRotation(Bar);
+	if (!bBike) return;
+	if (UStaticMeshComponent* Front = Joint(TEXT("wheel_FL")))
+	{
+		const FVector Home(0.f, Is->HalfBase, Is->Radius + Wheels[0].Bob), Hub = Is->Wheel;
+		Front->SetRelativeLocationAndRotation(Hub + Bar.RotateVector(Home - Hub), Bar * Around(FVector::XAxisVector, -FMath::Fmod(Wheels[0].Spin, 2.f * PI)));
+	}
+	if (Led())                                                 // the other player's bike leans as fast as it turns
+	{
+		const FVector V = Hull->GetPhysicsLinearVelocity();
+		Lean = FMath::FInterpTo(Lean, FMath::Clamp(FMath::Atan(static_cast<float>(FVector::DotProduct(V, GetActorForwardVector()) / 100. * Hull->GetPhysicsAngularVelocityInRadians().Z) / 9.81f), -.87f, .87f), Dt, 8.f);
+	}
+	else if (!Driver) { Lean = FMath::FInterpTo(Lean, 0.f, Dt, 6.f); LeanRate = Bars = 0.f; Steer = FMath::FInterpTo(Steer, 0.f, Dt, 5.f); }
+	// standing, it rests on its stand or on the rider's left foot
+	const float Rest1 = Soft(1.f - static_cast<float>(GetVelocity().Size2D()) / 180.f);
+	Rig->SetRelativeRotation(Around(FVector::XAxisVector, .11f * Rest1 - Lean) * FRotator(0.f, -90.f, 0.f).Quaternion());
+	Prop = FMath::FInterpTo(Prop, Driver ? 0.f : Rest1, Dt, 7.f);
+	if (UStaticMeshComponent* Leg = Joint(TEXT("stand"))) Leg->SetRelativeRotation(FQuat::Slerp(FQuat::Identity, FQuat::FindBetweenNormals(FVector(.055, -.250, -.050).GetSafeNormal(), FVector(.128, .055, -.262).GetSafeNormal()), Prop));
 }
 
 void AJadeCar::Tick(float Dt)
 {
 	Super::Tick(Dt);
 	Hands(Dt);
-	Ride(FMath::Min(Dt, 1.f / 25.f));
+	const float Step = FMath::Min(Dt, 1.f / 25.f);
+	if (Sort() == ESort::Copter) Fly(Step);
+	if (!bFlying) Ride(Step);
+	if (Engine->IsPlaying())
+	{
+		// the loops were made at 3,000 revolutions, the helicopter's blades at 880
+		const float Turns = Revs * Is->Redline, G = FMath::Abs(Gas);
+		const float Loud = Sort() == ESort::Copter ? FMath::Pow(FMath::Clamp((Turns - 60.f) / 620.f, 0.f, 1.f), 1.5f) * (.62f + .16f * G + .10f * FMath::Abs(WantRise)) : Sort() == ESort::Pod ? FMath::Clamp(MilesPerHour() / 36.f, 0.f, 1.f) * (.10f + .30f * G) : .35f + .55f * G;
+		Engine->SetPitchMultiplier(FMath::Max(.05f, Turns / (Sort() == ESort::Copter ? 880.f : 3000.f)));
+		Engine->SetVolumeMultiplier(Loud * (Own() ? 1.f : UJadeLink::Loud(GetWorld(), GetActorLocation(), 9000.f))); }
 
 	// what is seen
 	for (int32 I = 0; I < 4; ++I)
@@ -387,7 +620,18 @@ void AJadeCar::Tick(float Dt)
 		C->SetRelativeRotation(Aside * Around(FVector::XAxisVector, -FMath::Fmod(W.Spin, 2.f * PI)));
 		if (UStaticMeshComponent* Clamp = I < 2 ? Joint(I ? TEXT("caliper_FR") : TEXT("caliper_FL")) : nullptr) { Clamp->SetRelativeLocation(C->GetRelativeLocation()); Clamp->SetRelativeRotation(Aside); }
 	}
-	if (UStaticMeshComponent* Rim = Joint(TEXT("steering")))
+	if (Sort() == ESort::Bike || Sort() == ESort::Quad) Saddle(Dt);
+	else if (Sort() == ESort::Copter)
+	{
+		// the stick and the lever move with what is wanted, the blades turn
+		if (UStaticMeshComponent* Stick = Joint(TEXT("steering"))) Stick->SetRelativeRotation(Around(FVector::XAxisVector, -.17f * Gas) * Around(FVector::YAxisVector, -.15f * Steer));
+		Held = FMath::FInterpTo(Held, WantRise, Dt, 5.f);
+		if (UStaticMeshComponent* Lever = Joint(TEXT("lever"))) Lever->SetRelativeRotation(Around(FVector::XAxisVector, .10f + .13f * Held));
+		Blade = FMath::Fmod(Blade + Rotor * Rotor * 38.f * Dt, 2.f * PI);
+		if (UStaticMeshComponent* Blades = Joint(TEXT("rotor"))) Blades->SetRelativeRotation(Around(FVector::ZAxisVector, Blade));
+		if (UStaticMeshComponent* Fan = Joint(TEXT("fan"))) Fan->SetRelativeRotation(Around(FVector::XAxisVector, FMath::Fmod(Blade * 5.f, 2.f * PI)));
+	}
+	else if (UStaticMeshComponent* Rim = Joint(TEXT("steering")))
 	{
 		const FQuat Column = Around(FVector::XAxisVector, FMath::DegreesToRadians(-Is->Tilt));
 		Rim->SetRelativeRotation(Column * Around(FVector::YAxisVector, -Steer * .5f * 1.75f) * Column.Inverse());
@@ -399,9 +643,9 @@ void AJadeCar::Tick(float Dt)
 		if (bRevs || bSpeed) Joint(P.Name)->SetRelativeRotation(Around(FVector::YAxisVector, -FMath::Lerp(P.From, P.To, FMath::Clamp(bRevs ? Revs * Is->Redline / Is->DialRevs : MilesPerHour() / Is->DialMph, 0.f, 1.f))));
 	}
 	DoorOpen = FMath::FInterpConstantTo(DoorOpen, DoorWant, Dt, DoorWant > DoorOpen ? 3.6f : 2.2f);
-	if (UStaticMeshComponent* Door = Joint(TEXT("door_L"))) Door->SetRelativeRotation(Is->bGull ? Around(FVector::YAxisVector, -Soft(DoorOpen) * Is->Open) : Around(FVector::ZAxisVector, Soft(DoorOpen) * Is->Open));
+	if (UStaticMeshComponent* Door = Joint(TEXT("door_L"))) Door->SetRelativeRotation(!Is->Fly.IsZero() ? Around(Is->Fly.GetSafeNormal(), -Soft(DoorOpen) * Is->Open) : Is->bGull ? Around(FVector::YAxisVector, -Soft(DoorOpen) * Is->Open) : Around(FVector::ZAxisVector, Soft(DoorOpen) * Is->Open));
 	MateOpen = FMath::FInterpConstantTo(MateOpen, MateWant, Dt, MateWant > MateOpen ? 3.6f : 2.2f);
-	if (UStaticMeshComponent* Door = Joint(TEXT("door_R"))) Door->SetRelativeRotation(Is->bGull ? Around(FVector::YAxisVector, Soft(MateOpen) * Is->Open) : Around(FVector::ZAxisVector, -Soft(MateOpen) * Is->Open));
+	if (UStaticMeshComponent* Door = Joint(TEXT("door_R"))) Door->SetRelativeRotation(!Is->Fly.IsZero() ? Around(FVector(Is->Fly.X, Is->Fly.Y, -Is->Fly.Z).GetSafeNormal(), -Soft(MateOpen) * Is->Open) : Is->bGull ? Around(FVector::YAxisVector, Soft(MateOpen) * Is->Open) : Around(FVector::ZAxisVector, -Soft(MateOpen) * Is->Open));
 	if (UStaticMeshComponent* Left = Joint(TEXT("gate_L")))
 	{
 		Back = FMath::FInterpConstantTo(Back, bBack ? 1.f : 0.f, Dt, 1.f / 1.35f);
@@ -428,16 +672,25 @@ void AJadeCar::CalcCamera(float Dt, FMinimalViewInfo& Out)
 	const FTransform T = GetActorTransform();
 	const FRotator Flat(0.f, T.Rotator().Yaw + LookYaw, 0.f);
 	const float Fast = FMath::Clamp(MilesPerHour() / 110.f, 0.f, 1.f);
+	const bool bAsMate = Mate && Mate == Own();
+	if (bInside && (Sort() == ESort::Bike || Sort() == ESort::Quad))
+	{
+		Out.Location = Rig->GetComponentTransform().TransformPosition(bAsMate ? Is->MateEye : Is->Eye);
+		Out.Rotation = (T.GetRotation() * FRotator(LookPitch + 2.f, LookYaw, FMath::RadiansToDegrees(Lean) * .55f).Quaternion()).Rotator();
+		Out.FOV = 78.f + 10.f * Fast;
+		return;
+	}
 	if (bInside)
 	{
-		Out.Location = T.TransformPosition(FVector(Is->Eye.Y, Mate && Mate == Own() ? Is->Eye.X : -Is->Eye.X, Is->Eye.Z - Lift));
+		Out.Location = T.TransformPosition(FVector(Is->Eye.Y, bAsMate ? Is->Eye.X : -Is->Eye.X, Is->Eye.Z - Lift));
 		Out.Rotation = (T.GetRotation() * FRotator(LookPitch + 6.f, LookYaw, 0.f).Quaternion()).Rotator();
 		Out.FOV = 72.f + 8.f * Fast;
 		return;
 	}
-	const FVector Mid = T.GetLocation() + FVector(0.f, 0.f, 78.f);
+	const bool bCopter = Sort() == ESort::Copter;
+	const FVector Mid = T.GetLocation() + FVector(0.f, 0.f, bCopter ? 150.f : 78.f);
 	const FRotator Look(LookPitch, Flat.Yaw, 0.f);
-	FVector Want = Mid - Look.Vector() * (560.f * Is->HalfLong / 255.f + 90.f * Fast);
+	FVector Want = Mid - Look.Vector() * (bCopter ? 1180.f + 260.f * Fast : 560.f * FMath::Max(Is->HalfLong, 160.f) / 255.f + 90.f * Fast);
 	FHitResult Hit;
 	FCollisionQueryParams Query(SCENE_QUERY_STAT(JadeCarCamera), false, this);
 	if (Driver) Query.AddIgnoredActor(Driver);

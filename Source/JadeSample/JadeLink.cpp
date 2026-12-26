@@ -23,7 +23,7 @@
 namespace
 {
 	const TCHAR* Prefix = TEXT("jade-unreal-1-");
-	constexpr float Version = 2.f;                    // both need the same one
+	constexpr float Version = 3.f;                    // both need the same one
 
 	FString Letters(int32 N) { FString S; const FString All = TEXT("abcdefghijklmnopqrstuvwxyz0123456789"); for (int32 I = 0; I < N; ++I) S.AppendChar(All[FMath::RandHelper(All.Len())]); return S; }
 	FString Fresh() { const FGuid G = FGuid::NewGuid(); return FString::Printf(TEXT("%04u"), G.A % 10000u); }

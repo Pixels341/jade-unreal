@@ -1,0 +1,39 @@
+# how fast it runs, and what takes the time
+wait 3
+exec stat unit
+exec stat gpu
+goto -1950 500 110 60
+look 60 -6
+wait 5
+pace start
+wait 5
+pace lot
+shot p-lot
+wait .5
+goto -76800 -84600 3650 230
+look 230 -6
+wait 5
+pace start
+wait 5
+pace village
+shot p-village
+wait .5
+goto -45500 48000 3750 0
+look 0 -6
+wait 5
+pace start
+wait 5
+pace forest
+shot p-forest
+wait .5
+goto 72800 41000 3000 90
+look 90 -6
+wait 5
+pace start
+wait 5
+pace farm
+shot p-farm
+wait .5
+exec ProfileGPU
+wait 2
+quit

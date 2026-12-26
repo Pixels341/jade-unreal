@@ -27,6 +27,7 @@
 #include "JadeMoves.h"
 #include "JadeOutfits.h"
 #include "JadeSkirt.h"
+#include "JadeBorder.h"
 #include "Rendering/SkeletalMeshRenderData.h"
 
 namespace
@@ -177,7 +178,23 @@ void AJadeCharacter::Hands(float Dt)
 	FVector2D Want((PC->IsInputKeyDown(EKeys::W) ? 1.f : 0.f) - (PC->IsInputKeyDown(EKeys::S) ? 1.f : 0.f) + Stick(EKeys::Gamepad_LeftY), (PC->IsInputKeyDown(EKeys::D) ? 1.f : 0.f) - (PC->IsInputKeyDown(EKeys::A) ? 1.f : 0.f) + Stick(EKeys::Gamepad_LeftX));
 	if (Want.SizeSquared() > 1.) Want.Normalize();
 	const FRotator Flat(0.f, Now.Yaw, 0.f);
-	AddMovementInput(Flat.RotateVector(FVector(Want.X, Want.Y, 0.)));
+	FVector Onward = Flat.RotateVector(FVector(Want.X, Want.Y, 0.));
+	if (!Onward.IsNearlyZero())                                   // not into deep water and not out of the country, but along its edge
+	{
+		const FCollisionQueryParams Query(SCENE_QUERY_STAT(JadeBorder), false, this);
+		const FVector P = GetActorLocation();
+		const double Here = FMath::Max(0., JadeBorder::Beyond(*GetWorld(), P, Query, 60.));
+		const auto Shut = [&](const FVector& D) { return JadeBorder::Beyond(*GetWorld(), P + D.GetSafeNormal() * 70., Query, 60.) > Here; };
+		if (Shut(Onward)) Onward = FMath::Abs(Onward.X) > .1 && !Shut(FVector(Onward.X, 0., 0.)) ? FVector(Onward.X, 0., 0.) : FMath::Abs(Onward.Y) > .1 && !Shut(FVector(0., Onward.Y, 0.)) ? FVector(0., Onward.Y, 0.) : FVector::ZeroVector;
+	}
+	AddMovementInput(Onward);
+	// fallen into deep water: it carries, up to the shoulders
+	if (const double Under = JadeBorder::Water - 125. - (GetActorLocation().Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight()); Under > 0. && Under < 3000.)
+	{
+		if (GetCharacterMovement()->IsMovingOnGround()) GetCharacterMovement()->SetMovementMode(MOVE_Falling);
+		GetCharacterMovement()->Velocity.Z = FMath::FInterpTo(GetCharacterMovement()->Velocity.Z, FMath::Min(Under * 3., 260.), Dt, 6.f);
+	}
+	if (GetActorLocation().Z < -9000.) SetActorLocation(FVector(-1950., 500., 110.), false, nullptr, ETeleportType::TeleportPhysics);
 
 	const bool bFire = bRifle && (PC->IsInputKeyDown(EKeys::LeftMouseButton) || PC->GetInputAnalogKeyState(EKeys::Gamepad_RightTriggerAxis) > .4f);
 	const bool bAim = bRifle && Reload <= 0.f && (PC->IsInputKeyDown(EKeys::RightMouseButton) || PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftTriggerAxis) > .4f);
@@ -408,9 +425,20 @@ void AJadeCharacter::Animate(float Dt)
 
 	if (Car)
 	{
-		if (const UAnimSequence* A = Clip(TEXT("sit"))) P.Whole.Add({ A, 1.f, FMath::GetMappedRangeValueClamped(FVector2f(Me().SteerFrom, Me().SteerTo), FVector2f(0.f, A->GetPlayLength()), -Car->Turned() * .5f) });
+		float Along = 0.f, Still = 0.f;
+		const TCHAR* Name = Car->Pose(bMate, Along, Still);
+		const bool bCar = Car->Sort() == AJadeCar::ESort::Car && !bMate;
+		const auto There = [this](const UAnimSequence* A) { const float Long = FMath::Max(.01f, A->GetPlayLength()); return Long - FMath::Abs(FMath::Fmod(Clock, 2.f * Long) - Long); };   // to and fro, so that nothing jumps
+		const UAnimSequence* A = Clip(Name);
+		if (bCar && A) P.Whole.Add({ A, 1.f, FMath::GetMappedRangeValueClamped(FVector2f(Me().SteerFrom, Me().SteerTo), FVector2f(0.f, A->GetPlayLength()), -Car->Turned() * .5f) });
+		else if (A)
+		{
+			const UAnimSequence* Foot = Still > .002f ? Clip(TEXT("bike_still")) : nullptr;
+			P.Whole.Add({ A, Foot ? 1.f - Still : 1.f, Along < 0.f ? There(A) : Along * A->GetPlayLength() });
+			if (Foot) P.Whole.Add({ Foot, Still, There(Foot) });
+		}
+		else if (const UAnimSequence* Any = Clip(TEXT("sit"))) P.Whole.Add({ Any, 1.f, Any->GetPlayLength() * .5f });   // sitting is better than standing in the seat
 		P.Sway = Sway * .3;
-		if (bMate) { P.UpperWeight = 1.f; Loop(TEXT("idle"), 1.f, P.Upper, false); }   // nothing to steer: the arms hang
 		Anim->Pose = P;
 		return;
 	}

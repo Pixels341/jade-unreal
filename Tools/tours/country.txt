@@ -1,0 +1,113 @@
+# a trip through the whole country
+wait 2
+goto -1950 500 110 60
+wait 2.5
+orbit 60 -10 900 0 70
+wait 1.2
+pace start
+wait 1
+pace c-start
+shot c-start
+orbit
+goto -81200 -69100 1950 200
+wait 2.5
+orbit 200 -14 6000 1500 70
+wait 1.2
+pace start
+wait 1
+pace c-village
+shot c-village
+orbit
+goto -76800 -84600 3650 230
+wait 2.5
+orbit 230 -10 2500 600 75
+wait 1.2
+pace start
+wait 1
+pace c-village2
+shot c-village2
+orbit
+goto -89700 -64000 950 180
+wait 2.5
+orbit 150 -8 1200 200 75
+wait 1.2
+pace start
+wait 1
+pace c-beach
+shot c-beach
+orbit
+goto -76000 15800 1750 180
+wait 2.5
+orbit 200 -8 1500 300 75
+wait 1.2
+pace start
+wait 1
+pace c-row
+shot c-row
+orbit
+goto -80500 1000 500 180
+wait 2.5
+orbit 180 -8 1200 200 75
+wait 1.2
+pace start
+wait 1
+pace c-pier
+shot c-pier
+orbit
+goto -95500 86000 2500 180
+wait 2.5
+orbit 160 -5 4000 1500 65
+wait 1.2
+pace start
+wait 1
+pace c-light
+shot c-light
+orbit
+goto -45500 48000 3750 0
+wait 2.5
+orbit 20 -4 700 60 75
+wait 1.2
+pace start
+wait 1
+pace c-forest
+shot c-forest
+orbit
+goto 56500 3000 3200 0
+wait 2.5
+orbit 0 -6 900 100 75
+wait 1.2
+pace start
+wait 1
+pace c-east
+shot c-east
+orbit
+goto 72800 41000 3000 90
+wait 2.5
+orbit 90 -6 900 100 75
+wait 1.2
+pace start
+wait 1
+pace c-farm
+shot c-farm
+orbit
+goto -47800 -7000 3700 0
+wait 2.5
+orbit 0 -5 700 50 75
+wait 1.2
+pace start
+wait 1
+pace c-mud
+shot c-mud
+orbit
+goto -1550 300 100 0
+wait 1
+press F
+release F
+wait 1.5
+pace start
+press W
+wait 5
+pace drive
+shot c-drive
+release W
+quit

@@ -1,6 +1,6 @@
 """Builds the sample inside Unreal: brings in the models, pictures, sounds and movements from the Import folder,
 makes the surfaces and puts everything on the map. Started by "Build sample.bat"; it can be run again at any time."""
-import json, os, re, shutil, traceback
+import ctypes, json, os, re, shutil, traceback
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -68,9 +68,9 @@ def pictures(wanted):
 PIPE = None
 
 
-def pipeline(skeletal):
+def pipeline(skeletal, nanite=True):
     """The settings for reading models: one shape for each file, no surfaces of its own."""
-    path = '%s/_Work/%s' % (GAME, 'PipeSkeletal' if skeletal else 'PipeStatic')
+    path = '%s/_Work/%s' % (GAME, 'PipeSkeletal' if skeletal else 'PipeOnce' if nanite else 'PipeOncePlain')
     if eas.does_asset_exist(path):
         return path
     source = next((s for s in ('/Interchange/Pipelines/DefaultGLTFAssetsPipeline', '/Interchange/Pipelines/DefaultAssetsPipeline') if eas.does_asset_exist(s)), None)
@@ -80,8 +80,10 @@ def pipeline(skeletal):
     p = eas.load_asset(path)
     for part, values in {
         'material_pipeline': dict(import_materials=False),
-        'mesh_pipeline': dict(import_static_meshes=not skeletal, import_skeletal_meshes=skeletal, combine_static_meshes_behavior=unreal.InterchangeCombineStaticMeshesBehavior.ALL, combine_skeletal_meshes_behavior=unreal.InterchangeCombineSkeletalMeshesBehavior.BY_SKELETON, import_morph_targets=True, generate_lightmap_u_vs=False, build_nanite=False, create_physics_asset=False),
+        'mesh_pipeline': dict(import_static_meshes=not skeletal, import_skeletal_meshes=skeletal, combine_static_meshes_behavior=unreal.InterchangeCombineStaticMeshesBehavior.ALL, combine_skeletal_meshes_behavior=unreal.InterchangeCombineSkeletalMeshesBehavior.BY_SKELETON, import_morph_targets=True, generate_lightmap_u_vs=False, build_nanite=nanite and not skeletal, create_physics_asset=False),
         'animation_pipeline': dict(import_animations=skeletal),
+        # everything a still shape needs is set before it is built, so that it is built once
+        **({} if skeletal else {'common_meshes_properties': dict(use_full_precision_u_vs=True, recompute_normals=False, recompute_tangents=True)}),
     }.items():
         try:
             put(p.get_editor_property(part), **values)
@@ -95,10 +97,10 @@ def pipeline(skeletal):
     return path
 
 
-def model(path, folder, skeletal=False):
+def model(path, folder, skeletal=False, nanite=True):
     """Reads one .glb and gives everything that came out of it."""
     before = set(eas.list_assets(folder, True, False))
-    done, pipe = False, pipeline(skeletal)
+    done, pipe = False, pipeline(skeletal, nanite)
     try:
         source, how = unreal.InterchangeManager.create_source_data(path), unreal.ImportAssetParameters()
         put(how, is_automated=True, replace_existing=True)
@@ -180,6 +182,8 @@ class Sheet:
 WHITE, BUMP, PLAIN = '/Engine/EngineResources/WhiteSquareTexture', '/Engine/EngineMaterials/DefaultNormal', GAME + '/Pictures/T_plain'
 # Painted: 0 not at all, 1 on the corners in bytes, 2 on the corners in fine steps, which Unreal leaves as they are
 PAINTED = 'float3 c = Color.rgb * Map.rgb; float3 v = Painted > 1.5 ? Vertex.rgb : pow(max(Vertex.rgb, 0.0), 2.2); return c * lerp(float3(1, 1, 1), v, saturate(Painted));'
+# nothing real throws back more light than white paint: above half of the limit the color comes near to it slowly
+LIMITED = PAINTED.replace('return c *', 'c = c *') + ' float top = max(c.r, max(c.g, c.b)), knee = Brightest * 0.6, room = Brightest - knee; return top > knee ? c * (knee + room * (1.0 - exp(-(top - knee) / room))) / top : c;'
 RELIEF = 'return normalize(float3(N.xy * S, max(N.z, 0.05)));'
 
 
@@ -205,7 +209,7 @@ def masters():
 
     def common(s, relief=True):
         c, m, v, p = base(s)
-        s.out(s.code(PAINTED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''))), '', 'BASE_COLOR')
+        s.out(s.code(LIMITED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), Brightest=(s.scalar('Brightest', .85), ''))), '', 'BASE_COLOR')
         s.out(s.scalar('Roughness', .8), '', 'ROUGHNESS')
         s.out(s.scalar('Metallic', 0.0), '', 'METALLIC')
         if relief:
@@ -230,6 +234,7 @@ def masters():
     s = Sheet('M_Leaf', blend_mode=U.BlendMode.BLEND_MASKED, shading_model=U.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE, two_sided=True)
     c, m, v, p = common(s)
     shade(s, v, p)
+    s.out(s.scalar('Shine', .12), '', 'SPECULAR')   # leaves are not plastic
     s.out(s.code('float3 v = pow(max(Vertex.rgb, 0.0), 2.2); return Color.rgb * Map.rgb * lerp(float3(1, 1, 1), v, Painted) * float3(0.85, 1.0, 0.35) * 0.8;', dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''))), '', 'SUBSURFACE_COLOR')
     s.out(s.picture('Cut', WHITE, flat=True), 'G', 'OPACITY_MASK')
     s.out(s.code('float t = T; return float3(sin(t * 1.3 + P.x * 0.011 + P.z * 0.02) + 0.4 * sin(t * 3.1 + P.y * 0.03), cos(t * 1.1 + P.y * 0.012), 0.3 * sin(t * 2.3 + P.x * 0.02)) * Wind;', dict(T=(s.add('Time', -1000), ''), P=(s.add('WorldPosition', -1000), ''), Wind=(s.scalar('Wind', 1.1), ''))), '', 'WORLD_POSITION_OFFSET')
@@ -324,8 +329,9 @@ def masters():
 
     s = Sheet('M_Water')
     s.out(s.vector('Color', (.010, .030, .036, 1)), '', 'BASE_COLOR')
-    s.out(s.scalar('Roughness', .06), '', 'ROUGHNESS')
-    s.out(s.code('float2 p = P.xy / 100.0; float a = 0, b = 0; for (int i = 0; i < 5; i++) { float2 d = float2(cos(i * 2.4 + 0.5), sin(i * 2.4 + 0.5)); float f = 0.7 * pow(1.75, i), w = cos(dot(p, d) * f + T * sqrt(f) * 1.6) * 0.030; a += d.x * w; b += d.y * w; } return normalize(float3(a, b, 1.0));', dict(P=(s.add('WorldPosition', -1400), ''), T=(s.add('Time', -1400), ''))), '', 'NORMAL')
+    # far away the waves are smaller than a point of the picture: there they become a dull shine instead of flickering
+    s.out(s.code('float2 p = P.xy / 100.0; float far = max(length(ddx(p)), length(ddy(p))); return 0.06 + 0.17 * saturate(far * 0.9);', dict(P=(s.add('WorldPosition', -1400), '')), 1), '', 'ROUGHNESS')
+    s.out(s.code('float2 p = P.xy / 100.0; float far = max(length(ddx(p)), length(ddy(p))), a = 0, b = 0; for (int i = 0; i < 5; i++) { float2 d = float2(cos(i * 2.4 + 0.5), sin(i * 2.4 + 0.5)); float f = 0.7 * pow(1.75, i), w = cos(dot(p, d) * f + T * sqrt(f) * 1.6) * 0.030 * exp(-pow(far * f * 0.6, 2.0)); a += d.x * w; b += d.y * w; } return normalize(float3(a, b, 1.0));', dict(P=(s.add('WorldPosition', -1400), ''), T=(s.add('Time', -1400), ''))), '', 'NORMAL')
     S['water'] = s.finish()
 
     # the mark of a bullet
@@ -356,6 +362,7 @@ def surfaces(looks, S, pics, pre):
         elif l.get('coat', 0) > .3: kind = 'paint'
         asset, path = 'MI_' + name, folder + '/MI_' + name
         i = eas.load_asset(path) if eas.does_asset_exist(path) else tools.create_asset(asset, folder, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.clear_all_material_instance_parameters(i)   # nothing stays from a surface that had this name before
         mel.set_material_instance_parent(i, S[kind])
         scalar = lambda n, v: mel.set_material_instance_scalar_parameter_value(i, n, float(v))
         vector = lambda n, v: mel.set_material_instance_vector_parameter_value(i, n, unreal.LinearColor(v[0], v[1], v[2], 1.0))
@@ -371,6 +378,7 @@ def surfaces(looks, S, pics, pre):
             if pre == 'Land' and kind == 'surface' and not l.get('map') and max(color) < .03: color = [max(.028, c) for c in color]
             if name in ('poly', 'polyrib'): color = (.045, .046, .050)
             if name == 'k_dark': color = (.060, .058, .055)
+            if name == 'k_paving': color = [c * .40 for c in color]   # its model carries no paint that would make it darker
             if kind == 'glass' and not l.get('map') and not l.get('painted'):
                 # clear glass has no color of its own, only what it mirrors; red and amber lenses keep theirs
                 own = .05 + .95 * (max(color) - min(color)) / max(max(color), .001)
@@ -379,6 +387,7 @@ def surfaces(looks, S, pics, pre):
             scalar('Painted', (2 if pre == 'Outfit' else 1) if l.get('painted') else 0)
             picture('Map', l.get('map'))
             if kind not in ('glow', 'body'): scalar('Roughness', max(.03, l.get('rough', .8)))
+            if name in ('k_concrete', 'k_paving'): scalar('Brightest', .46)   # paving stones, not snow
             if kind == 'road': picture('Grain', 'T_asphalt'); picture('Relief', 'T_asphalt_n')
             elif kind not in ('glow', 'glass', 'body'): scalar('Metallic', l.get('metal', 0))
             if kind in ('surface', 'paint', 'leaf', 'skin', 'body', 'cloth', 'wear') and l.get('normal'): picture('Relief', l['normal']); scalar('ReliefStrength', l.get('normalScale', 1))
@@ -389,9 +398,10 @@ def surfaces(looks, S, pics, pre):
             if kind == 'cloth': picture('Mix', l.get('mix')); scalar('Tile', l.get('tile', 0)); scalar('Weave', l.get('weave', 0) if l.get('map') else 0); scalar('Loose', l.get('loose', 0)); scalar('Sheen', .5 if l.get('rough', .9) < .6 else .3)
             if kind == 'leaf': picture('Cut', l.get('alphaMap')); scalar('Wind', 2.2 if name == 'k_blade' else 1.1)
             if kind == 'glass': scalar('Alpha', alpha if alpha < .99 else .92); scalar('MapAlpha', 1 if l.get('map') else 0)
-        if l.get('two') and kind in ('surface', 'paint'):
+        two = bool(l.get('two')) and kind in ('surface', 'paint')
+        if two or i.get_editor_property('base_property_overrides').get_editor_property('override_two_sided'):
             try:
-                o = i.get_editor_property('base_property_overrides'); put(o, override_two_sided=True, two_sided=True); i.set_editor_property('base_property_overrides', o)
+                o = i.get_editor_property('base_property_overrides'); put(o, override_two_sided=two, two_sided=two); i.set_editor_property('base_property_overrides', o)
             except Exception as e:
                 note('two sides of %s: %s' % (name, str(e)[:80]))
         mel.update_material_instance(i)
@@ -445,7 +455,7 @@ def still(path, folder, name, mats, nanite=True, solid=True, leafy=False):
     target = folder + '/' + name
     if KEEP and eas.does_asset_exist(target):
         return eas.load_asset(target)
-    came = [a for a in model(path, '%s/_Work/%s' % (GAME, target[len(GAME) + 1:].replace('/', '_'))) if isinstance(a, unreal.StaticMesh)]
+    came = [a for a in model(path, '%s/_Work/%s' % (GAME, target[len(GAME) + 1:].replace('/', '_')), nanite=nanite) if isinstance(a, unreal.StaticMesh)]
     if not came:
         note('nothing came out of ' + path)
         return None
@@ -453,7 +463,8 @@ def still(path, folder, name, mats, nanite=True, solid=True, leafy=False):
     dress(mesh, mats)
     sms = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
     try:
-        b = sms.get_lod_build_settings(mesh, 0); put(b, use_full_precision_u_vs=True, generate_lightmap_u_vs=False, recompute_normals=False, recompute_tangents=True); sms.set_lod_build_settings(mesh, 0, b)
+        b = sms.get_lod_build_settings(mesh, 0)
+        if not b.get_editor_property('use_full_precision_u_vs') or b.get_editor_property('generate_lightmap_u_vs') or b.get_editor_property('recompute_normals'): note(name + ' is built twice'); put(b, use_full_precision_u_vs=True, generate_lightmap_u_vs=False, recompute_normals=False, recompute_tangents=True); sms.set_lod_build_settings(mesh, 0, b)
     except Exception as e:
         note('%s: %s' % (name, str(e)[:100]))
     try:
@@ -461,9 +472,10 @@ def still(path, folder, name, mats, nanite=True, solid=True, leafy=False):
     except Exception as e:
         note('%s: %s' % (name, str(e)[:100]))
     try:
-        n = mesh.get_editor_property('nanite_settings'); n.set_editor_property('enabled', nanite)
+        n = mesh.get_editor_property('nanite_settings'); was = n.get_editor_property('enabled')
+        n.set_editor_property('enabled', nanite)
         if leafy: put(n, shape_preservation=unreal.NaniteShapePreservation.PRESERVE_AREA)
-        sms.set_nanite_settings(mesh, n, True)
+        if leafy or was != nanite: sms.set_nanite_settings(mesh, n, True)
     except Exception as e:
         note('%s: %s' % (name, str(e)[:100]))
     eas.save_loaded_asset(mesh, False)
@@ -565,6 +577,7 @@ def sounds():
 # where the cars stand: Dandelion beside the start, the others backed into the stalls (3 m each, x -43.4 to -38 m)
 CARS = {'muscle': (-1550, 300, 71.7)}
 for i, c in enumerate(('convertible', 'coupe', 'fastback', 'fins', 'gt', 'hatch', 'shark', 'burgundy', 'midship', 'roadster', 'sedan')): CARS[c] = (-4030, 1950 - 300 * i, 0)
+CARS.update(dirtbike=(-2250, -350, 60), quad=(-2050, -750, 60), pod=(-1300, -900, 71.7), copter=(-2900, -1750, 40))
 
 
 def level(land, meshes):
@@ -587,6 +600,7 @@ def level(land, meshes):
         soft = t['kind'] == 'bush'
         if re.match('Grass|Small_plants', t['name']) and os.path.exists(os.path.join(IMPORT, 'world')): continue   # these grow by themselves, see JadeMeadow
         for mesh in meshes.get(t['name'], []):
+            mesh = eas.load_asset(mesh)
             if not mesh: continue
             if len(t['places']) > 1 or soft or t['kind'] == 'tree':
                 spawn(ours('JadeCrowd'), mesh.get_name()).fill(mesh, [transform(p) for p in t['places']], not soft)
@@ -605,6 +619,7 @@ def level(land, meshes):
     sea = actors.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), V(-292000, 0, -150))
     sea.set_actor_scale3d(V(4540, 9000, 1)); sea.set_actor_label('Sea')
     sea.static_mesh_component.set_material(0, eas.load_asset(GAME + '/Materials/M_Water')); sea.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    for w in (water, sea): put(w.static_mesh_component, affect_distance_field_lighting=False, affect_dynamic_indirect_lighting=False, cast_shadow=False)   # else the water mirrors itself: a dark square around the camera
     # sun, sky, clouds and air
     sun = spawn(unreal.DirectionalLight, 'Sun', V(0, 0, 3000), R(0, -41, 128)).get_component_by_class(unreal.DirectionalLightComponent)
     put(sun, mobility=unreal.ComponentMobility.MOVABLE, intensity=9.0, light_source_angle=.6, atmosphere_sun_light=True, use_temperature=True, temperature=6900.0, cast_cloud_shadows=False)
@@ -628,14 +643,83 @@ def level(land, meshes):
     les.save_current_level()
 
 
+def cramped():
+    """Is there too little room to go on? Other programs need memory too."""
+    class Memory(ctypes.Structure):
+        _fields_ = [('size', ctypes.c_ulong), ('load', ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in ('all', 'free', 'promised', 'left', 'v', 'w', 'x')]
+    m = Memory(); m.size = ctypes.sizeof(m)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    disk = shutil.disk_usage(ROOT).free   # Windows makes memory out of it when it has to
+    return disk < 5e9 or m.left + max(0, disk - 9e9) < 2.5e9
+
+
+def tidy_up():
+    """Unreal keeps what it has read in memory until it is told to let go."""
+    unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), 'obj gc')
+
+
+def surroundings(land, mats):
+    """What stands on the map, one model for each thing; gives their paths. Nothing if there was no room for all of them."""
+    meshes, folder = {}, GAME + '/Land'
+    for t in land['things']:
+        name, path, clear = t['name'], os.path.join(IMPORT, 'models/land', t['name'] + '.glb'), [k for k in t['surfaces'] if land['looks'].get(k, {}).get('clear')]
+        how, two = dict(solid=t['kind'] != 'bush', leafy=t['kind'] in ('tree', 'bush')), bool(clear) and len(clear) < len(t['surfaces'])
+        meshes[name] = [folder + '/' + name] + [folder + '/' + name + '_glass'] * two
+        if KEEP and all(eas.does_asset_exist(p) for p in meshes[name]): continue
+        if cramped():
+            note('no room for the surroundings from %s on' % name)
+            return None
+        if two:
+            body, glass = split(path, clear)
+            still(body, folder, name, mats, **how); still(glass, folder, name + '_glass', mats, nanite=False, **how)
+        else: still(path, folder, name, mats, nanite=not clear, **how)
+        tidy_up()
+    return meshes
+
+
+def vehicles(mats):
+    """Everything that can be driven, in its parts, and the rifle."""
+    for c in read('cars.json'):
+        for p in c['parts']:
+            for half in ['body'] * p['body'] + ['glass'] * p['glass']:
+                name = p['name'] + ('_glass' if half == 'glass' else '')
+                if KEEP and eas.does_asset_exist('%s/Car/%s/%s' % (GAME, c['id'], name)): continue
+                if cramped(): return note('no room for the vehicles from %s %s on' % (c['id'], name))
+                still(os.path.join(IMPORT, 'models/car', c['id'], name + '.glb'), GAME + '/Car/' + c['id'], name, mats, nanite=half == 'body', solid=False)
+                tidy_up()
+    still(os.path.join(IMPORT, 'models/gun/Goshawk.glb'), GAME + '/Gun', 'Goshawk', mats, nanite=False, solid=False)
+
+
 def run():
     if os.environ.get('JADE_ONLY') == 'skin':   # one material after a change
         wardrobe = read('outfits.json')
         surfaces({n: l for n, l in wardrobe['looks'].items() if l['type'] == 'skin'}, masters(), {}, 'Outfit')
         eas.save_directory(GAME + '/Materials', True, True)
         return
+    if os.environ.get('JADE_ONLY') in ('land', 'map'):   # the models of the surroundings and the map, with surfaces that are there already
+        land = read('land.json')
+        meshes = surroundings(land, {n: eas.load_asset('%s/Materials/Land/MI_%s' % (GAME, n)) for n in land['looks']})
+        if meshes is not None: level(land, meshes)
+        if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
+        return
     if os.environ.get('JADE_ONLY') == 'outfits':
         outfits(None, None)
+        if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
+        return
+    only = os.environ.get('JADE_ONLY', '').split()
+    if 'landlooks' in only:   # how the surroundings look
+        land = read('land.json')
+        surfaces(land['looks'], masters(), pictures({n: (n + '.png', p['flat'], p['green']) for n, p in land['pictures'].items()}), 'Land')
+        eas.save_directory(GAME + '/Materials', True, True)
+        if not ('cars' in only or 'people' in only): return
+    if 'cars' in only or 'people' in only:   # vehicles and their sounds, or people and their movements, that are new
+        S, models = masters(), read('models.json')
+        if 'cars' in only:
+            vehicles(surfaces(models['looks'], S, pictures({n: (p['file'], 'relief' if p['flat'] and not n.endswith('_mr') else p['flat'], p['green']) for n, p in models['pictures'].items()}), 'Models'))
+            sounds()
+        for who in ('jade', 'd', 'pixels', 'robin') if 'people' in only else ():
+            person(who, S, pictures({n: (p['file'], 'relief' if p['flat'] and not n.endswith('_mr') else p['flat'], p['green']) for n, p in read(who + '.json')['pictures'].items()}))
+            tidy_up()
         if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
         return
     land, models = read('land.json'), read('models.json')
@@ -657,25 +741,13 @@ def run():
             surfaces(land['looks'], S, pics, 'Land')
             eas.save_directory(GAME, True, True)
             return
-        for c in read('cars.json'):
-            for p in c['parts']:
-                for half in ['body'] * p['body'] + ['glass'] * p['glass']:
-                    name = p['name'] + ('_glass' if half == 'glass' else '')
-                    still(os.path.join(IMPORT, 'models/car', c['id'], name + '.glb'), GAME + '/Car/' + c['id'], name, mats, nanite=half == 'body', solid=False)
-        still(os.path.join(IMPORT, 'models/gun/Goshawk.glb'), GAME + '/Gun', 'Goshawk', mats, nanite=False, solid=False)
+        vehicles(mats)
         sounds()
         slow.enter_progress_frame(1, 'Surroundings')
         ground = surfaces(land['looks'], S, pics, 'Land')
-        meshes = {}
-        for t in land['things']:
-            name, path, clear = t['name'], os.path.join(IMPORT, 'models/land', t['name'] + '.glb'), [k for k in t['surfaces'] if land['looks'].get(k, {}).get('clear')]
-            how = dict(solid=t['kind'] != 'bush', leafy=t['kind'] in ('tree', 'bush'))
-            if clear and len(clear) < len(t['surfaces']):
-                body, glass = split(path, clear)
-                meshes[name] = [still(body, GAME + '/Land', name, ground, **how), still(glass, GAME + '/Land', name + '_glass', ground, nanite=False, **how)]
-            else: meshes[name] = [still(path, GAME + '/Land', name, ground, nanite=not clear, **how)]
+        meshes = surroundings(land, ground)
         slow.enter_progress_frame(1, 'Map')
-        level(land, meshes)
+        if meshes is not None: level(land, meshes)
     if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
     eas.save_directory(GAME, False, True)
 

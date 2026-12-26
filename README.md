@@ -1,6 +1,6 @@
 # Jade Unreal
 
-Jade in Unreal Engine 5: four people with 65 outfits, twelve cars and two players, around the parking lot with the paint shop.
+Jade in Unreal Engine 5: four people with 65 outfits, twelve cars and two players, in a country three kilometers wide.
 This is the start of the Unreal version of [Jade Walking Studio](https://github.com/Pixels341/jade-walking-studio), the browser game. It is a small part of that game so far.
 
 ## What is in it
@@ -11,10 +11,10 @@ This is the start of the Unreal version of [Jade Walking Studio](https://github.
 - Twelve cars with their insides: Dandelion, Lakeside, Timewing, Goldfinch, Jukebox, Blue Heron, Peppermint, Undertow, Velvet, Cassette, Paper Crane and Nightshift. Each has its own power, weight, brakes, grip and engine sound; soft tops, pop-up lamps and gullwing doors work, and so do the back doors of Peppermint
 - Eight paint colors in the paint shop
 - Two players over the internet with a 4-digit code: walk, shoot at each other, drive, and ride along in each other's cars
-- The parking lot with the shops around it, sun, sky, clouds and hills
+- The whole country: the valley with the lake, the coast road along the sea, the village on the cliffs, the pier, the lighthouse, farms, woods and muddy trails. Grass and small plants grow around you wherever you go
 - Three views: over the shoulder, further back, through their eyes
 
-Not in it yet: the motorbike, the four-wheeler, the helicopter and the car that drives itself, mixing outfits and putting your own pictures on them, battle royale, Last Stop, bowling, tennis, the arcade and the rest of the map.
+Not in it yet: the motorbike, the four-wheeler, the helicopter and the car that drives itself, mixing outfits and putting your own pictures on them, getting dirty in the mud, battle royale, Last Stop, bowling, tennis and the arcade.
 
 ## Playing it
 

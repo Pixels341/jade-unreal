@@ -13,6 +13,8 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "Misc/App.h"
 #include "PipelineStateCache.h"
+#include "HAL/IConsoleManager.h"
+#include "Misc/CommandLine.h"
 
 AJadeGame::AJadeGame()
 {
@@ -162,9 +164,40 @@ void AJadeHUD::Wardrobe(AJadeCharacter& Me, float W, float H, float K)
 	if (Hit(EKeys::Enter) || Hit(EKeys::Escape) || Hit(EKeys::C) || Hit(EKeys::Gamepad_FaceButton_Right)) { bDress = false; Me.Dress(false); }
 }
 
+/** In the car that drives itself: where to? */
+void AJadeHUD::Trip(const AJadeCar& Car, float W, float H, float K)
+{
+	const TArray<FJadeRoads::FPlace>& Places = FJadeRoads::Get().Places;
+	const FJadeWay& Way = Car.Way();
+	const FLinearColor Pink(1.f, .45f, .62f, 1.f), Soft(1.f, 1.f, 1.f, .8f);
+	if (Way.Moving() && Places.IsValidIndex(Way.To))
+	{
+		const float Miles = Way.Metres() / 1609.34f, Seconds = Way.Seconds();
+		Say(Places[Way.To].Name, W * .5f, 50.f * K, 1.7f * K, Pink, true);
+		Say(FString::Printf(TEXT("%s      %s"), *(Miles < .12f ? FString::Printf(TEXT("%d ft"), FMath::RoundToInt(Way.Metres() * .328084f) * 10) : FString::Printf(TEXT("%.1f mi"), Miles)), *(Seconds < 55.f ? FString::Printf(TEXT("%d s"), FMath::Max(5, FMath::RoundToInt(Seconds / 5.f) * 5)) : FString::Printf(TEXT("%d min"), FMath::RoundToInt(Seconds / 60.f)))), W * .5f, 95.f * K, 1.1f * K, FLinearColor::White, true);
+		if (Car.Who() == Car.Own()) Say(TEXT("Space   Stop here"), W * .5f, 128.f * K, .95f * K, Soft, true);
+		return;
+	}
+	if (Way.Arrived > 0.f && Places.IsValidIndex(Way.Last)) Say(FString::Printf(TEXT("%s. Here we are."), *Places[Way.Last].Name), W * .5f, 50.f * K, 1.6f * K, Pink, true);
+	if (Car.Who() != Car.Own() || Places.IsEmpty()) return;
+	const float X = 90.f * K, Line = 34.f * K, Top = H * .5f - Line * Places.Num() * .5f;
+	DrawRect(FLinearColor(0.f, 0.f, 0.f, .5f), 40.f * K, Top - 85.f * K, 400.f * K, Line * Places.Num() + 150.f * K);
+	Say(TEXT("Where to?"), X, Top - 65.f * K, 1.7f * K, FLinearColor::White);
+	for (int32 I = 0; I < Places.Num(); ++I)
+	{
+		const bool bOn = I == Car.Picked();
+		if (bOn) DrawRect(Pink, X - 22.f * K, Top + Line * I + 5.f * K, 6.f * K, Line - 12.f * K);
+		Say(Places[I].Name, X, Top + Line * I, (bOn ? 1.3f : 1.15f) * K, bOn ? Pink : Soft);
+	}
+	Say(TEXT("W S or wheel   Choose      Enter   Go"), X, Top + Line * Places.Num() + 20.f * K, .95f * K, Soft);
+}
+
 void AJadeHUD::DrawHUD()
 {
 	Super::DrawHUD();
+	// another window is in front: few pictures a second, so that the computer has its strength for that one
+	static const bool bTour = FString(FCommandLine::Get()).Contains(TEXT("JadeTour"));
+	if (const bool bAway = !bTour && !bBusy && !FApp::HasFocus(); bAway != bResting) { bResting = bAway; if (IConsoleVariable* Most1 = IConsoleManager::Get().FindConsoleVariable(TEXT("t.MaxFPS"))) Most1->Set(bAway ? 20.f : 0.f, ECVF_SetByCode); }
 	if (!Canvas || !PlayerOwner) return;
 	const float W = Canvas->ClipX, H = Canvas->ClipY, K = H / 1080.f;
 	const FLinearColor White(1.f, 1.f, 1.f, .95f), Soft(1.f, 1.f, 1.f, .72f);
@@ -220,7 +253,7 @@ void AJadeHUD::DrawHUD()
 		}
 		if (const AJadeCar* By = Jade->Near())
 		{
-			Say(FString::Printf(TEXT("F   %s the %s"), By->Taken() ? TEXT("Ride along in") : TEXT("Get in"), By->Spec().Name), W * .5f, H * .70f, 1.3f * K, White, true);
+			Say(FString::Printf(TEXT("F   %s the %s"), By->Sort() == AJadeCar::ESort::Bike || By->Sort() == AJadeCar::ESort::Quad ? (By->Taken() ? TEXT("Get on behind on") : TEXT("Get on")) : By->Taken() ? TEXT("Ride along in") : TEXT("Get in"), By->Spec().Name), W * .5f, H * .70f, 1.3f * K, White, true);
 			const FString Else = By->Offers(Jade->GetActorLocation());
 			if (!Else.IsEmpty()) Say(TEXT("E   ") + Else, W * .5f, H * .735f, 1.3f * K, White, true);
 		}
@@ -234,9 +267,15 @@ void AJadeHUD::DrawHUD()
 	else if (const AJadeCar* Car = Cast<AJadeCar>(PlayerOwner->GetPawn()))
 	{
 		Say(FString::Printf(TEXT("%d"), FMath::RoundToInt(Car->MilesPerHour())), W - 260.f * K, H - 150.f * K, 3.2f * K, White);
-		Say(FString::Printf(TEXT("mph      gear %d"), Car->Gear()), W - 258.f * K, H - 70.f * K, 1.f * K, Soft);
+		const AJadeCar::ESort Sort = Car->Sort();
+		const bool bBike = Sort == AJadeCar::ESort::Bike || Sort == AJadeCar::ESort::Quad;
+		Say(Sort == AJadeCar::ESort::Copter ? FString::Printf(TEXT("mph      %d ft high"), FMath::RoundToInt(Car->Feet())) : Sort == AJadeCar::ESort::Pod ? FString(TEXT("mph")) : FString::Printf(TEXT("mph      gear %d"), Car->Gear()), W - 258.f * K, H - 70.f * K, 1.f * K, Soft);
 		Say(Car->Spec().Name, W - 258.f * K, H - 190.f * K, 1.4f * K, FLinearColor(1.f, .45f, .62f, 1.f));
+		if (Sort == AJadeCar::ESort::Pod) Trip(*Car, W, H, K);
 		if (Car->Own() && Car->Who() != Car->Own()) { Say(TEXT("V   View      Mouse   Look      F   Get out"), 40.f * K, H - 60.f * K, .95f * K, Soft); return; }
+		if (Sort == AJadeCar::ESort::Copter) { Say(FString(TEXT("Space   Up      C   Down      W S   Forward, back      A D   Turn      V   View      L   Light      ")) + (Car->Flying() ? TEXT("Land to get out") : TEXT("F   Get out")), 40.f * K, H - 60.f * K, .95f * K, Soft); return; }
+		if (Sort == AJadeCar::ESort::Pod) { Say(TEXT("It drives by itself      V   View      Mouse   Look      L   Lights      F   Get out when it stands"), 40.f * K, H - 60.f * K, .95f * K, Soft); return; }
+		if (bBike) { Say(TEXT("W S   Gas, brake      A D   Lean and steer      Space   Rear brake      V   View      L   Light      R   Back on its wheels      F   Get off"), 40.f * K, H - 60.f * K, .95f * K, Soft); return; }
 		Say(FString(TEXT("W S   Gas, brake      A D   Steer      Space   Handbrake      V   View      L   Lights      ")) + (Car->HasTop() ? TEXT("T   Top      ") : TEXT("")) + TEXT("R   Back on its wheels      F   Get out"), 40.f * K, H - 60.f * K, .95f * K, Soft);
 		if (Car->InShop()) Say(TEXT("Q   E   Paint color"), W * .5f, H * .70f, 1.3f * K, White, true);
 	}

@@ -29,9 +29,10 @@ public:
 private:
 	float Told = 0.f, Waited = 0.f, Calm = 0.f, Bar = 0.f;
 	uint32 Most = 0;
-	bool bPaused = false, bBusy = true, bTyping = false;
+	bool bResting = false, bPaused = false, bBusy = true, bTyping = false;
 	bool bDress = false;
 	FString Typed;
+	void Trip(const class AJadeCar& Car, float W, float H, float K);
 	void Wardrobe(class AJadeCharacter& Me, float W, float H, float K);
 	void Two(float W, float H, float K);
 	void Beside(const UJadeLink& Link, float W, float H, float K);

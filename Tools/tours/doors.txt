@@ -1,0 +1,26 @@
+# the doors: their windows and small buttons go with them
+wait 2
+be 0
+shot d-who
+goto -1700 430 100 0
+wait 1
+press F
+release F
+wait .45
+orbit 110 -12 420 20 50
+shot d-open1
+wait .3
+shot d-open2
+wait 2
+orbit
+press V
+release V
+wait .3
+press V
+release V
+wait .6
+press D
+wait .5
+shot d-wheel
+release D
+quit

@@ -1,0 +1,9 @@
+// node roads.mjs : the paved roads as one net of points and the places with a name, for the car that drives itself. Writes Import/world/roads.txt, metres like in the browser game.
+import { writeFileSync, mkdirSync } from 'node:fs'; import { join, resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
+const here = import.meta.dirname, out = resolve(here, '../../Import/world'), game = resolve(here, '../../../JadeWalk/src/drive'), load = (f) => import(pathToFileURL(join(game, f)));
+const { Map: Land, Terrain, default: Any, ...rest } = await load('map.js'), Make = Land ?? Terrain ?? Any ?? Object.values(rest).find((v) => typeof v === 'function' && /class/.test(String(v).slice(0, 5)) && 'height' in v.prototype && 'nearest' in v.prototype);
+const { Streets } = await load('chauffeur.js'), { places } = await load('trip.js');
+const map = new Make('now'); if (!map.wide) { map.wider?.(); map.open?.(); map.widen?.(); } if (!map.wide) throw new Error('only the valley: ' + Object.getOwnPropertyNames(Make.prototype).join());
+const S = new Streets(map), lines = [`points ${S.x.length}`]; S.x.forEach((x, i) => lines.push(`${x.toFixed(2)} ${S.z[i].toFixed(2)} ${map.height(x, S.z[i]).toFixed(2)} ${S.links[i].map(([j]) => j).filter((j) => j > i).join(' ')}`.trim()));
+const P = places(map); lines.push(`places ${P.length}`); for (const p of P) { const k = S.nearest(p.x, p.z), far = Math.hypot(S.x[k] - p.x, S.z[k] - p.z), on = far > 6 && far < 60 && map.paved(p.x, p.z) > .9 && !map.blocked(p.x, p.z); lines.push(`${p.x.toFixed(2)} ${p.z.toFixed(2)} ${on ? 1 : 0} ${p.name}`); console.log(p.name.padEnd(20), p.x.toFixed(0), p.z.toFixed(0), 'road', far.toFixed(0), on ? 'paved spot' : ''); }
+mkdirSync(out, { recursive: true }); writeFileSync(join(out, 'roads.txt'), lines.join('\n') + '\n'); console.log(S.x.length, 'points', S.links.reduce((a, l) => a + l.length, 0) / 2, 'pieces');

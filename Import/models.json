@@ -4164,6 +4164,1090 @@
    "two": true,
    "painted": false
   },
+  "car_paint_pod": {
+   "type": "model",
+   "color": [
+    0.52,
+    0.34,
+    0.158
+   ],
+   "rough": 0.4000000059604645,
+   "metal": 0.6000000238418579,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.11999999731779099,
+   "coatRough": 0.30000001192092896,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_glass_1": {
+   "type": "model",
+   "color": [
+    0.1,
+    0.12,
+    0.13
+   ],
+   "rough": 0.029999999329447746,
+   "metal": 0,
+   "alpha": 0.46000000834465027,
+   "clear": true,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_ambient_3": {
+   "type": "model",
+   "color": [
+    1,
+    0.7,
+    0.36
+   ],
+   "rough": 0.4000000059604645,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": [
+    2.700000047683716,
+    1.8900000011920923,
+    0.9720000557899482
+   ],
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_carpet_4": {
+   "type": "model",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": "car_9f3aca49f9",
+   "normal": "car_039a7c25bd_n",
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_gold": {
+   "type": "model",
+   "color": [
+    0.5,
+    0.325,
+    0.15
+   ],
+   "rough": 0.3799999952316284,
+   "metal": 0.6000000238418579,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_greycloth_8": {
+   "type": "model",
+   "color": [
+    0.33,
+    0.3,
+    0.25
+   ],
+   "rough": 0.949999988079071,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": "car_a828183e63_n",
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_leather_5": {
+   "type": "model",
+   "color": [
+    0.034,
+    0.033,
+    0.033
+   ],
+   "rough": 0.5799999833106995,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": "car_73e764d0c2_n",
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_leather2_8": {
+   "type": "model",
+   "color": [
+    0.4,
+    0.335,
+    0.245
+   ],
+   "rough": 0.6200000047683716,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": "car_73e764d0c2_n",
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_plastic_3": {
+   "type": "model",
+   "color": [
+    0.026,
+    0.025,
+    0.025
+   ],
+   "rough": 0.699999988079071,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": "car_c88dbfb4fb_n",
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_stitch_9": {
+   "type": "model",
+   "color": [
+    0.62,
+    0.46,
+    0.26
+   ],
+   "rough": 0.75,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_cover": {
+   "type": "model",
+   "color": [
+    0.5,
+    0.325,
+    0.15
+   ],
+   "rough": 0.41999998688697815,
+   "metal": 0.6000000238418579,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_tglass_2": {
+   "type": "model",
+   "color": [
+    0.01,
+    0.011,
+    0.012
+   ],
+   "rough": 0.05000000074505806,
+   "metal": 0,
+   "alpha": 0.800000011920929,
+   "clear": true,
+   "glow": null,
+   "coat": 0.5,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_cases": {
+   "type": "model",
+   "color": [
+    0.33,
+    0.325,
+    0.315
+   ],
+   "rough": 0.41999998688697815,
+   "metal": 0.800000011920929,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_chain": {
+   "type": "model",
+   "color": [
+    0.2,
+    0.19,
+    0.17
+   ],
+   "rough": 0.4000000059604645,
+   "metal": 1,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_covers": {
+   "type": "model",
+   "color": [
+    0.44,
+    0.435,
+    0.42
+   ],
+   "rough": 0.36000001430511475,
+   "metal": 0.800000011920929,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_frame": {
+   "type": "model",
+   "color": [
+    0.014,
+    0.0145,
+    0.016
+   ],
+   "rough": 0.3400000035762787,
+   "metal": 0.20000000298023224,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.4000000059604645,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_heat": {
+   "type": "model",
+   "color": [
+    0.02,
+    0.02,
+    0.021
+   ],
+   "rough": 0.46000000834465027,
+   "metal": 0.4000000059604645,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_label": {
+   "type": "model",
+   "color": [
+    0.6,
+    0.012,
+    0.012
+   ],
+   "rough": 0.4000000059604645,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.20000000298023224,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_mark": {
+   "type": "model",
+   "color": [
+    0.78,
+    0.78,
+    0.77
+   ],
+   "rough": 0.41999998688697815,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_paint_dirtbike": {
+   "type": "model",
+   "color": [
+    0.84,
+    0.84,
+    0.83
+   ],
+   "rough": 0.30000001192092896,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.6000000238418579,
+   "coatRough": 0.14000000059604645,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_seat": {
+   "type": "model",
+   "color": [
+    0.014,
+    0.014,
+    0.015
+   ],
+   "rough": 0.7400000095367432,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_silver": {
+   "type": "model",
+   "color": [
+    0.7,
+    0.705,
+    0.72
+   ],
+   "rough": 0.25999999046325684,
+   "metal": 0.9200000166893005,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.10000000149011612,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_stripe_1": {
+   "type": "model",
+   "color": [
+    0.013,
+    0.013,
+    0.014
+   ],
+   "rough": 0.3199999928474426,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.5,
+   "coatRough": 0.1599999964237213,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_stripe2": {
+   "type": "model",
+   "color": [
+    0.135,
+    0.137,
+    0.142
+   ],
+   "rough": 0.3400000035762787,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.5,
+   "coatRough": 0.1599999964237213,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_stripe3": {
+   "type": "model",
+   "color": [
+    0.4,
+    0.405,
+    0.41
+   ],
+   "rough": 0.3400000035762787,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.5,
+   "coatRough": 0.1599999964237213,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_stripe4": {
+   "type": "model",
+   "color": [
+    0.6,
+    0.012,
+    0.012
+   ],
+   "rough": 0.3400000035762787,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.5,
+   "coatRough": 0.1599999964237213,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_tank": {
+   "type": "model",
+   "color": [
+    0.017,
+    0.017,
+    0.018
+   ],
+   "rough": 0.4000000059604645,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.15000000596046448,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_gauge2": {
+   "type": "model",
+   "color": [
+    0.02,
+    0.05,
+    0.1
+   ],
+   "rough": 0.20000000298023224,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": [
+    0.0179999991208315,
+    0.04499999947845934,
+    0.08999999895691868
+   ],
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_rim_1": {
+   "type": "model",
+   "color": [
+    0.014,
+    0.0145,
+    0.016
+   ],
+   "rough": 0.30000001192092896,
+   "metal": 0.4000000059604645,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.4000000059604645,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_cases_1": {
+   "type": "model",
+   "color": [
+    0.17,
+    0.172,
+    0.178
+   ],
+   "rough": 0.4399999976158142,
+   "metal": 0.8500000238418579,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_frame_1": {
+   "type": "model",
+   "color": [
+    0.018,
+    0.019,
+    0.021
+   ],
+   "rough": 0.41999998688697815,
+   "metal": 0.20000000298023224,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.30000001192092896,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_gold_1": {
+   "type": "model",
+   "color": [
+    0.62,
+    0.4,
+    0.1
+   ],
+   "rough": 0.25999999046325684,
+   "metal": 1,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_moulded": {
+   "type": "model",
+   "color": [
+    0.022,
+    0.022,
+    0.023
+   ],
+   "rough": 0.7799999713897705,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_paint_quad": {
+   "type": "model",
+   "color": [
+    0.012,
+    0.095,
+    0.34
+   ],
+   "rough": 0.30000001192092896,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.6000000238418579,
+   "coatRough": 0.14000000059604645,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_seat_1": {
+   "type": "model",
+   "color": [
+    0.016,
+    0.016,
+    0.017
+   ],
+   "rough": 0.7200000286102295,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_stripe_2": {
+   "type": "model",
+   "color": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "rough": 0.36000001430511475,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.5,
+   "coatRough": 0.20000000298023224,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_titan": {
+   "type": "model",
+   "color": [
+    0.46,
+    0.43,
+    0.4
+   ],
+   "rough": 0.33000001311302185,
+   "metal": 1,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_rim_2": {
+   "type": "model",
+   "color": [
+    0.03,
+    0.031,
+    0.034
+   ],
+   "rough": 0.3400000035762787,
+   "metal": 0.6000000238418579,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.4000000059604645,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_cream": {
+   "type": "model",
+   "color": [
+    0.74,
+    0.7,
+    0.6
+   ],
+   "rough": 0.3199999928474426,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 1,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_gold_2": {
+   "type": "model",
+   "color": [
+    0.62,
+    0.36,
+    0.08
+   ],
+   "rough": 0.30000001192092896,
+   "metal": 0.6000000238418579,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0.6000000238418579,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_paint_copter": {
+   "type": "model",
+   "color": [
+    0.5,
+    0.02,
+    0.012
+   ],
+   "rough": 0.30000001192092896,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 1,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_stripe_3": {
+   "type": "model",
+   "color": [
+    0.035,
+    0.012,
+    0.01
+   ],
+   "rough": 0.3199999928474426,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 1,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_burnt": {
+   "type": "model",
+   "color": [
+    0.17,
+    0.13,
+    0.105
+   ],
+   "rough": 0.41999998688697815,
+   "metal": 0.8999999761581421,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_beacon": {
+   "type": "model",
+   "color": [
+    1,
+    0.03,
+    0.015
+   ],
+   "rough": 0.20000000298023224,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": [
+    1.7999999523162842,
+    0.0539999973624945,
+    0.02699999868124725
+   ],
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_navg": {
+   "type": "model",
+   "color": [
+    0.02,
+    1,
+    0.14
+   ],
+   "rough": 0.20000000298023224,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": [
+    0.048000000834464984,
+    2.4000000953674316,
+    0.33600001478195196
+   ],
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_navr": {
+   "type": "model",
+   "color": [
+    1,
+    0.02,
+    0.01
+   ],
+   "rough": 0.20000000298023224,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": [
+    2.4000000953674316,
+    0.048000000834464984,
+    0.024000000417232492
+   ],
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_navw": {
+   "type": "model",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.20000000298023224,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": [
+    2.4000000953674316,
+    2.4000000953674316,
+    2.4000000953674316
+   ],
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_blade": {
+   "type": "model",
+   "color": [
+    0.028,
+    0.029,
+    0.031
+   ],
+   "rough": 0.5,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_tip": {
+   "type": "model",
+   "color": [
+    0.82,
+    0.5,
+    0.03
+   ],
+   "rough": 0.44999998807907104,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_lining": {
+   "type": "model",
+   "color": [
+    0.33,
+    0.32,
+    0.3
+   ],
+   "rough": 0.8999999761581421,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_mat": {
+   "type": "model",
+   "color": [
+    0.03,
+    0.03,
+    0.031
+   ],
+   "rough": 0.8500000238418579,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_glass_2": {
+   "type": "model",
+   "color": [
+    0.52,
+    0.6,
+    0.62
+   ],
+   "rough": 0.029999999329447746,
+   "metal": 0,
+   "alpha": 0.15000000596046448,
+   "clear": true,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "car_sun": {
+   "type": "model",
+   "color": [
+    0.1,
+    0.16,
+    0.13
+   ],
+   "rough": 0.05000000074505806,
+   "metal": 0,
+   "alpha": 0.5199999809265137,
+   "clear": true,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0.03999999910593033,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
   "gun_dark": {
    "type": "model",
    "color": [
@@ -4475,6 +5559,11 @@
    "flat": true,
    "green": true,
    "file": "car_970c160003_n.png"
+  },
+  "car_9f3aca49f9": {
+   "flat": false,
+   "green": false,
+   "file": "car_9f3aca49f9.png"
   }
  }
 }

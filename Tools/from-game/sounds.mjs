@@ -12,7 +12,7 @@ class Take {
 for (let i = 0; i < 4; i++) { const k = .92 + rnd() * .16; new Take(.22).tone('sine', 138 * k, 62, .050, .62).puff('lowpass', 640 * k, .8, .050, .80).puff('bandpass', 2150 * k, 1.1, .016, .42, .003).puff('highpass', 3400, .7, .050, .085, .036).save('Step' + i, .7); }
 new Take(.2).puff('bandpass', 2600, 2.4, .022, .26).tone('triangle', 1850, 1500, .020, .05, .006).puff('bandpass', 900, 1.1, .055, .20, .012).save('Gear', .5);
 new Take(1.1).puff('highpass', 1800, .7, .010, 1.0).puff('bandpass', 950, .6, .055, 1.5).puff('lowpass', 420, .8, .13, 1.7, .002).tone('sine', 165, 44, .10, 1.4).puff('lowpass', 900, .5, .42, .30, .03).puff('bandpass', 420, .5, .55, .22, .09).save('Shot');
-{ // the engines: the browser game's own loops at 3,000 revolutions, one for each kind
+{ // the engines: the browser game's own loops at 3,000 revolutions, one for each kind (the helicopter's blades at 880)
   const { engineLoop } = await import(pathToFileURL(resolve(import.meta.dirname, '../../../JadeWalk/src/drive/sound.js')).href);
-  for (const kind of ['v8', 'v6', 'i4', 'flat4', 'twincam', 'turbo4', 'rasp', 'v8old', 'v8big', 'v8soft']) { const t = new Take(.1); t.a = engineLoop(R, 3000, 2, rnd, kind); t.save('Engine_' + kind, .8); }
+  for (const kind of ['v8', 'v6', 'i4', 'flat4', 'twincam', 'turbo4', 'rasp', 'v8old', 'v8big', 'v8soft', 'thumper', 'paralleltwin', 'electric', 'copter']) { const t = new Take(.1); t.a = engineLoop(R, kind === 'copter' ? 880 : 3000, 2, rnd, kind); t.save('Engine_' + kind, .8); }
 }
