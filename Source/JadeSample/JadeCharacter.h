@@ -2,6 +2,8 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "JadeLink.h"
+#include "JadeMoves.h"
 #include "JadeStride.h"
 #include "JadeCharacter.generated.h"
 
@@ -27,6 +29,20 @@ public:
 	void GetIn(AJadeCar* Which);
 	void GetOut();
 
+	/** The other player: nobody presses keys for them here, everything comes over the line. Set before they are put into the world. */
+	bool bGuest = false;
+	void Mirror(const FJadeState& S);
+	FJadeState Shown() const;
+	void Hurt(float Much);
+	void Vanish();
+	float Health() const { return Life; }
+	bool Lying() const { return Down > 0.f; }
+	float Struck() const { return Sting; }
+
+	/** Somebody else's body, movements and measures. The numbers are those of JadeMoves::Bodies. */
+	void Become(int32 Which);
+	int32 Person() const { return Who; }
+
 	AJadeCar* Near() const { return NearCar; }
 	bool HasRifle() const { return bRifle; }
 	int32 RoundsLeft() const { return Rounds; }
@@ -49,13 +65,26 @@ private:
 	FJadeStride Stride;
 	int32 View = 0;                 // 0 over the shoulder, 1 further back, 2 through her eyes
 	float Shoulder = 1.f, ShoulderNow = 1.f, Phase = .23f, Dash = 0.f, Trot = 0.f, Aim = 0.f, Low = 0.f, Move = 0.f, Air = 0.f, AirTime = 0.f, Push = 0.f, Fall = 0.f, Clock = 0.f, Kick = 0.f, Cool = 0.f, Reload = 0.f, LastSpeed = 0.f, Seat = 0.f, Hot = 0.f, Between = 0.f;
-	int32 Rounds = 30;
+	int32 Rounds = 30, Who = -1;
 	bool bRifle = true, bLeap = false, bHeadOff = false;
 	FVector2D Way = FVector2D(1., 0.), Sway = FVector2D::ZeroVector, SwayRate = FVector2D::ZeroVector;
 	FVector SeatFrom = FVector::ZeroVector, WasSpeed = FVector::ZeroVector, Eye = FVector::ZeroVector;
 	FQuat SeatTurn = FQuat::Identity;
 	float Fov = 74.f, Distance = 155.f, Side = 40.f, High = 5.f;
 
+	FJadeState Theirs;
+	float Age = 0.f, Life = 100.f, Calm = 0.f, Down = 0.f, Sting = 0.f, Lie = 0.f;
+	uint8 Fired = 0;
+	bool bMate = false;
+
+	FRotator Look() const;
+	FVector Speeding() const { return bGuest ? FVector(Theirs.Speed) : GetVelocity(); }
+	bool Flying() const;
+	void Follow(float Dt);
+	void Flare();
+	void SitIn(AJadeCar* Which, bool bAsMate);
+	void Wounds(float Dt);
+	const JadeMoves::FBody& Me() const { return JadeMoves::Bodies[FMath::Max(Who, 0)]; }
 	bool Eyes() const { return View == 2; }
 	bool Ducked() const;
 	void HeadOff(bool bOff);

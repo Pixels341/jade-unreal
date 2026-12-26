@@ -1,23 +1,30 @@
 # Jade Unreal
 
-Jade in Unreal Engine 5: walk, sprint, shoot and drive around the parking lot with the paint shop.
+Jade in Unreal Engine 5: four people, twelve cars and two players, around the parking lot with the paint shop.
 This is the start of the Unreal version of [Jade Walking Studio](https://github.com/Pixels341/jade-walking-studio), the browser game. It is a small part of that game so far.
 
 ## What is in it
 
-- Jade with her strands of hair and 24 recorded movements: walking, sprinting, crouching, jumping, aiming, sitting
+- Four people to play: Jade, D, Pixels and Robin, each with strands of hair and 24 recorded movements of their own: walking, sprinting, crouching, jumping, aiming, sitting
 - One rifle, with recoil, reloading and bullet holes
-- One car, Dandelion, with its inside, doors, lamps and seven paint colors
+- Twelve cars with their insides: Dandelion, Lakeside, Timewing, Goldfinch, Jukebox, Blue Heron, Peppermint, Undertow, Velvet, Cassette, Paper Crane and Nightshift. Each has its own power, weight, brakes, grip and engine sound; soft tops, pop-up lamps and gullwing doors work, and so do the back doors of Peppermint
+- Eight paint colors in the paint shop
+- Two players over the internet with a 4-digit code: walk, shoot at each other, drive, and ride along in each other's cars
 - The parking lot with the shops around it, sun, sky, clouds and hills
-- Three views: over the shoulder, further back, through her eyes
+- Three views: over the shoulder, further back, through their eyes
 
-Not in it yet: the other people and cars, two players, outfits, battle royale, Last Stop, bowling, tennis, the arcade and the rest of the map.
+Not in it yet: the motorbike, the four-wheeler, the helicopter and the car that drives itself, outfits, battle royale, Last Stop, bowling, tennis, the arcade and the rest of the map.
 
 ## Playing it
 
 Download **Jade-Unreal.zip** from [the newest release](https://github.com/Pixels341/jade-unreal/releases/latest), unpack it and start `JadeSample.exe`. You do not need Unreal for that.
-You need Windows 10 or 11 and a graphics card that can run DirectX 12. The first start takes longer, because it prepares the surfaces for your graphics card.
+You need Windows 10 or 11 and a graphics card that can run DirectX 12. The very first start takes a few minutes, because it prepares everything for your graphics card; a bar shows how far it is. After that it starts quickly.
 Windows may warn about an unknown publisher: choose "More info", then "Run anyway".
+
+## Two players
+
+Both need the same version. One presses Esc and then H, and tells the other the four digits on the screen. The other presses Esc, then J, and types them.
+The two computers then talk directly to each other; the public PeerJS server only introduces them, and two public servers (Google and Cloudflare) tell each computer its own address on the internet. In some networks, such as at schools or on phones, a direct connection is not possible.
 
 ## Building it yourself
 
@@ -39,8 +46,9 @@ You need about 60 GB of free space.
 | Mouse | Look, shoot, aim |
 | R, 1 | Reload, rifle away or out |
 | V, X | View, other shoulder |
-| F | Get into the car |
-| Esc | Pause, quit |
+| F | Get into the nearest car |
+| E | Open or close the back doors of Peppermint |
+| Esc | Menu: 1 to 4 choose the person, H and J are for two players, Q quits |
 
 | In the car | |
 |---|---|
@@ -48,6 +56,7 @@ You need about 60 GB of free space.
 | A, D | Steer |
 | Space | Handbrake |
 | V, L | Inside or outside, lights |
+| T | Soft top up or down, in the open cars |
 | Q, E | Paint color, inside the paint shop |
 | R, F | Back on its wheels, get out |
 

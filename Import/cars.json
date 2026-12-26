@@ -1,0 +1,2138 @@
+[
+ {
+  "id": "muscle",
+  "name": "Dandelion",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 487007
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.8199999928474426,
+     0.3619999885559082,
+     1.475000023841858
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.8199999928474426,
+     0.3619999885559082,
+     1.475000023841858
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.8980000019073486,
+     0,
+     0.8479999899864197
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 26375
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.8980000019073486,
+     0,
+     0.8479999899864197
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 26375
+   },
+   {
+    "name": "needle_rpm",
+    "at": [
+     0.48899999260902405,
+     0.9390000104904175,
+     0.40139999985694885
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "needle_speed",
+    "at": [
+     0.2809999883174896,
+     0.9390000104904175,
+     0.40139999985694885
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.38499999046325684,
+     0.871999979019165,
+     0.08500000089406967
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 16064
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.8199999928474426,
+     0.3619999885559082,
+     1.475000023841858
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18024
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.8199999928474426,
+     0.3619999885559082,
+     1.475000023841858
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18024
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.8259999752044678,
+     0.3619999885559082,
+     -1.475000023841858
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18024
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.8259999752044678,
+     0.3619999885559082,
+     -1.475000023841858
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18024
+   }
+  ]
+ },
+ {
+  "id": "convertible",
+  "name": "Lakeside",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 410340
+   },
+   {
+    "name": "softtop",
+    "at": [
+     0,
+     1.1309822797775269,
+     -1.0399999618530273
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 1,
+    "triangles": 5188
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.800000011920929,
+     0.3720000088214874,
+     1.4600000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.800000011920929,
+     0.3720000088214874,
+     1.4600000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.8450000286102295,
+     0,
+     0.6850000023841858
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 23026
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.8450000286102295,
+     0,
+     0.6850000023841858
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 22998
+   },
+   {
+    "name": "needle_rpm",
+    "at": [
+     0.4580000042915344,
+     0.9959999918937683,
+     0.359499990940094
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 156
+   },
+   {
+    "name": "needle_speed",
+    "at": [
+     0.28200000524520874,
+     0.9959999918937683,
+     0.359499990940094
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 156
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.3700000047683716,
+     0.8619999885559082,
+     0.019999999552965164
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 14058
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.800000011920929,
+     0.3720000088214874,
+     1.4600000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 17936
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.800000011920929,
+     0.3720000088214874,
+     1.4600000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 17936
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.8050000071525574,
+     0.3720000088214874,
+     -1.4600000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 17936
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.8050000071525574,
+     0.3720000088214874,
+     -1.4600000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 17936
+   }
+  ]
+ },
+ {
+  "id": "coupe",
+  "name": "Timewing",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 611503
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.7919999957084656,
+     0.328000009059906,
+     1.25
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.7919999957084656,
+     0.328000009059906,
+     1.25
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.2150000035762787,
+     1.2619999647140503,
+     -0.10000000149011612
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 21611
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.2150000035762787,
+     1.2619999647140503,
+     -0.10000000149011612
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 21611
+   },
+   {
+    "name": "needle_rpm",
+    "at": [
+     0.3149999976158142,
+     0.8830000162124634,
+     0.29919999837875366
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 156
+   },
+   {
+    "name": "needle_speed",
+    "at": [
+     0.41499999165534973,
+     0.8830000162124634,
+     0.29919999837875366
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 156
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.36500000953674316,
+     0.7480000257492065,
+     -0.029999999329447746
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 10622
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.7919999957084656,
+     0.328000009059906,
+     1.25
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18492
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.7919999957084656,
+     0.328000009059906,
+     1.25
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18492
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.7900000214576721,
+     0.328000009059906,
+     -1.25
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18492
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.7900000214576721,
+     0.328000009059906,
+     -1.25
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18492
+   }
+  ]
+ },
+ {
+  "id": "roadster",
+  "name": "Paper Crane",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 318136
+   },
+   {
+    "name": "softtop",
+    "at": [
+     0,
+     0.9436628818511963,
+     -1.2000000476837158
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 1,
+    "triangles": 5188
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.7519999742507935,
+     0.3179999887943268,
+     1.2599999904632568
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.7519999742507935,
+     0.3179999887943268,
+     1.2599999904632568
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.800000011920929,
+     0,
+     0.3720000088214874
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 16972
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.800000011920929,
+     0,
+     0.3720000088214874
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 16972
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.3449999988079071,
+     0.7649999856948853,
+     -0.10499999672174454
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 9370
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.7519999742507935,
+     0.3179999887943268,
+     1.2599999904632568
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 16656
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.7519999742507935,
+     0.3179999887943268,
+     1.2599999904632568
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 16656
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.7570000290870667,
+     0.3179999887943268,
+     -1.2599999904632568
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 16656
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.7570000290870667,
+     0.3179999887943268,
+     -1.2599999904632568
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 16656
+   }
+  ]
+ },
+ {
+  "id": "sedan",
+  "name": "Nightshift",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 423743
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.7820000052452087,
+     0.33000001311302185,
+     1.3250000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.7820000052452087,
+     0.33000001311302185,
+     1.3250000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.8349999785423279,
+     0,
+     0.8799999952316284
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 21730
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.8349999785423279,
+     0,
+     0.8799999952316284
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 21730
+   },
+   {
+    "name": "needle_rpm",
+    "at": [
+     0.46399998664855957,
+     0.9390000104904175,
+     0.5604000091552734
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "needle_speed",
+    "at": [
+     0.2759999930858612,
+     0.9390000104904175,
+     0.5604000091552734
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.3700000047683716,
+     0.8679999709129333,
+     0.25
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 14058
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.7820000052452087,
+     0.33000001311302185,
+     1.3250000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 17804
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.7820000052452087,
+     0.33000001311302185,
+     1.3250000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 17804
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.7860000133514404,
+     0.33000001311302185,
+     -1.3250000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 17804
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.7860000133514404,
+     0.33000001311302185,
+     -1.3250000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 17804
+   }
+  ]
+ },
+ {
+  "id": "midship",
+  "name": "Cassette",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 328681
+   },
+   {
+    "name": "popup",
+    "at": [
+     0,
+     0.699999988079071,
+     1.590000033378601
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0.8203047484373349,
+    "triangles": 4762
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.7419999837875366,
+     0.30000001192092896,
+     1.2000000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.7419999837875366,
+     0.30000001192092896,
+     1.2000000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.800000011920929,
+     0,
+     0.7379999756813049
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 25447
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.800000011920929,
+     0,
+     0.7379999756813049
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 25447
+   },
+   {
+    "name": "needle_rpm",
+    "at": [
+     0.4000000059604645,
+     0.8069999814033508,
+     0.35839998722076416
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "needle_speed",
+    "at": [
+     0.28999999165534973,
+     0.8069999814033508,
+     0.35839998722076416
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.3449999988079071,
+     0.722000002861023,
+     0.03999999910593033
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 7950
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.7419999837875366,
+     0.30000001192092896,
+     1.2000000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 24216
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.7419999837875366,
+     0.30000001192092896,
+     1.2000000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 24216
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.7459999918937683,
+     0.30000001192092896,
+     -1.2000000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 24216
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.7459999918937683,
+     0.30000001192092896,
+     -1.2000000476837158
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 24216
+   }
+  ]
+ },
+ {
+  "id": "gt",
+  "name": "Blue Heron",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 297407
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.7440000176429749,
+     0.30799999833106995,
+     1.1799999475479126
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.7440000176429749,
+     0.30799999833106995,
+     1.1799999475479126
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.7940000295639038,
+     0,
+     0.7480000257492065
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 25884
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.7940000295639038,
+     0,
+     0.7480000257492065
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 25884
+   },
+   {
+    "name": "needle_rpm",
+    "at": [
+     0.4000000059604645,
+     0.7870000004768372,
+     0.3224000036716461
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "needle_speed",
+    "at": [
+     0.2800000011920929,
+     0.7870000004768372,
+     0.3224000036716461
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.3400000035762787,
+     0.7160000205039978,
+     0.019999999552965164
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 8732
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.7440000176429749,
+     0.30799999833106995,
+     1.1799999475479126
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 24924
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.7440000176429749,
+     0.30799999833106995,
+     1.1799999475479126
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 24924
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.7519999742507935,
+     0.30799999833106995,
+     -1.1799999475479126
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 24924
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.7519999742507935,
+     0.30799999833106995,
+     -1.1799999475479126
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 24924
+   }
+  ]
+ },
+ {
+  "id": "fins",
+  "name": "Jukebox",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 384659
+   },
+   {
+    "name": "softtop",
+    "at": [
+     0,
+     0.9094805717468262,
+     -0.9649999737739563
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 1,
+    "triangles": 5188
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.7519999742507935,
+     0.3400000035762787,
+     1.2949999570846558
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.7519999742507935,
+     0.3400000035762787,
+     1.2949999570846558
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.8420000076293945,
+     0,
+     0.6019999980926514
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 21771
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.8420000076293945,
+     0,
+     0.6019999980926514
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 21771
+   },
+   {
+    "name": "needle_rpm",
+    "at": [
+     0.5130000114440918,
+     0.843172550201416,
+     0.39154160022735596
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "needle_speed",
+    "at": [
+     0.35499998927116394,
+     0.8190000057220459,
+     0.3653999865055084
+    ],
+    "body": true,
+    "glass": false,
+    "from": -1.3962634015954636,
+    "to": 1.3962634015954636,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.35499998927116394,
+     0.8119999766349792,
+     0.06499999761581421
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 9264
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.7519999742507935,
+     0.3400000035762787,
+     1.2949999570846558
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 20008
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.7519999742507935,
+     0.3400000035762787,
+     1.2949999570846558
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 20008
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.7519999742507935,
+     0.3400000035762787,
+     -1.2949999570846558
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 20008
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.7519999742507935,
+     0.3400000035762787,
+     -1.2949999570846558
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 20008
+   }
+  ]
+ },
+ {
+  "id": "shark",
+  "name": "Undertow",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 322631
+   },
+   {
+    "name": "popup",
+    "at": [
+     0,
+     0.699999988079071,
+     1.6399999856948853
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0.767944870877505,
+    "triangles": 8852
+   },
+   {
+    "name": "softtop",
+    "at": [
+     0,
+     0.8777639865875244,
+     -1.149999976158142
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 1,
+    "triangles": 5188
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.7519999742507935,
+     0.34200000762939453,
+     1.2450000047683716
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.7519999742507935,
+     0.34200000762939453,
+     1.2450000047683716
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.7820000052452087,
+     0,
+     0.46000000834465027
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 20058
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.7820000052452087,
+     0,
+     0.46000000834465027
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 20058
+   },
+   {
+    "name": "needle_rpm",
+    "at": [
+     0.2529999911785126,
+     0.7950000166893005,
+     0.25540000200271606
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "needle_speed",
+    "at": [
+     0.43700000643730164,
+     0.7950000166893005,
+     0.25540000200271606
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.3449999988079071,
+     0.7379999756813049,
+     -0.054999999701976776
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 5824
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.7519999742507935,
+     0.34200000762939453,
+     1.2450000047683716
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18280
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.7519999742507935,
+     0.34200000762939453,
+     1.2450000047683716
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18280
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.7639999985694885,
+     0.34200000762939453,
+     -1.2450000047683716
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18280
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.7639999985694885,
+     0.34200000762939453,
+     -1.2450000047683716
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 18280
+   }
+  ]
+ },
+ {
+  "id": "burgundy",
+  "name": "Velvet",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 475877
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.7919999957084656,
+     0.33500000834465027,
+     1.399999976158142
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.7919999957084656,
+     0.33500000834465027,
+     1.399999976158142
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.8600000143051147,
+     0,
+     0.7139999866485596
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 37612
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.8600000143051147,
+     0,
+     0.7139999866485596
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 37612
+   },
+   {
+    "name": "needle_rpm",
+    "at": [
+     0.335999995470047,
+     0.8989999890327454,
+     0.2754000127315521
+    ],
+    "body": true,
+    "glass": false,
+    "from": -1.9547687622336491,
+    "to": 1.9547687622336491,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "needle_speed",
+    "at": [
+     0.4440000057220459,
+     0.8989999890327454,
+     0.2754000127315521
+    ],
+    "body": true,
+    "glass": false,
+    "from": -1.9547687622336491,
+    "to": 1.9547687622336491,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.38999998569488525,
+     0.8519999980926514,
+     -0.02500000037252903
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 8254
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.7919999957084656,
+     0.33500000834465027,
+     1.399999976158142
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 25994
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.7919999957084656,
+     0.33500000834465027,
+     1.399999976158142
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 25994
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.7960000038146973,
+     0.33500000834465027,
+     -1.399999976158142
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 25994
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.7960000038146973,
+     0.33500000834465027,
+     -1.399999976158142
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 25994
+   }
+  ]
+ },
+ {
+  "id": "fastback",
+  "name": "Goldfinch",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 432350
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.8019999861717224,
+     0.34299999475479126,
+     1.3600000143051147
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.8019999861717224,
+     0.34299999475479126,
+     1.3600000143051147
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.8619999885559082,
+     0,
+     0.7440000176429749
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 26784
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.8619999885559082,
+     0,
+     0.7440000176429749
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 26784
+   },
+   {
+    "name": "needle_rpm",
+    "at": [
+     0.47049999237060547,
+     0.9150000214576721,
+     0.35839998722076416
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "needle_speed",
+    "at": [
+     0.27950000762939453,
+     0.9150000214576721,
+     0.35839998722076416
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234021442552742,
+    "to": 2.234021442552742,
+    "amount": 0,
+    "triangles": 144
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.375,
+     0.8420000076293945,
+     0.04800000041723251
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 16830
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.8019999861717224,
+     0.34299999475479126,
+     1.3600000143051147
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 20148
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.8019999861717224,
+     0.34299999475479126,
+     1.3600000143051147
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 20148
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.8080000281333923,
+     0.34299999475479126,
+     -1.3600000143051147
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 20148
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.8080000281333923,
+     0.34299999475479126,
+     -1.3600000143051147
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 20148
+   }
+  ]
+ },
+ {
+  "id": "hatch",
+  "name": "Peppermint",
+  "parts": [
+   {
+    "name": "body",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": true,
+    "glass": true,
+    "triangles": 558370
+   },
+   {
+    "name": "caliper_FL",
+    "at": [
+     0.7519999742507935,
+     0.3160000145435333,
+     1.3350000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "caliper_FR",
+    "at": [
+     -0.7519999742507935,
+     0.3160000145435333,
+     1.3350000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 104
+   },
+   {
+    "name": "door_L",
+    "at": [
+     0.8320000171661377,
+     0,
+     0.8295000195503235
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 30458
+   },
+   {
+    "name": "door_R",
+    "at": [
+     -0.8320000171661377,
+     0,
+     0.8295000195503235
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 30458
+   },
+   {
+    "name": "gate_L",
+    "at": [
+     0.6840000152587891,
+     0.800000011920929,
+     -1.7914999723434448
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 36078
+   },
+   {
+    "name": "gate_R",
+    "at": [
+     -0.6840000152587891,
+     0.800000011920929,
+     -1.7914999723434448
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 35256
+   },
+   {
+    "name": "hind_L",
+    "at": [
+     0.8349999785423279,
+     0,
+     -0.38449999690055847
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 19100
+   },
+   {
+    "name": "hind_R",
+    "at": [
+     -0.8349999785423279,
+     0,
+     -0.38449999690055847
+    ],
+    "body": true,
+    "glass": true,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 19100
+   },
+   {
+    "name": "steering",
+    "at": [
+     0.35499998927116394,
+     0.8870000243186951,
+     0.1574999988079071
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 17088
+   },
+   {
+    "name": "wheel_FL",
+    "at": [
+     0.7519999742507935,
+     0.3160000145435333,
+     1.3350000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 28264
+   },
+   {
+    "name": "wheel_FR",
+    "at": [
+     -0.7519999742507935,
+     0.3160000145435333,
+     1.3350000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 28264
+   },
+   {
+    "name": "wheel_RL",
+    "at": [
+     0.7540000081062317,
+     0.3160000145435333,
+     -1.3350000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 28264
+   },
+   {
+    "name": "wheel_RR",
+    "at": [
+     -0.7540000081062317,
+     0.3160000145435333,
+     -1.3350000381469727
+    ],
+    "body": true,
+    "glass": false,
+    "from": -2.234,
+    "to": 2.234,
+    "amount": 0,
+    "triangles": 28264
+   }
+  ]
+ }
+]

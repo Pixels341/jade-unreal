@@ -1,0 +1,10 @@
+# the parking lot from above
+wait 1
+goto -1500 1500 100 0
+orbit 0 -88 5200 0 70
+wait 2
+shot lot-1
+goto -1500 -1500 100 0
+wait 1.5
+shot lot-2
+quit

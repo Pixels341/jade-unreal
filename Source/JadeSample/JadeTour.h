@@ -32,7 +32,7 @@ private:
 	float Wait = 0.f;
 	double Since = 0.;
 	int32 Frames = 0;
-	float Worst = 0.f;
+	float Worst = 0.f, Patience = 0.f;
 
 	void Do(const TArray<FString>& Words, const FString& Line);
 	void Key(const FString& Name, bool bDown) const;

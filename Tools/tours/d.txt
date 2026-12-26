@@ -1,0 +1,90 @@
+# d: chosen in the pause menu, then seen from all sides, moving, aiming, through their own eyes and in the car
+wait 2
+press Escape
+release Escape
+wait 0.5
+shot d-01-menu
+press Two
+release Two
+wait 0.5
+press Escape
+release Escape
+wait 3
+orbit 180 -4 260 10 45
+wait 2
+shot d-02-front
+orbit 180 0 70 62 40
+wait 1.5
+shot d-03-face
+orbit 90 0 80 60 40
+wait 1.5
+shot d-04-side
+orbit 0 -4 230 20 45
+wait 1.5
+shot d-05-back
+orbit 150 5 110 30 45
+wait 1.5
+shot d-06-hands
+orbit
+press RightMouseButton
+wait 1.5
+shot d-07-aim
+orbit 140 -4 220 20 45
+wait 1.5
+shot d-08-aim-front
+orbit
+release RightMouseButton
+wait 0.5
+press W
+wait 1
+orbit -90 -4 300 0 45
+wait 1.2
+shot d-09-walk
+press LeftShift
+wait 1.5
+where
+shot d-10-sprint
+orbit 150 -4 300 0 45
+wait 1.2
+shot d-11-sprint-front
+release LeftShift
+release W
+orbit
+wait 0.6
+press C
+release C
+wait 1
+orbit 140 -4 260 0 45
+wait 1.2
+shot d-12-crouch
+press C
+release C
+orbit
+wait 0.6
+press V
+release V
+wait 0.3
+press V
+release V
+wait 1.5
+shot d-13-eyes
+press V
+release V
+goto -1700 330 100 0
+wait 0.6
+press F
+release F
+wait 2
+orbit 60 -6 330 60 45
+wait 1.5
+shot d-14-seat
+orbit
+wait 0.5
+press V
+release V
+wait 0.3
+press V
+release V
+wait 1.5
+shot d-15-wheel
+quit

@@ -1,0 +1,77 @@
+# joins the game of two-host.txt
+# two games at once: keep both light
+exec t.MaxFPS 30
+exec r.ScreenPercentage 50
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+exec sg.ReflectionQuality 1
+wait 9
+press Escape
+release Escape
+wait 0.6
+press Two
+release Two
+wait 0.4
+press J
+release J
+wait 0.4
+press Four
+release Four
+wait 0.2
+press Eight
+release Eight
+wait 0.2
+shot two-g1-code
+press Two
+release Two
+wait 0.2
+press Six
+release Six
+wait 0.2
+press Escape
+release Escape
+meet
+# stands five metres in front of the host
+goto -1450 560 100 180
+look 180 -4
+wait 3
+other
+shot two-g2-seen
+wait 2
+# into the car that stands there, as its driver
+goto -1550 430 100 0
+wait 1
+press F
+release F
+wait 9
+other
+shot two-g3-both
+press W
+wait 2.5
+press D
+wait .5
+release D
+shot two-g4-drive
+release W
+press S
+wait 1.5
+release S
+press SpaceBar
+wait 4
+release SpaceBar
+other
+press F
+release F
+wait 2
+other
+goto -1450 960 100 180
+look 180 -4
+wait 9
+other
+shot two-g5-down
+wait 5
+other
+shot two-g6-again
+wait 6
+other
+quit

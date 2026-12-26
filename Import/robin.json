@@ -1,0 +1,670 @@
+{
+ "name": "Robin",
+ "looks": {
+  "robin_Robin_body": {
+   "type": "skin",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 1,
+   "alpha": 1,
+   "map": "robin_0",
+   "mix": "robin_1_mr",
+   "normal": "robin_2_n",
+   "normalScale": 1,
+   "two": true,
+   "painted": true
+  },
+  "robin_Robin_skin": {
+   "type": "skin",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 1,
+   "alpha": 1,
+   "map": "robin_0",
+   "mix": "robin_1_mr",
+   "normal": "robin_2_n",
+   "normalScale": 0,
+   "two": true,
+   "painted": true
+  },
+  "robin_Robin_face": {
+   "type": "skin",
+   "face": true,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 0,
+   "alpha": 1,
+   "map": "robin_3",
+   "mix": "robin_4_mr",
+   "normal": "robin_5_n",
+   "normalScale": 1,
+   "two": false,
+   "painted": true
+  },
+  "robin_Robin_nails": {
+   "type": "model",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.26,
+   "metal": 0,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true
+  },
+  "robin_Robin_lid_edge": {
+   "type": "model",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.22,
+   "metal": 0,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true
+  },
+  "robin_Robin_lid_shade": {
+   "type": "model",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 0,
+   "alpha": 0.1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "robin_Robin_lashes": {
+   "type": "model",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.55,
+   "metal": 0,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true
+  },
+  "robin_Robin_eye": {
+   "type": "model",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.55,
+   "metal": 0,
+   "alpha": 1,
+   "map": "robin_6",
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": false,
+   "painted": false
+  },
+  "robin_Robin_cornea": {
+   "type": "model",
+   "face": false,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "rough": 0.04,
+   "metal": 0,
+   "alpha": 0.1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": false,
+   "painted": false
+  },
+  "robin_Robin_face_hair": {
+   "type": "hair",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.72,
+   "metal": 0,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true
+  },
+  "robin_Glasses_frame": {
+   "type": "model",
+   "face": false,
+   "color": [
+    0.6,
+    0.5,
+    0.42
+   ],
+   "rough": 0.24,
+   "metal": 1,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": false,
+   "painted": false
+  },
+  "robin_Robin_below_the_hair": {
+   "type": "hair",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.86,
+   "metal": 0,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true
+  },
+  "robin_Glasses_lens": {
+   "type": "model",
+   "face": false,
+   "color": [
+    0,
+    0,
+    0
+   ],
+   "rough": 0.02,
+   "metal": 0,
+   "alpha": 0.1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": false,
+   "painted": false
+  },
+  "robin_Robin_hair_strands": {
+   "type": "hair",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.46,
+   "metal": 0,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": false,
+   "painted": true
+  },
+  "robin_Robin_hair_under_layer": {
+   "type": "hair",
+   "face": false,
+   "color": [
+    0.52,
+    0.52,
+    0.53
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "alpha": 1,
+   "map": "robin_0",
+   "mix": null,
+   "normal": "robin_2_n",
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "robin_Robin_skin_under_the_chin": {
+   "type": "skin",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 1,
+   "metal": 1,
+   "alpha": 1,
+   "map": "robin_0",
+   "mix": "robin_1_mr",
+   "normal": "robin_2_n",
+   "normalScale": 0,
+   "two": true,
+   "painted": false
+  },
+  "robin_Robin_mouth_inside": {
+   "type": "model",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "metal": 0,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true
+  },
+  "robin_Robin_teeth_and_tongue": {
+   "type": "model",
+   "face": false,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.34,
+   "metal": 0,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true
+  }
+ },
+ "pictures": {
+  "robin_0": {
+   "flat": false,
+   "green": false,
+   "file": "robin_0.jpg"
+  },
+  "robin_1_mr": {
+   "flat": true,
+   "green": false,
+   "file": "robin_1_mr.jpg"
+  },
+  "robin_2_n": {
+   "flat": true,
+   "green": true,
+   "file": "robin_2_n.jpg"
+  },
+  "robin_3": {
+   "flat": false,
+   "green": false,
+   "file": "robin_3.jpg"
+  },
+  "robin_4_mr": {
+   "flat": true,
+   "green": false,
+   "file": "robin_4_mr.jpg"
+  },
+  "robin_5_n": {
+   "flat": true,
+   "green": true,
+   "file": "robin_5_n.jpg"
+  },
+  "robin_6": {
+   "flat": false,
+   "green": false,
+   "file": "robin_6.jpg"
+  }
+ },
+ "clips": {
+  "idle": {
+   "seconds": 3,
+   "loop": true
+  },
+  "walk": {
+   "seconds": 1.0691,
+   "loop": true,
+   "metres": 1.1123,
+   "speed": 1.04
+  },
+  "sprint": {
+   "seconds": 0.5743,
+   "loop": true,
+   "metres": 2.9199,
+   "speed": 5.085
+  },
+  "crouch": {
+   "seconds": 1.7,
+   "loop": true
+  },
+  "crouchwalk": {
+   "seconds": 1.4448,
+   "loop": true,
+   "metres": 0.8898,
+   "speed": 0.616
+  },
+  "jump": {
+   "seconds": 1.3667,
+   "up": 0.15,
+   "down": 0.75,
+   "high": 0.474
+  },
+  "leap": {
+   "seconds": 1.3667,
+   "up": 0.15,
+   "down": 0.733,
+   "high": 0.464
+  },
+  "rifle_idle": {
+   "seconds": 2.7,
+   "loop": true
+  },
+  "rifle_walk": {
+   "seconds": 1.0702,
+   "loop": true,
+   "metres": 1.1123,
+   "speed": 1.039
+  },
+  "rifle_sprint": {
+   "seconds": 0.5755,
+   "loop": true,
+   "metres": 2.9131,
+   "speed": 5.062
+  },
+  "rifle_aim": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "rifle_back": {
+   "seconds": 1.0701,
+   "loop": true,
+   "metres": 0.8382,
+   "speed": 0.783
+  },
+  "rifle_left": {
+   "seconds": 1.0638,
+   "loop": true,
+   "metres": 0.529,
+   "speed": 0.497
+  },
+  "rifle_right": {
+   "seconds": 1.0636,
+   "loop": true,
+   "metres": 0.5284,
+   "speed": 0.497
+  },
+  "rifle_crouch": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "rifle_crouchwalk": {
+   "seconds": 1.4462,
+   "loop": true,
+   "metres": 0.8898,
+   "speed": 0.615
+  },
+  "eyes_idle": {
+   "seconds": 2.7,
+   "loop": true
+  },
+  "eyes_walk": {
+   "seconds": 1.0702,
+   "loop": true,
+   "metres": 1.1123,
+   "speed": 1.039
+  },
+  "eyes_sprint": {
+   "seconds": 0.5755,
+   "loop": true,
+   "metres": 2.9131,
+   "speed": 5.062
+  },
+  "eyes_aim": {
+   "seconds": 0.9,
+   "loop": true
+  },
+  "jog_back": {
+   "seconds": 0.8458,
+   "loop": true,
+   "metres": 1.2482,
+   "speed": 1.476
+  },
+  "jog_left": {
+   "seconds": 0.6878,
+   "loop": true,
+   "metres": 1.0761,
+   "speed": 1.565
+  },
+  "jog_right": {
+   "seconds": 0.6878,
+   "loop": true,
+   "metres": 1.0705,
+   "speed": 1.556
+  },
+  "sit": {
+   "seconds": 1,
+   "from": -0.56,
+   "to": 0.434
+  }
+ },
+ "bones": [
+  "Root",
+  "Hips",
+  "Spine",
+  "Spine1",
+  "Spine2",
+  "Neck",
+  "Head",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase",
+  "LeftHandThumb1",
+  "LeftHandThumb2",
+  "LeftHandThumb3",
+  "LeftHandIndex1",
+  "LeftHandIndex2",
+  "LeftHandIndex3",
+  "LeftHandMiddle1",
+  "LeftHandMiddle2",
+  "LeftHandMiddle3",
+  "LeftHandRing1",
+  "LeftHandRing2",
+  "LeftHandRing3",
+  "LeftHandLittle1",
+  "LeftHandLittle2",
+  "LeftHandLittle3",
+  "RightHandThumb1",
+  "RightHandThumb2",
+  "RightHandThumb3",
+  "RightHandIndex1",
+  "RightHandIndex2",
+  "RightHandIndex3",
+  "RightHandMiddle1",
+  "RightHandMiddle2",
+  "RightHandMiddle3",
+  "RightHandRing1",
+  "RightHandRing2",
+  "RightHandRing3",
+  "RightHandLittle1",
+  "RightHandLittle2",
+  "RightHandLittle3",
+  "Hair_1_A",
+  "Hair_1_B",
+  "Hair_1_C",
+  "Hair_1_D",
+  "Hair_1_E",
+  "Hair_2_A",
+  "Hair_2_B",
+  "Hair_2_C",
+  "Hair_2_D",
+  "Hair_2_E",
+  "Hair_3_A",
+  "Hair_3_B",
+  "Hair_3_C",
+  "Hair_3_D",
+  "Hair_3_E",
+  "Hair_4_A",
+  "Hair_4_B",
+  "Hair_4_C",
+  "Hair_4_D",
+  "Hair_4_E",
+  "Hair_5_A",
+  "Hair_5_B",
+  "Hair_5_C",
+  "Hair_5_D",
+  "Hair_5_E",
+  "Hair_6_A",
+  "Hair_6_B",
+  "Hair_6_C",
+  "Hair_6_D",
+  "Hair_6_E",
+  "Hair_7_A",
+  "Hair_7_B",
+  "Hair_7_C",
+  "Hair_7_D",
+  "Hair_7_E",
+  "Hair_8_A",
+  "Hair_8_B",
+  "Hair_8_C",
+  "Hair_8_D",
+  "Hair_8_E",
+  "Hair_9_A",
+  "Hair_9_B",
+  "Hair_9_C",
+  "Hair_9_D",
+  "Hair_9_E",
+  "Hair_10_A",
+  "Hair_10_B",
+  "Hair_10_C",
+  "Hair_10_D",
+  "Hair_10_E",
+  "Hair_11_A",
+  "Hair_11_B",
+  "Hair_11_C",
+  "Hair_11_D",
+  "Hair_11_E",
+  "Hair_12_A",
+  "Hair_12_B",
+  "Hair_12_C",
+  "Hair_12_D",
+  "Hair_12_E",
+  "Hair_13_A",
+  "Hair_13_B",
+  "Hair_13_C",
+  "Hair_13_D",
+  "Hair_13_E",
+  "Hair_14_A",
+  "Hair_14_B",
+  "Hair_14_C",
+  "Hair_14_D",
+  "Hair_14_E",
+  "Hair_back_1_A",
+  "Hair_back_1_B",
+  "Hair_back_1_C",
+  "Hair_back_2_A",
+  "Hair_back_2_B",
+  "Hair_back_2_C",
+  "Hair_back_3_A",
+  "Hair_back_3_B",
+  "Hair_back_3_C",
+  "Hair_back_4_A",
+  "Hair_back_4_B",
+  "Hair_back_4_C",
+  "Hair_back_5_A",
+  "Hair_back_5_B",
+  "Hair_back_5_C",
+  "Hair_back_6_A",
+  "Hair_back_6_B",
+  "Hair_back_6_C",
+  "LeftEye",
+  "RightEye",
+  "Arm_Left_shoulder_half",
+  "Arm_Left_upper_swing",
+  "Arm_Left_upper_twist_1",
+  "Arm_Left_upper_twist_2",
+  "Arm_Left_elbow_half",
+  "Arm_Left_fore_swing",
+  "Arm_Left_fore_twist_1",
+  "Arm_Left_fore_twist_2",
+  "Arm_Left_fore_twist_3",
+  "Arm_Left_wrist_half",
+  "Leg_Left_hip_half",
+  "Leg_Left_knee_half",
+  "Arm_Right_shoulder_half",
+  "Arm_Right_upper_swing",
+  "Arm_Right_upper_twist_1",
+  "Arm_Right_upper_twist_2",
+  "Arm_Right_elbow_half",
+  "Arm_Right_fore_swing",
+  "Arm_Right_fore_twist_1",
+  "Arm_Right_fore_twist_2",
+  "Arm_Right_fore_twist_3",
+  "Arm_Right_wrist_half",
+  "Leg_Right_hip_half",
+  "Leg_Right_knee_half",
+  "Soft_Left",
+  "Soft_Right",
+  "Rifle",
+  "Eyes"
+ ]
+}

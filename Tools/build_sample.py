@@ -236,12 +236,16 @@ def masters():
     # her one picture holds skin and clothes: only what has the colour of skin lets light through
     s = Sheet('M_Body', shading_model=U.MaterialShadingModel.MSM_SUBSURFACE_PROFILE, two_sided=True)
     c, m, v, p = base(s)
-    s.out(s.code(PAINTED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''))), '', 'BASE_COLOR')
+    whole = s.scalar('Skin', 0.0)
+    skin = s.code('float3 a = Map.rgb; return max(Skin, saturate((a.r - a.b) * 3.2 - 0.25) * saturate(a.r * 4.0 - 0.5));', dict(Map=(m, 'RGB'), Skin=(whole, '')), 1)
+    plain = s.code(PAINTED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, '')))
+    # light skin is painted nearly white; the sun here is bright enough to bleach it, so it gets back its depth
+    s.out(s.code('return lerp(C, pow(max(C, 0.0), 1.0 + Depth), Skin);', dict(C=(plain, ''), Skin=(skin, ''), Depth=(s.scalar('Depth', 0.0), ''))), '', 'BASE_COLOR')
     mix = s.picture('Mix', WHITE, flat=True)
     s.out(s.code('return clamp(M.g, 0.28, 1.0);', dict(M=(mix, 'RGB')), 1), '', 'ROUGHNESS')
-    s.out(s.code('return M.b * 0.6;', dict(M=(mix, 'RGB')), 1), '', 'METALLIC')
+    s.out(s.code('return M.b * 0.6 * Metal;', dict(M=(mix, 'RGB'), Metal=(s.scalar('Metal', 1.0), '')), 1), '', 'METALLIC')
     s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
-    s.out(s.code('float3 a = Map.rgb; return 0.8 * saturate((a.r - a.b) * 3.2 - 0.25) * saturate(a.r * 4.0 - 0.5);', dict(Map=(m, 'RGB')), 1), '', 'OPACITY')
+    s.out(s.code('return 0.8 * Skin;', dict(Skin=(skin, '')), 1), '', 'OPACITY')
     S['body'] = s.finish('SKELETAL_MESH', 'MORPH_TARGETS')
 
     s = Sheet('M_Glow', shading_model=U.MaterialShadingModel.MSM_UNLIT)
@@ -342,7 +346,7 @@ def surfaces(looks, S, pics, pre):
             if kind in ('surface', 'paint', 'leaf', 'skin', 'body') and l.get('normal'): picture('Relief', l['normal']); scalar('ReliefStrength', l.get('normalScale', 1))
             if kind == 'surface' and max(glow) > 0: vector('Glow', glow); scalar('GlowPower', 3.0); picture('GlowMap', l.get('glowMap'))
             if kind == 'paint': scalar('Coat', l.get('coat', 1)); scalar('CoatRoughness', l.get('coatRough', .04))
-            if kind == 'body': picture('Mix', l['mix'])
+            if kind == 'body': picture('Mix', l['mix']); scalar('Metal', l.get('metal', 1) if l.get('face') else 1); scalar('Skin', 1 if l.get('face') else 0); scalar('Depth', 0 if pre == 'Jade' else .5)
             if kind == 'leaf': picture('Cut', l.get('alphaMap')); scalar('Wind', 2.2 if name == 'k_blade' else 1.1)
             if kind == 'glass': scalar('Alpha', alpha if alpha < .99 else .92); scalar('MapAlpha', 1 if l.get('map') else 0)
         if l.get('two') and kind in ('surface', 'paint'):
@@ -401,7 +405,7 @@ def still(path, folder, name, mats, nanite=True, solid=True, leafy=False):
     target = folder + '/' + name
     if KEEP and eas.does_asset_exist(target):
         return eas.load_asset(target)
-    came = [a for a in model(path, '%s/_Work/%s' % (GAME, name)) if isinstance(a, unreal.StaticMesh)]
+    came = [a for a in model(path, '%s/_Work/%s' % (GAME, target[len(GAME) + 1:].replace('/', '_'))) if isinstance(a, unreal.StaticMesh)]
     if not came:
         note('nothing came out of ' + path)
         return None
@@ -427,30 +431,32 @@ def still(path, folder, name, mats, nanite=True, solid=True, leafy=False):
 
 
 # ---------------------------------------------------------------- the pieces
-def jade(S, pics):
-    j = read('jade.json')
-    mats = surfaces(j['looks'], S, pics, 'Jade')
-    if KEEP and eas.does_asset_exist(GAME + '/Character/Jade') and all(eas.does_asset_exist(GAME + '/Character/Moves/' + c) for c in j['clips']):
+def person(who, S, pics):
+    j = read(who + '.json')
+    name = j.get('name', 'Jade')
+    folder = GAME + '/Character/Moves' + ('' if who == 'jade' else '_' + name)
+    mats = surfaces(j['looks'], S, pics, name)
+    if KEEP and eas.does_asset_exist(GAME + '/Character/' + name) and all(eas.does_asset_exist(folder + '/' + c) for c in j['clips']):
         return
-    came = model(os.path.join(IMPORT, 'models/jade/Jade.glb'), GAME + '/_Work/Jade', True)
+    came = model(os.path.join(IMPORT, 'models', who, name + '.glb'), GAME + '/_Work/' + name, True)
     parts = [a for a in came if isinstance(a, unreal.SkeletalMesh)]
     if not parts:
-        note('Jade did not come out of her file')
+        note('%s did not come out of the file' % name)
         return
-    if len(parts) > 1: note('Jade came in %d parts: %s' % (len(parts), ', '.join(a.get_name() for a in parts)))
+    if len(parts) > 1: note('%s came in %d parts: %s' % (name, len(parts), ', '.join(a.get_name() for a in parts)))
     mesh = parts[0]
     for a in came:
         if isinstance(a, unreal.AnimSequence):
-            name = next((c for c in sorted(j['clips'], key=len, reverse=True) if a.get_name() == c or a.get_name().endswith('_' + c) or a.get_name().endswith(c)), None)
-            if name: eas.save_loaded_asset(move(a, GAME + '/Character/Moves/' + name), False)
+            clip = next((c for c in sorted(j['clips'], key=len, reverse=True) if a.get_name() == c or a.get_name().endswith('_' + c) or a.get_name().endswith(c)), None)
+            if clip: eas.save_loaded_asset(move(a, folder + '/' + clip), False)
             else: note('unknown movement ' + a.get_name())
     skeleton = mesh.get_editor_property('skeleton')
-    if skeleton: eas.save_loaded_asset(move(skeleton, GAME + '/Character/JadeBones'), False)
-    mesh = move(mesh, GAME + '/Character/Jade')
+    if skeleton: eas.save_loaded_asset(move(skeleton, GAME + '/Character/' + name + 'Bones'), False)
+    mesh = move(mesh, GAME + '/Character/' + name)
     dress(mesh, mats, True)
     eas.save_loaded_asset(mesh, False)
-    missing = [c for c in j['clips'] if not eas.does_asset_exist(GAME + '/Character/Moves/' + c)]
-    if missing: note('movements missing: ' + ', '.join(missing))
+    missing = [c for c in j['clips'] if not eas.does_asset_exist(folder + '/' + c)]
+    if missing: note('movements of %s missing: %s' % (name, ', '.join(missing)))
 
 
 def sounds():
@@ -460,8 +466,13 @@ def sounds():
     for n in names:
         s = eas.load_asset(GAME + '/Sound/' + n)
         if not s: note('sound missing: ' + n); continue
-        if n == 'Engine': put(s, looping=True)
+        if n.startswith('Engine'): put(s, looping=True)
         eas.save_loaded_asset(s, False)
+
+
+# where the cars stand: Dandelion beside the start, the others backed into the stalls (3 m each, x -43.4 to -38 m)
+CARS = {'muscle': (-1550, 300, 71.7)}
+for i, c in enumerate(('convertible', 'coupe', 'fastback', 'fins', 'gt', 'hatch', 'shark', 'burgundy', 'midship', 'roadster', 'sedan')): CARS[c] = (-4030, 1950 - 300 * i, 0)
 
 
 def level(land, meshes):
@@ -510,26 +521,32 @@ def level(land, meshes):
     look.set_editor_property('settings', s)
     # the start: beside the car, looking at the paint shop
     spawn(unreal.PlayerStart, 'Start', V(-1950, 500, 110), R(0, 0, 60))
-    spawn(ours('JadeCar'), 'Dandelion', V(-1550, 300, 75), R(0, 0, 90 - 18.3))
+    for c in read('cars.json'):
+        x, y, turn = CARS.get(c['id'], (None, 0, 0))
+        if x is None: continue
+        spawn(ours('JadeCar'), c['name'], V(x, y, 75), R(0, 0, turn)).set_editor_property('kind', c['id'])
     les.save_current_level()
 
 
 def run():
     land, models = read('land.json'), read('models.json')
-    j = read('jade.json')
+    people = [who for who in ('jade', 'd', 'pixels', 'robin') if os.path.exists(os.path.join(IMPORT, who + '.json'))]
     with unreal.ScopedSlowTask(5, 'Building the Jade sample') as slow:
         slow.make_dialog(False)
         slow.enter_progress_frame(1, 'Pictures')
         wanted = {n: (n + '.png', p['flat'], p['green']) for n, p in land['pictures'].items()}
-        for source in (models['pictures'], j['pictures']): wanted.update({n: (p['file'], 'relief' if p['flat'] and not n.endswith('_mr') else p['flat'], p['green']) for n, p in source.items()})
+        for source in [models['pictures']] + [read(who + '.json')['pictures'] for who in people]: wanted.update({n: (p['file'], 'relief' if p['flat'] and not n.endswith('_mr') else p['flat'], p['green']) for n, p in source.items()})
         pics = pictures(wanted)
         slow.enter_progress_frame(1, 'Surfaces')
         S = masters()
         slow.enter_progress_frame(1, 'Jade, car and rifle')
-        jade(S, pics)
+        for who in people: person(who, S, pics)
         mats = surfaces(models['looks'], S, pics, 'Models')
-        put_paint(mats)
-        for p in read('car.json')['parts']: still(os.path.join(IMPORT, 'models/car', p['name'] + '.glb'), GAME + '/Car', p['name'], mats, nanite=False, solid=False)
+        for c in read('cars.json'):
+            for p in c['parts']:
+                for half in ['body'] * p['body'] + ['glass'] * p['glass']:
+                    name = p['name'] + ('_glass' if half == 'glass' else '')
+                    still(os.path.join(IMPORT, 'models/car', c['id'], name + '.glb'), GAME + '/Car/' + c['id'], name, mats, nanite=half == 'body', solid=False)
         still(os.path.join(IMPORT, 'models/gun/Goshawk.glb'), GAME + '/Gun', 'Goshawk', mats, nanite=False, solid=False)
         sounds()
         slow.enter_progress_frame(1, 'Surroundings')
@@ -546,16 +563,6 @@ def run():
         level(land, meshes)
     if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
     eas.save_directory(GAME, False, True)
-
-
-def put_paint(mats):
-    """The colour the car leaves the works with."""
-    m = mats.get('car_paint')
-    if m:
-        mel.set_material_instance_vector_parameter_value(m, 'Color', unreal.LinearColor(.939, .565, .004, 1))
-        mel.update_material_instance(m)
-        eas.save_loaded_asset(m, False)
-    else: note('no paint on the car')
 
 
 def main():

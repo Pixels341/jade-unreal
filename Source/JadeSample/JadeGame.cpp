@@ -1,6 +1,8 @@
 #include "JadeGame.h"
 #include "JadeCar.h"
+#include "JadeCars.h"
 #include "JadeCharacter.h"
+#include "JadeLink.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Engine/Font.h"
@@ -8,6 +10,8 @@
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Misc/App.h"
+#include "PipelineStateCache.h"
 
 AJadeGame::AJadeGame()
 {
@@ -29,15 +33,106 @@ void AJadeHUD::BeginPlay()
 {
 	Super::BeginPlay();
 	if (PlayerOwner) { PlayerOwner->SetInputMode(FInputModeGameOnly()); PlayerOwner->SetShowMouseCursor(false); }
+	UGameplayStatics::SetGamePaused(this, true);
 }
 
 /** Esc stops the game and gives the mouse back. */
 void AJadeHUD::Pause(bool bOn)
 {
-	bPaused = bOn;
+	bPaused = bOn; bTyping = false; Typed.Reset();
 	UGameplayStatics::SetGamePaused(this, bOn);
 	PlayerOwner->SetShowMouseCursor(bOn);
 	if (bOn) PlayerOwner->SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false)); else PlayerOwner->SetInputMode(FInputModeGameOnly());
+}
+
+/** The world is drawn behind the curtain, so that everything it needs is asked for; the curtain goes up once nothing is left. */
+void AJadeHUD::Prepare(float W, float H, float K)
+{
+	const float Dt = FMath::Min(static_cast<float>(FApp::GetDeltaTime()), .25f);
+	const uint32 Left = PipelineStateCache::NumActivePrecacheRequests();
+	Most = FMath::Max(Most, Left);
+	Waited += Dt;
+	Calm = Left < 4 ? Calm + Dt : 0.f;
+	if ((Waited > 1.2f && Calm > .7f) || PlayerOwner->WasInputKeyJustPressed(EKeys::Enter))
+	{
+		bBusy = false;
+		UE_LOG(LogTemp, Display, TEXT("Ready after %.0f s, %u pieces at most"), Waited, Most);
+		UGameplayStatics::SetGamePaused(this, false);
+		return;
+	}
+	Bar = FMath::Max(Bar, Most > 0 ? 1.f - static_cast<float>(Left) / Most : 0.f);
+	DrawRect(FLinearColor(.012f, .012f, .018f, 1.f), 0.f, 0.f, W, H);
+	Say(TEXT("JADE"), W * .5f, H * .36f, 4.f * K, FLinearColor(1.f, .45f, .62f, 1.f), true);
+	if (Waited < 1.5f) return;
+	Say(TEXT("Getting the graphics ready for your computer"), W * .5f, H * .50f, 1.4f * K, FLinearColor::White, true);
+	const float Wide = 620.f * K, X = (W - Wide) * .5f, Y = H * .565f;
+	DrawRect(FLinearColor(1.f, 1.f, 1.f, .14f), X, Y, Wide, 8.f * K);
+	DrawRect(FLinearColor(1.f, .45f, .62f, 1.f), X, Y, Wide * FMath::Clamp(Bar, .01f, 1.f), 8.f * K);
+	Say(FString::Printf(TEXT("%u left"), Left), W * .5f, H * .59f, 1.1f * K, FLinearColor(1.f, 1.f, 1.f, .7f), true);
+	if (Waited > 8.f) Say(TEXT("This takes a few minutes the first time only.      Enter   Start anyway"), W * .5f, H * .66f, 1.1f * K, FLinearColor(1.f, 1.f, 1.f, .7f), true);
+}
+
+/** Playing with somebody else: one makes a game and tells the other the four digits. */
+void AJadeHUD::Two(float W, float H, float K)
+{
+	UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();
+	if (!Link) return;
+	const FLinearColor White(1.f, 1.f, 1.f, .95f), Soft(1.f, 1.f, 1.f, .72f), Pink(1.f, .45f, .62f, 1.f);
+	const float X = W * .5f;
+	const auto Hit = [this](const FKey& Key) { return PlayerOwner->WasInputKeyJustPressed(Key); };
+	Say(TEXT("Two players"), X, H * .485f, 1.2f * K, Soft, true);
+	if (Link->Phase() == UJadeLink::EPhase::Alone)
+	{
+		if (bTyping)
+		{
+			const FKey Upper[] = { EKeys::Zero, EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine }, Pad[] = { EKeys::NumPadZero, EKeys::NumPadOne, EKeys::NumPadTwo, EKeys::NumPadThree, EKeys::NumPadFour, EKeys::NumPadFive, EKeys::NumPadSix, EKeys::NumPadSeven, EKeys::NumPadEight, EKeys::NumPadNine };
+			for (int32 I = 0; I < 10; ++I) if (Typed.Len() < 4 && (Hit(Upper[I]) || Hit(Pad[I]))) Typed.AppendInt(I);
+			if (Hit(EKeys::BackSpace)) { if (Typed.IsEmpty()) bTyping = false; else Typed.LeftChopInline(1); }
+			FString Shown;
+			for (int32 I = 0; I < 4; ++I) Shown += (I < Typed.Len() ? Typed.Mid(I, 1) : FString(TEXT("_"))) + TEXT("  ");
+			Say(Shown.TrimEnd(), X, H * .525f, 2.6f * K, Pink, true);
+			Say(TEXT("Type the four digits of the other player"), X, H * .59f, 1.1f * K, Soft, true);
+			if (Typed.Len() == 4) { const FString Code = Typed; bTyping = false; Typed.Reset(); Link->Join(Code); }
+			return;
+		}
+		Say(TEXT("H   Start a game for two          J   Join with a code"), X, H * .535f, 1.4f * K, White, true);
+		if (!Link->Words().IsEmpty()) Say(Link->Words(), X, H * .59f, 1.1f * K, Pink, true);
+		if (Hit(EKeys::H)) Link->Host();
+		else if (Hit(EKeys::J)) bTyping = true;
+		return;
+	}
+	if (Link->Phase() == UJadeLink::EPhase::Waiting) Say(Link->Code(), X, H * .52f, 3.f * K, Pink, true);
+	Say(Link->Together() ? FString::Printf(TEXT("The other player is here      %d ms"), Link->Ping()) : Link->Phase() == UJadeLink::EPhase::Waiting ? FString(TEXT("Tell the other player these four digits. You can keep playing meanwhile.")) : Link->Words(), X, H * .59f, 1.1f * K, White, true);
+	Say(Link->Together() ? TEXT("O   Play alone again") : TEXT("O   Stop"), X, H * .63f, 1.1f * K, Soft, true);
+	if (Hit(EKeys::O)) Link->Leave();
+}
+
+/** What two players see of each other on the screen. */
+void AJadeHUD::Beside(const UJadeLink& Link, float W, float H, float K)
+{
+	const FLinearColor Pink(1.f, .45f, .62f, 1.f);
+	if (Link.Phase() == UJadeLink::EPhase::Waiting) { Say(FString::Printf(TEXT("Code   %s"), *Link.Code()), W * .5f, 40.f * K, 1.5f * K, Pink, true); return; }
+	if (!Link.Together())
+	{
+		if (Link.Words() != Heard) { Heard = Link.Words(); Fresh = 6.f; }
+		Fresh -= GetWorld()->GetDeltaSeconds();
+		if (Fresh > 0.f && !Heard.IsEmpty()) Say(Heard, W * .5f, 40.f * K, 1.3f * K, Pink, true);
+		return;
+	}
+	Heard = Link.Words();
+	if (const AJadeCharacter* Them = Link.Other())
+	{
+		const FVector P = Project(Them->GetMesh()->GetBoneLocation(TEXT("Head")) + FVector(0.f, 0.f, 34.f));
+		if (P.Z > 0.) Say(JadeMoves::Bodies[FMath::Max(Them->Person(), 0)].Name, P.X, P.Y - 34.f * K, 1.9f * K, FLinearColor(1.f, .45f, .62f, .95f), true);
+	}
+	const AJadeCharacter* Me = Cast<AJadeCharacter>(PlayerOwner->GetPawn());
+	if (!Me) return;
+	if (Me->Struck() > 0.f) DrawRect(FLinearColor(.7f, .02f, .02f, .28f * Me->Struck()), 0.f, 0.f, W, H);
+	if (Me->Lying()) Say(TEXT("You are down"), W * .5f, H * .42f, 2.4f * K, FLinearColor::White, true);
+	const float Wide = 260.f * K, X = W * .5f - Wide * .5f, Y = H - 60.f * K;
+	DrawRect(FLinearColor(0.f, 0.f, 0.f, .45f), X, Y, Wide, 10.f * K);
+	DrawRect(Me->Health() > 35.f ? FLinearColor(1.f, 1.f, 1.f, .9f) : FLinearColor(1.f, .15f, .12f, .95f), X, Y, Wide * Me->Health() / 100.f, 10.f * K);
+	if (Link.Score() > 0) Say(FString::Printf(TEXT("%d"), Link.Score()), W - 210.f * K, H - 140.f * K, 1.5f * K, Pink);
 }
 
 void AJadeHUD::DrawHUD()
@@ -46,17 +141,33 @@ void AJadeHUD::DrawHUD()
 	if (!Canvas || !PlayerOwner) return;
 	const float W = Canvas->ClipX, H = Canvas->ClipY, K = H / 1080.f;
 	const FLinearColor White(1.f, 1.f, 1.f, .95f), Soft(1.f, 1.f, 1.f, .72f);
+	if (bBusy) { Prepare(W, H, K); return; }
 	if (PlayerOwner->WasInputKeyJustPressed(EKeys::Escape) || PlayerOwner->WasInputKeyJustPressed(EKeys::Gamepad_Special_Right)) Pause(!bPaused);
+	const UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();
+	const bool bTwo = Link && Link->Together();
 	if (bPaused)
 	{
-		if (PlayerOwner->WasInputKeyJustPressed(EKeys::Q)) UKismetSystemLibrary::QuitGame(this, PlayerOwner, EQuitPreference::Quit, false);
+		if (UGameplayStatics::IsGamePaused(this) == bTwo) UGameplayStatics::SetGamePaused(this, !bTwo);
+		if (!bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::Q)) UKismetSystemLibrary::QuitGame(this, PlayerOwner, EQuitPreference::Quit, false);
 		DrawRect(FLinearColor(0.f, 0.f, 0.f, .55f), 0.f, 0.f, W, H);
-		Say(TEXT("Paused"), W * .5f, H * .36f, 3.f * K, White, true);
-		Say(TEXT("Esc   Keep playing"), W * .5f, H * .50f, 1.4f * K, White, true);
-		Say(TEXT("Q   Quit"), W * .5f, H * .55f, 1.4f * K, White, true);
+		Say(bTwo ? TEXT("Menu") : TEXT("Paused"), W * .5f, H * .27f, 3.f * K, White, true);
+		AJadeCharacter* Me = Cast<AJadeCharacter>(PlayerOwner->GetPawn());
+		if (const AJadeCar* In = Cast<AJadeCar>(PlayerOwner->GetPawn())) Me = In->Own();
+		const FKey Digits[] = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four };
+		constexpr int32 People = static_cast<int32>(UE_ARRAY_COUNT(JadeMoves::Bodies));
+		for (int32 I = 0; Me && I < FMath::Min(People, 4); ++I)
+		{
+			if (!bTyping && PlayerOwner->WasInputKeyJustPressed(Digits[I])) Me->Become(I);
+			const bool bOwn = Me->Person() == I;
+			Say(FString::Printf(TEXT("%d   %s"), I + 1, JadeMoves::Bodies[I].Name), W * .5f + (I - (FMath::Min(People, 4) - 1) * .5f) * 190.f * K, H * .39f, (bOwn ? 1.7f : 1.4f) * K, bOwn ? FLinearColor(1.f, .45f, .62f, 1.f) : Soft, true);
+		}
+		Two(W, H, K);
+		Say(TEXT("Esc   Keep playing"), W * .5f, H * .70f, 1.4f * K, White, true);
+		Say(TEXT("Q   Quit"), W * .5f, H * .75f, 1.4f * K, White, true);
 		return;
 	}
 	Told += GetWorld()->GetDeltaSeconds();
+	if (Link) Beside(*Link, W, H, K);
 
 	if (const AJadeCharacter* Jade = Cast<AJadeCharacter>(PlayerOwner->GetPawn()))
 	{
@@ -68,11 +179,16 @@ void AJadeHUD::DrawHUD()
 			DrawLine(X, Y - Gap - Long, X, Y - Gap, C, 1.6f * K); DrawLine(X, Y + Gap, X, Y + Gap + Long, C, 1.6f * K);
 			Say(Jade->Loading() ? TEXT("Reloading") : FString::Printf(TEXT("%d / 30"), Jade->RoundsLeft()), W - 210.f * K, H - 90.f * K, 1.5f * K, White);
 		}
-		if (Jade->Near()) Say(TEXT("F   Get in"), W * .5f, H * .70f, 1.3f * K, White, true);
+		if (const AJadeCar* By = Jade->Near())
+		{
+			Say(FString::Printf(TEXT("F   %s the %s"), By->Taken() ? TEXT("Ride along in") : TEXT("Get in"), By->Spec().Name), W * .5f, H * .70f, 1.3f * K, White, true);
+			const FString Else = By->Offers(Jade->GetActorLocation());
+			if (!Else.IsEmpty()) Say(TEXT("E   ") + Else, W * .5f, H * .735f, 1.3f * K, White, true);
+		}
 		const float Fade = FMath::Clamp(14.f - Told, 0.f, 1.f);
 		if (Fade > 0.f)
 		{
-			const TCHAR* Lines[] = { TEXT("W A S D   Walk      Shift   Sprint"), TEXT("Space   Jump      C   Crouch"), TEXT("Mouse   Look, shoot, aim      R   Reload      1   Rifle away"), TEXT("V   View      X   Other shoulder      F   Car      Esc   Pause, quit") };
+			const TCHAR* Lines[] = { TEXT("W A S D   Walk      Shift   Sprint"), TEXT("Space   Jump      C   Crouch"), TEXT("Mouse   Look, shoot, aim      R   Reload      1   Rifle away"), TEXT("V   View      X   Other shoulder      F   Car      Esc   Person, two players, quit") };
 			for (int32 I = 0; I < 4; ++I) Say(Lines[I], 40.f * K, H - (190.f - 38.f * I) * K, 1.05f * K, FLinearColor(1.f, 1.f, 1.f, .8f * Fade));
 		}
 	}
@@ -80,7 +196,9 @@ void AJadeHUD::DrawHUD()
 	{
 		Say(FString::Printf(TEXT("%d"), FMath::RoundToInt(Car->MilesPerHour())), W - 260.f * K, H - 150.f * K, 3.2f * K, White);
 		Say(FString::Printf(TEXT("mph      gear %d"), Car->Gear()), W - 258.f * K, H - 70.f * K, 1.f * K, Soft);
-		Say(TEXT("W S   Gas, brake      A D   Steer      Space   Handbrake      V   View      L   Lights      R   Back on its wheels      F   Get out"), 40.f * K, H - 60.f * K, .95f * K, Soft);
+		Say(Car->Spec().Name, W - 258.f * K, H - 190.f * K, 1.4f * K, FLinearColor(1.f, .45f, .62f, 1.f));
+		if (Car->Own() && Car->Who() != Car->Own()) { Say(TEXT("V   View      Mouse   Look      F   Get out"), 40.f * K, H - 60.f * K, .95f * K, Soft); return; }
+		Say(FString(TEXT("W S   Gas, brake      A D   Steer      Space   Handbrake      V   View      L   Lights      ")) + (Car->HasTop() ? TEXT("T   Top      ") : TEXT("")) + TEXT("R   Back on its wheels      F   Get out"), 40.f * K, H - 60.f * K, .95f * K, Soft);
 		if (Car->InShop()) Say(TEXT("Q   E   Paint color"), W * .5f, H * .70f, 1.3f * K, White, true);
 	}
 }

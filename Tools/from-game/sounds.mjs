@@ -1,5 +1,5 @@
 // node sounds.mjs : steps, the rattle of the gear, the shot and the engine, worked out from simple waves and noise as in the browser game.
-import { mkdirSync, writeFileSync } from 'node:fs'; import { join, resolve } from 'node:path';
+import { mkdirSync, writeFileSync } from 'node:fs'; import { join, resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
 const out = resolve(import.meta.dirname, '../../Import/sounds'), R = 48000; mkdirSync(out, { recursive: true }); let seed = 7; const rnd = () => ((seed = Math.imul(seed ^ (seed >>> 15), 0x2c1b3c6d) + 0x9e3779b9 | 0) >>> 0) / 2 ** 32;
 class Take {
   constructor(secs) { this.a = new Float32Array(Math.ceil(secs * R)); }
@@ -12,6 +12,7 @@ class Take {
 for (let i = 0; i < 4; i++) { const k = .92 + rnd() * .16; new Take(.22).tone('sine', 138 * k, 62, .050, .62).puff('lowpass', 640 * k, .8, .050, .80).puff('bandpass', 2150 * k, 1.1, .016, .42, .003).puff('highpass', 3400, .7, .050, .085, .036).save('Step' + i, .7); }
 new Take(.2).puff('bandpass', 2600, 2.4, .022, .26).tone('triangle', 1850, 1500, .020, .05, .006).puff('bandpass', 900, 1.1, .055, .20, .012).save('Gear', .5);
 new Take(1.1).puff('highpass', 1800, .7, .010, 1.0).puff('bandpass', 950, .6, .055, 1.5).puff('lowpass', 420, .8, .13, 1.7, .002).tone('sine', 165, 44, .10, 1.4).puff('lowpass', 900, .5, .42, .30, .03).puff('bandpass', 420, .5, .55, .22, .09).save('Shot');
-{ // one second of an eight-cylinder engine at 3,000 revolutions; it starts where it ends
-  const t = new Take(1), fire = 200; const beat = [1, .82, .96, .74, 1.05, .86, .92, .78]; for (let i = 0; i < R; i++) { const p = i / R, n = p * fire, c = Math.floor(n) % 8, x = n % 1; t.a[i] = beat[c] * (Math.exp(-5 * x) * Math.sin(2 * Math.PI * x * 1.5) + .35 * Math.exp(-9 * x) * Math.sin(2 * Math.PI * x * 4)) + .22 * Math.sin(2 * Math.PI * 50 * p) + .16 * Math.sin(2 * Math.PI * 100 * p + .6); } let y = 0; for (let round = 0; round < 2; round++) for (let i = 0; i < R; i++) { y += (t.a[i] - y) * .16; if (round) t.a[i] = y; } t.save('Engine', .6);
+{ // the engines: the browser game's own loops at 3,000 revolutions, one for each kind
+  const { engineLoop } = await import(pathToFileURL(resolve(import.meta.dirname, '../../../JadeWalk/src/drive/sound.js')).href);
+  for (const kind of ['v8', 'v6', 'i4', 'flat4', 'twincam', 'turbo4', 'rasp', 'v8old', 'v8big', 'v8soft']) { const t = new Take(.1); t.a = engineLoop(R, 3000, 2, rnd, kind); t.save('Engine_' + kind, .8); }
 }

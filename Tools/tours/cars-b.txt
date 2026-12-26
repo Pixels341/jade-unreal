@@ -1,0 +1,210 @@
+# the other five cars
+wait 2
+press One
+release One
+# shark
+goto -3770 150 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot shark-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot shark-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot shark-3-front
+orbit
+press V
+release V
+wait 1.4
+shot shark-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot shark-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+# burgundy
+goto -3770 -150 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot burgundy-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot burgundy-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot burgundy-3-front
+orbit
+press V
+release V
+wait 1.4
+shot burgundy-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot burgundy-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+# midship
+goto -3770 -450 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot midship-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot midship-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot midship-3-front
+orbit
+press V
+release V
+wait 1.4
+shot midship-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot midship-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+# roadster
+goto -3770 -750 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot roadster-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot roadster-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot roadster-3-front
+orbit
+press V
+release V
+wait 1.4
+shot roadster-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot roadster-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+# sedan
+goto -3770 -1050 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot sedan-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot sedan-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot sedan-3-front
+orbit
+press V
+release V
+wait 1.4
+shot sedan-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot sedan-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+quit

@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimInstanceProxy.h"
+#include "BoneIndices.h"
 #include "JadeAnim.generated.h"
 
 class UAnimSequence;
@@ -40,6 +41,13 @@ struct FJadeAnimProxy : public FAnimInstanceProxy
 	virtual bool Evaluate(FPoseContext& Output) override;
 
 	FJadePose Pose;
+
+private:
+	/** The bones of the hair on this body and how far each one swings. Looked up once per body. */
+	struct FStrand { FCompactPoseBoneIndex Bone; float Own, Share; };
+	TArray<FStrand> Strands;
+	int32 Serial = -1;
+	void Comb(const FBoneContainer& Bones);
 };
 
 UCLASS(Transient)

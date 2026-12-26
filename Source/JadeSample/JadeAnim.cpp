@@ -43,6 +43,21 @@ namespace
 	}
 }
 
+void FJadeAnimProxy::Comb(const FBoneContainer& Bones)
+{
+	Serial = Bones.GetSerialNumber();
+	Strands.Reset();
+	const TCHAR* Ends[] = { TEXT("A"), TEXT("B"), TEXT("C"), TEXT("D") };
+	const float Shares[] = { .55f, .75f, .45f, .35f };
+	for (const TCHAR* Kind : { TEXT("Hair"), TEXT("Hair_back") })
+		for (int32 N = 1; N <= 32; ++N)
+			for (int32 E = 0; E < 4; ++E)
+			{
+				const FCompactPoseBoneIndex Bone = Find(Bones, *FString::Printf(TEXT("%s_%d_%s"), Kind, N, Ends[E]));
+				if (Bone.GetInt() != INDEX_NONE) Strands.Add({ Bone, .80f + .40f * static_cast<float>(FMath::Frac(N * .618)), Shares[E] });
+			}
+}
+
 void FJadeAnimProxy::PreUpdate(UAnimInstance* InAnimInstance, float DeltaSeconds)
 {
 	FAnimInstanceProxy::PreUpdate(InAnimInstance, DeltaSeconds);
@@ -79,14 +94,10 @@ bool FJadeAnimProxy::Evaluate(FPoseContext& Output)
 	}
 
 	if (!Pose.bEyes && !Pose.Sway.IsNearlyZero(1e-4))
-		for (int32 N = 1; N <= 19; ++N)
-		{
-			const float Own = .80f + .40f * FMath::Frac(N * .618f);
-			const FVector Axis(Pose.Sway.Y, -Pose.Sway.X, 0.f);
-			const float Angle = Axis.Size() * Own;
-			const FQuat By(Axis.GetSafeNormal(), Angle);
-			Turn(Output.Pose, Find(Bones, *FString::Printf(TEXT("Hair_%d_A"), N)), FQuat::Slerp(FQuat::Identity, By, .55f));
-			Turn(Output.Pose, Find(Bones, *FString::Printf(TEXT("Hair_%d_B"), N)), FQuat::Slerp(FQuat::Identity, By, .75f));
-		}
+	{
+		if (Serial != Bones.GetSerialNumber()) Comb(Bones);
+		const FVector Axis(Pose.Sway.Y, -Pose.Sway.X, 0.f), Along = Axis.GetSafeNormal();
+		for (const FStrand& S : Strands) Turn(Output.Pose, S.Bone, FQuat(Along, Axis.Size() * S.Own * S.Share));
+	}
 	return true;
 }

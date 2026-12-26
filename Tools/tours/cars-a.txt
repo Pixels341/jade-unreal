@@ -1,0 +1,251 @@
+# six cars: from outside, getting in, lamps, inside, driving
+wait 2
+press One
+release One
+# convertible
+goto -3770 1950 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot convertible-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot convertible-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot convertible-3-front
+orbit
+press V
+release V
+wait 1.4
+shot convertible-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot convertible-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+# coupe
+goto -3770 1650 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot coupe-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot coupe-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot coupe-3-front
+orbit
+press V
+release V
+wait 1.4
+shot coupe-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot coupe-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+# fastback
+goto -3770 1350 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot fastback-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot fastback-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot fastback-3-front
+orbit
+press V
+release V
+wait 1.4
+shot fastback-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot fastback-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+# fins
+goto -3770 1050 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot fins-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot fins-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot fins-3-front
+orbit
+press V
+release V
+wait 1.4
+shot fins-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot fins-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+# gt
+goto -3770 750 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot gt-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot gt-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot gt-3-front
+orbit
+press V
+release V
+wait 1.4
+shot gt-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot gt-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+# hatch
+goto -3770 450 100 180
+wait 0.8
+orbit 150 -10 620 40 45
+wait 1.2
+shot hatch-1-out
+orbit
+press F
+release F
+wait 0.35
+orbit 120 -14 420 40 50
+shot hatch-2-in
+wait 1.2
+orbit 38 -9 640 20 42
+press L
+release L
+wait 1.4
+shot hatch-3-front
+orbit
+press V
+release V
+wait 1.4
+shot hatch-4-inside
+press V
+release V
+press W
+wait 1.6
+where
+orbit -150 -9 640 20 42
+press S
+release W
+wait 1.1
+release S
+shot hatch-5-back
+orbit
+press SpaceBar
+wait 1.2
+release SpaceBar
+press F
+release F
+wait 0.8
+quit

@@ -1,9 +1,14 @@
 #include "JadeTour.h"
+#include "JadeGame.h"
+#include "JadeCar.h"
+#include "JadeCharacter.h"
+#include "JadeLink.h"
 #include "Camera/CameraTypes.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/PlatformTime.h"
@@ -35,12 +40,8 @@ bool FJadeOrbit::Apply(const AActor& Who, FMinimalViewInfo& Out)
 
 bool UJadeTour::ShouldCreateSubsystem(UObject* Outer) const
 {
-#if UE_BUILD_SHIPPING
-	return false;
-#else
 	const UWorld* World = Cast<UWorld>(Outer);
 	return World && World->IsGameWorld() && FCString::Strifind(FCommandLine::Get(), TEXT("-JadeTour=")) && Super::ShouldCreateSubsystem(Outer);
-#endif
 }
 
 void UJadeTour::Initialize(FSubsystemCollectionBase& Collection)
@@ -82,6 +83,21 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 		for (const USkeletalMeshComponent* B : Bodies) { UE_LOG(LogTemp, Display, TEXT("Tour: %s stands at %s, seen as %s with half size %s, own %s"), *B->GetName(), *B->GetComponentLocation().ToCompactString(), *B->Bounds.Origin.ToCompactString(), *B->Bounds.BoxExtent.ToCompactString(), B->GetSkeletalMeshAsset() ? *B->GetSkeletalMeshAsset()->GetBounds().ToString() : TEXT("none")); }
 	}
 	else if (Verb == TEXT("pace")) { if (Frames > 0) { UE_LOG(LogTemp, Display, TEXT("Tour: %s %.1f frames a second, slowest frame %.1f ms"), W.IsValidIndex(1) ? *W[1] : TEXT(""), Frames / FMath::Max(.001, FPlatformTime::Seconds() - Since), Worst); } Since = FPlatformTime::Seconds(); Frames = 0; Worst = 0.f; }
+	else if (Verb == TEXT("meet"))                                 // goes on once the other player is there, or after a minute
+	{
+		const UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();
+		if (Link && !Link->Together() && Patience < 60.f) { Patience += .25f; --At; Wait = .25f; return; }
+		UE_LOG(LogTemp, Display, TEXT("Tour: %s"), Link && Link->Together() ? TEXT("together") : TEXT("nobody came"));
+		Patience = 0.f;
+	}
+	else if (Verb == TEXT("other"))
+	{
+		const UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();
+		const AJadeCharacter* They = Link ? Link->Other() : nullptr;
+		const AJadeCharacter* I = Link ? Link->Own() : nullptr;
+		UE_LOG(LogTemp, Display, TEXT("Tour: other %s at %s, person %d, %d ms; own at %s, health %.0f, points %d, %s"), They ? TEXT("is") : TEXT("is not"), They ? *They->GetActorLocation().ToCompactString() : TEXT("-"), They ? They->Person() : -1, Link ? Link->Ping() : 0, I ? *I->GetActorLocation().ToCompactString() : TEXT("-"), I ? I->Health() : 0.f, Link ? Link->Score() : 0, Link ? *Link->Words() : TEXT(""));
+		for (TActorIterator<AJadeCar> It(GetWorld()); I && It; ++It) if (FVector::Dist(It->GetActorLocation(), I->GetActorLocation()) < 600.) UE_LOG(LogTemp, Display, TEXT("Tour: %s at %s, driver %d, room %d, in reach %d, near %d, down %d"), *It->Kind.ToString(), *It->GetActorLocation().ToCompactString(), It->Taken(), It->Room(), It->Reaches(I->GetActorLocation()), I->Near() == *It, I->Lying());
+	}
 	else if (Verb == TEXT("exec") && PC) PC->ConsoleCommand(Line.Mid(5));
 	else if (Verb == TEXT("quit")) UKismetSystemLibrary::QuitGame(this, PC, EQuitPreference::Quit, false);
 }
@@ -89,7 +105,9 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 void UJadeTour::Tick(float Dt)
 {
 	Super::Tick(Dt);
-	if (!GetWorld()->GetFirstPlayerController()) return;
+	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	const AJadeHUD* Screen = PC ? Cast<AJadeHUD>(PC->GetHUD()) : nullptr;
+	if (!Screen || Screen->Busy()) return;
 	++Frames; Worst = FMath::Max(Worst, Dt * 1000.f);
 	Wait -= Dt;
 	while (Wait <= 0.f && At < Lines.Num())

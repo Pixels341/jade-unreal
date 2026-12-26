@@ -13,6 +13,8 @@ public:
 	AJadeGame();
 };
 
+class UJadeLink;
+
 UCLASS()
 class JADESAMPLE_API AJadeHUD : public AHUD
 {
@@ -20,9 +22,20 @@ class JADESAMPLE_API AJadeHUD : public AHUD
 public:
 	virtual void BeginPlay() override;
 	virtual void DrawHUD() override;
+	/** The graphics card is still being made ready; on the very first start this takes minutes. */
+	bool Busy() const { return bBusy; }
+	/** The menu is open. With two players the game goes on behind it. */
+	bool Menu() const { return bPaused; }
 private:
-	float Told = 0.f;
-	bool bPaused = false;
+	float Told = 0.f, Waited = 0.f, Calm = 0.f, Bar = 0.f;
+	uint32 Most = 0;
+	bool bPaused = false, bBusy = true, bTyping = false;
+	FString Typed;
+	void Two(float W, float H, float K);
+	void Beside(const UJadeLink& Link, float W, float H, float K);
+	FString Heard;
+	float Fresh = 0.f;
+	void Prepare(float W, float H, float K);
 	void Pause(bool bOn);
 	void Say(const FString& Text, float X, float Y, float Size, const FLinearColor& Color, bool bMiddle = false);
 };

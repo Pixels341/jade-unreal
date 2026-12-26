@@ -1,12 +1,17 @@
-// Written by Tools/from-game/jade.mjs: the recorded movements and their measures. Metres per two steps, centimetres per second, seconds.
+// Written by Tools/from-game/measures.mjs: the recorded movements and everybody's measures. Metres per two steps, centimetres per second, seconds.
 #pragma once
 #include "CoreMinimal.h"
 
 namespace JadeMoves
 {
 	inline const TCHAR* const Names[] = { TEXT("idle"), TEXT("walk"), TEXT("sprint"), TEXT("crouch"), TEXT("crouchwalk"), TEXT("jump"), TEXT("leap"), TEXT("rifle_idle"), TEXT("rifle_walk"), TEXT("rifle_sprint"), TEXT("rifle_aim"), TEXT("rifle_back"), TEXT("rifle_left"), TEXT("rifle_right"), TEXT("rifle_crouch"), TEXT("rifle_crouchwalk"), TEXT("eyes_idle"), TEXT("eyes_walk"), TEXT("eyes_sprint"), TEXT("eyes_aim"), TEXT("jog_back"), TEXT("jog_left"), TEXT("jog_right"), TEXT("sit") };
-	inline constexpr float WalkMetres = 1.1500f, SprintMetres = 3.0531f, LowMetres = 0.9200f, JogBackMetres = 1.2904f, JogSideMetres = 1.1204f;
-	inline constexpr float WalkSpeed = 108.9000f, SprintSpeed = 540.8000f;
-	inline constexpr float JumpUp = 0.1210f, JumpDown = 0.7130f, LeapUp = 0.0280f, LeapDown = 0.5800f;
-	inline constexpr float SteerFrom = -0.5600f, SteerTo = 0.4800f;
+	struct FBody { const TCHAR* Name; float Eyes, WalkMetres, SprintMetres, LowMetres, JogBackMetres, JogSideMetres, WalkSpeed, SprintSpeed, JumpUp, JumpDown, LeapUp, LeapDown, SteerFrom, SteerTo; };
+	inline constexpr FBody Bodies[] =
+	{
+		{ TEXT("Jade"), 160.0000f, 1.1500f, 3.0531f, 0.9200f, 1.2904f, 1.1204f, 108.9000f, 540.8000f, 0.1210f, 0.7130f, 0.0280f, 0.5800f, -0.5600f, 0.4800f },
+		{ TEXT("D"), 175.4000f, 1.1961f, 3.1399f, 0.9569f, 1.3422f, 1.1572f, 111.9000f, 546.8000f, 0.1500f, 0.7500f, 0.1500f, 0.7330f, -0.5600f, 0.4650f },
+		{ TEXT("Pixels"), 160.0000f, 0.9834f, 2.5814f, 0.7867f, 1.1035f, 0.9514f, 92.0000f, 449.5000f, 0.1500f, 0.7500f, 0.1500f, 0.7330f, -0.5600f, 0.4010f },
+		{ TEXT("Robin"), 159.6000f, 1.1123f, 2.9199f, 0.8898f, 1.2482f, 1.0761f, 104.0000f, 508.5000f, 0.1500f, 0.7500f, 0.1500f, 0.7330f, -0.5600f, 0.4340f },
+	};
+	inline constexpr float SprintSpeed = 540.8000f;   // everybody is equally fast
 }
