@@ -1,6 +1,6 @@
 """Builds the sample inside Unreal: brings in the models, pictures, sounds and movements from the Import folder,
 makes the surfaces and puts everything on the map. Started by "Build sample.bat"; it can be run again at any time."""
-import json, os, traceback
+import json, os, re, shutil, traceback
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -178,8 +178,20 @@ class Sheet:
 
 
 WHITE, BUMP, PLAIN = '/Engine/EngineResources/WhiteSquareTexture', '/Engine/EngineMaterials/DefaultNormal', GAME + '/Pictures/T_plain'
-PAINTED = 'float3 c = Color.rgb * Map.rgb; float3 v = pow(max(Vertex.rgb, 0.0), 2.2); return c * lerp(float3(1, 1, 1), v, Painted);'
+# Painted: 0 not at all, 1 on the corners in bytes, 2 on the corners in fine steps, which Unreal leaves as they are
+PAINTED = 'float3 c = Color.rgb * Map.rgb; float3 v = Painted > 1.5 ? Vertex.rgb : pow(max(Vertex.rgb, 0.0), 2.2); return c * lerp(float3(1, 1, 1), v, saturate(Painted));'
 RELIEF = 'return normalize(float3(N.xy * S, max(N.z, 0.05)));'
+
+
+DYE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dye.hlsl'), encoding='utf8').read()
+
+
+def dyed(s, color, whole=None):
+    """The clothes a person came in, in another color: desert, arctic or cherry. Which one is told by the body itself (number 1 of its own numbers)."""
+    place = s.add('VertexInterpolator', -900)
+    game = s.code('return float3(P.x, P.z, P.y) / 100.0 * Rest.x + float3(0.0, Rest.y, 0.0);', dict(P=(s.add('PreSkinnedPosition', -1400), ''), Rest=(s.vector('Rest', (1, 0, 0, 0)), 'RGB')))
+    mel.connect_material_expressions(game, '', place, '')
+    return s.code(DYE, dict(C=(color, ''), P=(place, ''), Dye=(s.add('ScalarParameter', -1000, parameter_name='Dye', default_value=0.0, use_custom_primitive_data=True, primitive_data_index=1), ''), Whole=(whole or s.scalar('NeverDyed', 0.0), '')))
 
 
 def masters():
@@ -201,7 +213,7 @@ def masters():
         return c, m, v, p
 
     def shade(s, v, p):
-        s.out(s.code('return lerp(1.0, saturate(0.35 + 0.65 * A), Painted);', dict(A=(v, 'A'), Painted=(p, '')), 1), '', 'AMBIENT_OCCLUSION')
+        s.out(s.code('return lerp(1.0, saturate(0.35 + 0.65 * A), saturate(Painted));', dict(A=(v, 'A'), Painted=(p, '')), 1), '', 'AMBIENT_OCCLUSION')
 
     s = Sheet('M_Surface')
     c, m, v, p = common(s)
@@ -230,6 +242,7 @@ def masters():
 
     s = Sheet('M_Skin', shading_model=U.MaterialShadingModel.MSM_SUBSURFACE_PROFILE, two_sided=True)
     c, m, v, p = common(s)
+    s.out(s.code(PAINTED.replace('return', 'return pow(max(').replace('saturate(Painted));', 'saturate(Painted)), 0.0), 1.0 + Depth);'), dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), Depth=(s.scalar('Depth', 0.0), ''))), '', 'BASE_COLOR')
     s.out(s.scalar('Soft', .8), '', 'OPACITY')   # how much light spreads under the skin
     S['skin'] = s.finish('SKELETAL_MESH', 'MORPH_TARGETS')
 
@@ -240,13 +253,36 @@ def masters():
     skin = s.code('float3 a = Map.rgb; return max(Skin, saturate((a.r - a.b) * 3.2 - 0.25) * saturate(a.r * 4.0 - 0.5));', dict(Map=(m, 'RGB'), Skin=(whole, '')), 1)
     plain = s.code(PAINTED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, '')))
     # light skin is painted nearly white; the sun here is bright enough to bleach it, so it gets back its depth
-    s.out(s.code('return lerp(C, pow(max(C, 0.0), 1.0 + Depth), Skin);', dict(C=(plain, ''), Skin=(skin, ''), Depth=(s.scalar('Depth', 0.0), ''))), '', 'BASE_COLOR')
+    s.out(s.code('return lerp(C, pow(max(C, 0.0), 1.0 + Depth), Skin);', dict(C=(dyed(s, plain, whole), ''), Skin=(skin, ''), Depth=(s.scalar('Depth', 0.0), ''))), '', 'BASE_COLOR')
     mix = s.picture('Mix', WHITE, flat=True)
     s.out(s.code('return clamp(M.g, 0.28, 1.0);', dict(M=(mix, 'RGB')), 1), '', 'ROUGHNESS')
     s.out(s.code('return M.b * 0.6 * Metal;', dict(M=(mix, 'RGB'), Metal=(s.scalar('Metal', 1.0), '')), 1), '', 'METALLIC')
     s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
     s.out(s.code('return 0.8 * Skin;', dict(Skin=(skin, '')), 1), '', 'OPACITY')
     S['body'] = s.finish('SKELETAL_MESH', 'MORPH_TARGETS')
+
+    # sleeves and gloves that go with the dyed clothes
+    s = Sheet('M_Wear', two_sided=True)
+    c, m, v, p = base(s)
+    s.out(dyed(s, s.code(PAINTED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, '')))), '', 'BASE_COLOR')
+    s.out(s.scalar('Roughness', .8), '', 'ROUGHNESS')
+    s.out(s.scalar('Metallic', 0.0), '', 'METALLIC')
+    s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
+    S['wear'] = s.finish('SKELETAL_MESH', 'MORPH_TARGETS')
+
+    # what the wardrobe holds: woven, darker on the inside, and loose cloth stirs a little when its wearer moves (number 0 of the body's own numbers)
+    s = Sheet('M_Cloth', two_sided=True)
+    c, m, v, p = base(s)
+    uv = s.add('TextureCoordinate', -1400)
+    weave = s.code('float2 q = UV * Tile * 24.0; float near = saturate(1.7 - D / 75.0) * Weave; float w = 0.5 + 0.25 * (sin(6.2832 * (q.y + 0.7 * abs(frac(q.x) - 0.5))) + cos(6.2832 * q.x)); return 1.0 + near * (w - 0.5) * 0.7;', dict(UV=(uv, ''), Tile=(s.scalar('Tile', 0.0), ''), Weave=(s.scalar('Weave', 0.0), ''), D=(s.add('PixelDepth', -1400), '')), 1)
+    s.out(s.code(PAINTED.replace('return', 'return W * (Side > 0.0 ? 1.0 : 0.5) *'), dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), W=(weave, ''), Side=(s.add('TwoSidedSign', -1400), ''))), '', 'BASE_COLOR')
+    s.out(s.code('return clamp(Roughness * M.g, 0.1, 1.0);', dict(Roughness=(s.scalar('Roughness', .9), ''), M=(s.picture('Mix', WHITE, flat=True), 'RGB')), 1), '', 'ROUGHNESS')
+    s.out(s.scalar('Metallic', 0.0), '', 'METALLIC')
+    s.out(s.scalar('Sheen', .3), '', 'SPECULAR')
+    s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
+    flow = s.add('ScalarParameter', -1000, parameter_name='Flow', default_value=0.0, use_custom_primitive_data=True, primitive_data_index=0)
+    s.out(s.code('float3 q = P * 0.01; float w = sin(q.x * 19.0 + q.z * 15.0 - T * 9.0) + 0.6 * sin(q.y * 23.0 - q.z * 12.0 - T * 13.0); return N * Loose * Flow * (0.5 + 0.31 * w) * 0.6;', dict(P=(s.add('PreSkinnedPosition', -1400), ''), T=(s.add('Time', -1400), ''), N=(s.add('VertexNormalWS', -1400), ''), Loose=(s.scalar('Loose', 0.0), ''), Flow=(flow, ''))), '', 'WORLD_POSITION_OFFSET')
+    S['cloth'] = s.finish('SKELETAL_MESH')
 
     s = Sheet('M_Glow', shading_model=U.MaterialShadingModel.MSM_UNLIT)
     c, m, v, p = base(s)
@@ -310,6 +346,8 @@ def surfaces(looks, S, pics, pre):
         cut = l.get('cut') or l.get('alphaMap')
         kind = 'surface'
         if name == 'ground': kind = 'ground'
+        elif l.get('type') == 'cloth': kind = 'cloth'
+        elif re.search('Jade_(sleeve_cloth|cloth_inside|glove_leather)$', name): kind = 'wear'
         elif l.get('type') == 'skin': kind = 'body' if l.get('mix') else 'skin'
         elif l.get('plain'): kind = 'glow'
         elif l.get('clear') or alpha < .99: kind = 'glass'
@@ -338,15 +376,17 @@ def surfaces(looks, S, pics, pre):
                 own = .05 + .95 * (max(color) - min(color)) / max(max(color), .001)
                 color = [c * own for c in color]
             vector('Color', color)
-            scalar('Painted', 1 if l.get('painted') else 0)
+            scalar('Painted', (2 if pre == 'Outfit' else 1) if l.get('painted') else 0)
             picture('Map', l.get('map'))
             if kind not in ('glow', 'body'): scalar('Roughness', max(.03, l.get('rough', .8)))
             if kind == 'road': picture('Grain', 'T_asphalt'); picture('Relief', 'T_asphalt_n')
             elif kind not in ('glow', 'glass', 'body'): scalar('Metallic', l.get('metal', 0))
-            if kind in ('surface', 'paint', 'leaf', 'skin', 'body') and l.get('normal'): picture('Relief', l['normal']); scalar('ReliefStrength', l.get('normalScale', 1))
+            if kind in ('surface', 'paint', 'leaf', 'skin', 'body', 'cloth', 'wear') and l.get('normal'): picture('Relief', l['normal']); scalar('ReliefStrength', l.get('normalScale', 1))
             if kind == 'surface' and max(glow) > 0: vector('Glow', glow); scalar('GlowPower', 3.0); picture('GlowMap', l.get('glowMap'))
             if kind == 'paint': scalar('Coat', l.get('coat', 1)); scalar('CoatRoughness', l.get('coatRough', .04))
+            if kind == 'skin' and name.startswith('o_robin'): scalar('Depth', .35)   # arms and legs like her hands
             if kind == 'body': picture('Mix', l['mix']); scalar('Metal', l.get('metal', 1) if l.get('face') else 1); scalar('Skin', 1 if l.get('face') else 0); scalar('Depth', 0 if pre == 'Jade' else .5)
+            if kind == 'cloth': picture('Mix', l.get('mix')); scalar('Tile', l.get('tile', 0)); scalar('Weave', l.get('weave', 0) if l.get('map') else 0); scalar('Loose', l.get('loose', 0)); scalar('Sheen', .5 if l.get('rough', .9) < .6 else .3)
             if kind == 'leaf': picture('Cut', l.get('alphaMap')); scalar('Wind', 2.2 if name == 'k_blade' else 1.1)
             if kind == 'glass': scalar('Alpha', alpha if alpha < .99 else .92); scalar('MapAlpha', 1 if l.get('map') else 0)
         if l.get('two') and kind in ('surface', 'paint'):
@@ -431,12 +471,28 @@ def still(path, folder, name, mats, nanite=True, solid=True, leafy=False):
 
 
 # ---------------------------------------------------------------- the pieces
+def resting(name, mats):
+    """How the places on a body are counted, for the dyes: Jade's are stored around her middle, or as she stands."""
+    b = eas.load_asset(GAME + '/Character/' + name).get_bounds()
+    low = b.origin.z - b.box_extent.z
+    unreal.log('Jade: %s goes from %.1f to %.1f' % (name, low, low + 2 * b.box_extent.z))
+    rest = ((1.0, .951) if low < -40 else (1 / .952, 0.0)) if name == 'Jade' else (1.0, 0.0)
+    for i in mats.values():
+        if str(i.get_editor_property('parent').get_name()) in ('M_Body', 'M_Wear'):
+            mel.set_material_instance_vector_parameter_value(i, 'Rest', unreal.LinearColor(rest[0], rest[1], 0, 0))
+            mel.update_material_instance(i)
+            eas.save_loaded_asset(i, False)
+
+
 def person(who, S, pics):
     j = read(who + '.json')
     name = j.get('name', 'Jade')
     folder = GAME + '/Character/Moves' + ('' if who == 'jade' else '_' + name)
     mats = surfaces(j['looks'], S, pics, name)
     if KEEP and eas.does_asset_exist(GAME + '/Character/' + name) and all(eas.does_asset_exist(folder + '/' + c) for c in j['clips']):
+        dress(eas.load_asset(GAME + '/Character/' + name), mats, True)
+        eas.save_asset(GAME + '/Character/' + name, False)
+        resting(name, mats)
         return
     came = model(os.path.join(IMPORT, 'models', who, name + '.glb'), GAME + '/_Work/' + name, True)
     parts = [a for a in came if isinstance(a, unreal.SkeletalMesh)]
@@ -455,8 +511,44 @@ def person(who, S, pics):
     mesh = move(mesh, GAME + '/Character/' + name)
     dress(mesh, mats, True)
     eas.save_loaded_asset(mesh, False)
+    resting(name, mats)
     missing = [c for c in j['clips'] if not eas.does_asset_exist(folder + '/' + c)]
     if missing: note('movements of %s missing: %s' % (name, ', '.join(missing)))
+
+
+def outfits(S, pics):
+    """The wardrobe: every outfit is a model on the bones of its person, every skirt one on bones of its own."""
+    j = read('outfits.json')
+    own = {}
+    for who, name in (('jade', 'Jade'), ('d', 'D'), ('pixels', 'Pixels'), ('robin', 'Robin')):
+        own.update({n: eas.load_asset('%s/Materials/%s/MI_%s' % (GAME, name, n)) for n in read(who + '.json')['looks']})
+    mats = dict(own, **(surfaces(j['looks'], S, pics, 'Outfit') if S else {n: eas.load_asset('%s/Materials/Outfit/MI_%s' % (GAME, n)) for n in j['looks']}))
+    left = int(os.environ.get('JADE_BATCH', '999'))   # Unreal keeps what it has read in memory; in several goes it stays small
+    folder, data = GAME + '/Outfit', os.path.join(ROOT, 'Content', 'Jade', 'Skirts')
+    os.makedirs(data, exist_ok=True)
+    for f in os.listdir(os.path.join(IMPORT, 'skirts')): shutil.copy2(os.path.join(IMPORT, 'skirts', f), data)
+    for o in j['list']:
+        if o['dye']: continue
+        name = '%s_%s' % (o['person'], o['id'])
+        for tail in [''] + ['_skirt'] * o['skirt']:
+            path = '%s/%s%s' % (folder, name, tail)
+            if KEEP and eas.does_asset_exist(path): continue
+            if left < 1 or shutil.disk_usage(ROOT).free < 5e9:
+                note('outfits are still missing from %s on, %.0f GB free' % (name, shutil.disk_usage(ROOT).free / 1e9))
+                return
+            left -= 1
+            came = model(os.path.join(IMPORT, 'outfits', '%s-%s%s.glb' % (o['person'].lower(), o['id'], tail.replace('_', '-'))), '%s/_Work/%s%s' % (GAME, name, tail), True)
+            mesh = next((a for a in came if isinstance(a, unreal.SkeletalMesh)), None)
+            if not mesh:
+                note('%s%s did not come out of the file' % (name, tail))
+                continue
+            skeleton = mesh.get_editor_property('skeleton')
+            if skeleton: eas.save_loaded_asset(move(skeleton, path + 'Bones'), False)   # the game goes by the names of the bones
+            mesh = move(mesh, path)
+            dress(mesh, mats, True)
+            eas.save_loaded_asset(mesh, False)
+            came = mesh = skeleton = None
+            unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), 'obj gc')
 
 
 def sounds():
@@ -493,6 +585,7 @@ def level(land, meshes):
     transform = lambda p: unreal.Transform(V(*p['at']), unreal.Quat(*p['turn']).rotator(), V(*p['size']))
     for t in land['things']:
         soft = t['kind'] == 'bush'
+        if re.match('Grass|Small_plants', t['name']) and os.path.exists(os.path.join(IMPORT, 'world')): continue   # these grow by themselves, see JadeMeadow
         for mesh in meshes.get(t['name'], []):
             if not mesh: continue
             if len(t['places']) > 1 or soft or t['kind'] == 'tree':
@@ -501,10 +594,17 @@ def level(land, meshes):
                 a = actors.spawn_actor_from_object(mesh, V(0, 0, 0)); a.set_actor_transform(transform(t['places'][0]), False, False); a.set_actor_label(mesh.get_name())
                 # their thin walls are lost in the rough outline Unreal lights the world with, and then turn black in the shade
                 if t['name'] in ('Tennis_court', 'arcade'): put(a.static_mesh_component, affect_distance_field_lighting=False)
+    if os.path.exists(os.path.join(IMPORT, 'world')):
+        shutil.copytree(os.path.join(IMPORT, 'world'), os.path.join(ROOT, 'Content', 'Jade', 'World'), dirs_exist_ok=True)
+        spawn(ours('JadeMeadow'), 'Meadow')
     # the lake
     water = actors.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), V(6600, 600, -150))
     water.set_actor_scale3d(V(156, 156, 1)); water.set_actor_label('Lake')
     water.static_mesh_component.set_material(0, eas.load_asset(GAME + '/Materials/M_Water')); water.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    # the sea in the west
+    sea = actors.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), V(-292000, 0, -150))
+    sea.set_actor_scale3d(V(4540, 9000, 1)); sea.set_actor_label('Sea')
+    sea.static_mesh_component.set_material(0, eas.load_asset(GAME + '/Materials/M_Water')); sea.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     # sun, sky, clouds and air
     sun = spawn(unreal.DirectionalLight, 'Sun', V(0, 0, 3000), R(0, -41, 128)).get_component_by_class(unreal.DirectionalLightComponent)
     put(sun, mobility=unreal.ComponentMobility.MOVABLE, intensity=9.0, light_source_angle=.6, atmosphere_sun_light=True, use_temperature=True, temperature=6900.0, cast_cloud_shadows=False)
@@ -529,19 +629,34 @@ def level(land, meshes):
 
 
 def run():
+    if os.environ.get('JADE_ONLY') == 'skin':   # one material after a change
+        wardrobe = read('outfits.json')
+        surfaces({n: l for n, l in wardrobe['looks'].items() if l['type'] == 'skin'}, masters(), {}, 'Outfit')
+        eas.save_directory(GAME + '/Materials', True, True)
+        return
+    if os.environ.get('JADE_ONLY') == 'outfits':
+        outfits(None, None)
+        if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
+        return
     land, models = read('land.json'), read('models.json')
+    wardrobe = read('outfits.json') if os.path.isdir(os.path.join(IMPORT, 'outfits')) else None   # too big for the repository; Tools/from-game/outfits.mjs makes them
     people = [who for who in ('jade', 'd', 'pixels', 'robin') if os.path.exists(os.path.join(IMPORT, who + '.json'))]
     with unreal.ScopedSlowTask(5, 'Building the Jade sample') as slow:
         slow.make_dialog(False)
         slow.enter_progress_frame(1, 'Pictures')
         wanted = {n: (n + '.png', p['flat'], p['green']) for n, p in land['pictures'].items()}
-        for source in [models['pictures']] + [read(who + '.json')['pictures'] for who in people]: wanted.update({n: (p['file'], 'relief' if p['flat'] and not n.endswith('_mr') else p['flat'], p['green']) for n, p in source.items()})
+        for source in [models['pictures']] + [wardrobe['pictures']] * bool(wardrobe) + [read(who + '.json')['pictures'] for who in people]: wanted.update({n: (p['file'], 'relief' if p['flat'] and not n.endswith('_mr') else p['flat'], p['green']) for n, p in source.items()})
         pics = pictures(wanted)
         slow.enter_progress_frame(1, 'Surfaces')
         S = masters()
         slow.enter_progress_frame(1, 'Jade, car and rifle')
         for who in people: person(who, S, pics)
+        if wardrobe: outfits(S, pics)
         mats = surfaces(models['looks'], S, pics, 'Models')
+        if os.environ.get('JADE_ONLY') == 'surfaces':   # only how everything looks, no models and no map
+            surfaces(land['looks'], S, pics, 'Land')
+            eas.save_directory(GAME, True, True)
+            return
         for c in read('cars.json'):
             for p in c['parts']:
                 for half in ['body'] * p['body'] + ['glass'] * p['glass']:

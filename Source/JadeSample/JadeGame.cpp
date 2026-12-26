@@ -2,6 +2,7 @@
 #include "JadeCar.h"
 #include "JadeCars.h"
 #include "JadeCharacter.h"
+#include "JadeOutfits.h"
 #include "JadeLink.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
@@ -135,6 +136,32 @@ void AJadeHUD::Beside(const UJadeLink& Link, float W, float H, float K)
 	if (Link.Score() > 0) Say(FString::Printf(TEXT("%d"), Link.Score()), W - 210.f * K, H - 140.f * K, 1.5f * K, Pink);
 }
 
+/** Everything that hangs in the wardrobe of whoever is played, and she wears it at once. */
+void AJadeHUD::Wardrobe(AJadeCharacter& Me, float W, float H, float K)
+{
+	const auto Hit = [this](const FKey& Key) { return PlayerOwner->WasInputKeyJustPressed(Key); };
+	const TConstArrayView<JadeOutfits::FOutfit> All = JadeOutfits::Of(Me.Person());
+	const FLinearColor Pink(1.f, .45f, .62f, 1.f), Soft(1.f, 1.f, 1.f, .8f);
+	const float X = 90.f * K, Line = 36.f * K, Top = H * .5f - Line * All.Num() * .5f;
+	DrawRect(FLinearColor(0.f, 0.f, 0.f, .5f), 40.f * K, Top - 120.f * K, 430.f * K, Line * All.Num() + 235.f * K);
+	Say(FString::Printf(TEXT("%s's clothes"), JadeMoves::Bodies[Me.Person()].Name), X, Top - 95.f * K, 1.9f * K, FLinearColor::White);
+	for (int32 I = 0; I < All.Num(); ++I)
+	{
+		const bool bOn = I == Me.Outfit();
+		if (bOn) DrawRect(Pink, X - 22.f * K, Top + Line * I + 5.f * K, 6.f * K, Line - 12.f * K);
+		Say(All[I].Name, X, Top + Line * I, (bOn ? 1.35f : 1.2f) * K, bOn ? Pink : Soft);
+	}
+	Say(TEXT("W S or wheel   Choose      A D   Turn"), X, Top + Line * All.Num() + 25.f * K, .95f * K, Soft);
+	Say(TEXT("1 - 4   Person      Enter   Done"), X, Top + Line * All.Num() + 60.f * K, .95f * K, Soft);
+	const FKey Digits[] = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four };
+	for (int32 I = 0; I < FMath::Min(4, static_cast<int32>(UE_ARRAY_COUNT(JadeMoves::Bodies))); ++I) if (Hit(Digits[I])) { Me.Become(I); return; }
+	const int32 Step = (Hit(EKeys::S) || Hit(EKeys::Down) || Hit(EKeys::MouseScrollDown) || Hit(EKeys::Gamepad_DPad_Down) ? 1 : 0) - (Hit(EKeys::W) || Hit(EKeys::Up) || Hit(EKeys::MouseScrollUp) || Hit(EKeys::Gamepad_DPad_Up) ? 1 : 0);
+	if (Step) Me.Wear((Me.Outfit() + Step + All.Num()) % All.Num());
+	const auto Held = [this](const FKey& Key) { return PlayerOwner->IsInputKeyDown(Key) ? 1.f : 0.f; };
+	Me.DressTurn += (Held(EKeys::D) + Held(EKeys::Right) - Held(EKeys::A) - Held(EKeys::Left)) * 130.f * GetWorld()->GetDeltaSeconds() + PlayerOwner->GetInputAnalogKeyState(EKeys::Gamepad_LeftX) * 130.f * GetWorld()->GetDeltaSeconds();
+	if (Hit(EKeys::Enter) || Hit(EKeys::Escape) || Hit(EKeys::C) || Hit(EKeys::Gamepad_FaceButton_Right)) { bDress = false; Me.Dress(false); }
+}
+
 void AJadeHUD::DrawHUD()
 {
 	Super::DrawHUD();
@@ -142,6 +169,13 @@ void AJadeHUD::DrawHUD()
 	const float W = Canvas->ClipX, H = Canvas->ClipY, K = H / 1080.f;
 	const FLinearColor White(1.f, 1.f, 1.f, .95f), Soft(1.f, 1.f, 1.f, .72f);
 	if (bBusy) { Prepare(W, H, K); return; }
+	if (bDress)
+	{
+		AJadeCharacter* Me = Cast<AJadeCharacter>(PlayerOwner->GetPawn());
+		if (Me && !Me->Lying()) { Wardrobe(*Me, W, H, K); return; }
+		if (Me) Me->Dress(false);
+		bDress = false;
+	}
 	if (PlayerOwner->WasInputKeyJustPressed(EKeys::Escape) || PlayerOwner->WasInputKeyJustPressed(EKeys::Gamepad_Special_Right)) Pause(!bPaused);
 	const UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();
 	const bool bTwo = Link && Link->Together();
@@ -162,6 +196,11 @@ void AJadeHUD::DrawHUD()
 			Say(FString::Printf(TEXT("%d   %s"), I + 1, JadeMoves::Bodies[I].Name), W * .5f + (I - (FMath::Min(People, 4) - 1) * .5f) * 190.f * K, H * .39f, (bOwn ? 1.7f : 1.4f) * K, bOwn ? FLinearColor(1.f, .45f, .62f, 1.f) : Soft, true);
 		}
 		Two(W, H, K);
+		if (AJadeCharacter* Foot = Cast<AJadeCharacter>(PlayerOwner->GetPawn()))
+		{
+			Say(TEXT("C   Clothes"), W * .5f, H * .435f, 1.4f * K, White, true);
+			if (!bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::C)) { Pause(false); bDress = true; Foot->Dress(true); return; }
+		}
 		Say(TEXT("Esc   Keep playing"), W * .5f, H * .70f, 1.4f * K, White, true);
 		Say(TEXT("Q   Quit"), W * .5f, H * .75f, 1.4f * K, White, true);
 		return;

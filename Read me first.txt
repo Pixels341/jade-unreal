@@ -1,5 +1,5 @@
 JADE SAMPLE FOR UNREAL ENGINE 5
-Four people (Jade, D, Pixels, Robin), twelve cars, one rifle (Goshawk) and the parking lot with the paint shop.
+Four people (Jade, D, Pixels, Robin) with 65 outfits, twelve cars, one rifle (Goshawk) and the parking lot with the paint shop.
 
 
 WHAT YOU INSTALL ONCE
@@ -31,8 +31,8 @@ On foot   W A S D walk, Shift sprint, Space jump, C or Ctrl crouch
           Left mouse shoot, right mouse aim, R reload, 1 rifle away or out
           V view (shoulder, further back, first person), X other shoulder
           F get into the nearest car, E back doors of Peppermint
-          Esc menu: 1 to 4 choose the person, H start a game for two,
-          J join with a code, Q quits
+          Esc menu: 1 to 4 choose the person, C the wardrobe (W S choose, A D turn, Enter done),
+          H start a game for two, J join with a code, Q quits
 
 Driving   W gas, S brake and reverse, A D steer, Space handbrake
           V inside or outside, L lights, R back on its wheels, F get out
@@ -42,10 +42,11 @@ Driving   W gas, S brake and reverse, A D steer, Space handbrake
 WHAT IS IN HERE AND WHAT IS NOT
 
 In:   four people with strands of hair and their own recorded movements,
+      65 outfits with skirts and dresses that swing,
       the rifle with recoil and bullet holes, twelve cars with their insides,
       two players with a 4-digit code,
       driving on springs, the lot with the shops around it, sun, sky and clouds.
-Not:  the motorbike, four-wheeler, helicopter and self-driving car, outfits, battle royale, Last Stop,
+Not:  the motorbike, four-wheeler, helicopter and self-driving car, mixing outfits, battle royale, Last Stop,
       bowling, tennis, the arcade and the rest of the map.
 
 

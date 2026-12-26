@@ -1,0 +1,10950 @@
+{
+ "looks": {
+  "o_jade_street_0_hoodie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_96f69211a5",
+   "mix": "o_96f69211a5_mr",
+   "normal": "o_relief_hoodie",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 47.84,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_jade_street_1_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_b63e81156b",
+   "mix": "o_b63e81156b_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_jade_street_2_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_db4b5b8d86",
+   "mix": "o_db4b5b8d86_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_street_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_street_4_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_racer_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_c558d51125",
+   "mix": "o_c558d51125_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 0.07999999999999996,
+   "loose": 0.5
+  },
+  "o_jade_racer_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_becf714062",
+   "mix": "o_becf714062_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 0.07999999999999996,
+   "loose": 0.5
+  },
+  "o_jade_racer_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_e2dd6222d6",
+   "mix": "o_e2dd6222d6_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 0.07999999999999996,
+   "loose": 0.2
+  },
+  "o_jade_racer_3_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_cd3484697e",
+   "mix": "o_cd3484697e_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_racer_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_racer_5_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.45,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_weekend_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_3edca069b3",
+   "mix": "o_3edca069b3_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_weekend_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_7756e72d11",
+   "mix": "o_7756e72d11_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_weekend_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_c8b7efe621",
+   "mix": "o_c8b7efe621_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_jade_weekend_3_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_1a4f71ba68",
+   "mix": "o_1a4f71ba68_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_weekend_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_weekend_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_trail_0_hoodie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_fb525a7790",
+   "mix": "o_fb525a7790_mr",
+   "normal": "o_relief_hoodie",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 47.84,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_jade_trail_1_cargo": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_47ec3fc539",
+   "mix": "o_47ec3fc539_mr",
+   "normal": "o_relief_cargo",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 52.94,
+   "weave": 1,
+   "loose": 0.8
+  },
+  "o_jade_trail_2_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_814e71e194",
+   "mix": "o_814e71e194_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_trail_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_starry_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_f4db58a2b6",
+   "mix": "o_f4db58a2b6_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_starry_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_7d66f161c4",
+   "mix": "o_7d66f161c4_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_starry_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_e3a3afdf95",
+   "mix": "o_e3a3afdf95_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 0.07999999999999996,
+   "loose": 0.2
+  },
+  "o_jade_starry_3_dshoe": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_498d731d9c",
+   "mix": "o_498d731d9c_mr",
+   "normal": "o_relief_dshoe",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 22.11,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_starry_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_starry_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_plaid_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8aae96d831",
+   "mix": "o_8aae96d831_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_plaid_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_a0346704ae",
+   "mix": "o_a0346704ae_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_plaid_2_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_cd3484697e",
+   "mix": "o_cd3484697e_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_plaid_3_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5cc4c23713",
+   "mix": "o_5cc4c23713_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 28.45,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_plaid_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_plaid_5_legs": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_plaid_6_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_rose_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_b7a89630a0",
+   "mix": "o_b7a89630a0_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_rose_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_20652467ed",
+   "mix": "o_20652467ed_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_rose_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_68daa318c4",
+   "mix": "o_68daa318c4_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 81.74,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_rose_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_rose_4_legs": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_rose_5_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_rose_6_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.34,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_denim_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_40b4b003c7",
+   "mix": "o_40b4b003c7_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_denim_1_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_1a4f71ba68",
+   "mix": "o_1a4f71ba68_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_denim_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_aef30ddecc",
+   "mix": "o_aef30ddecc_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 25.65,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_denim_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_denim_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_denim_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_denim_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_denim_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_denim_8_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_denim_9_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_wine_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_e9aa6ead78",
+   "mix": "o_e9aa6ead78_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 0.07999999999999996,
+   "loose": 0.5
+  },
+  "o_jade_wine_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5c97f3e0e1",
+   "mix": "o_5c97f3e0e1_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 0.07999999999999996,
+   "loose": 0.5
+  },
+  "o_jade_wine_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_d67c19be80",
+   "mix": "o_d67c19be80_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 84.54,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_wine_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_wine_4_legs": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_wine_5_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_wine_6_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.3,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_office_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_95f685355b",
+   "mix": "o_95f685355b_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_office_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8af92581bd",
+   "mix": "o_8af92581bd_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_office_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_56fbd34052",
+   "mix": "o_56fbd34052_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 22.59,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_office_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_office_4_legs": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_office_5_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_office_6_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.34,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_snow_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_88d69e8c81",
+   "mix": "o_88d69e8c81_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_snow_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_7b1f4c96c2",
+   "mix": "o_7b1f4c96c2_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_snow_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_3c3bf2be6c",
+   "mix": "o_3c3bf2be6c_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 25.02,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_snow_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_snow_4_legs": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_snow_5_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_snow_6_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.45,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_snow_7_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_court_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_4463cd7e89",
+   "mix": "o_4463cd7e89_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_court_1_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8a6151055c",
+   "mix": "o_8a6151055c_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_court_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_f82cd3c493",
+   "mix": "o_f82cd3c493_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 27.97,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_court_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_court_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_court_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_court_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_court_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_court_8_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_court_9_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_court_10_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_sailor_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5c6ae3b521",
+   "mix": "o_5c6ae3b521_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_sailor_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5016d715d9",
+   "mix": "o_5016d715d9_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_sailor_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_fbcf534b8f",
+   "mix": "o_fbcf534b8f_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 28.27,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_sailor_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_sailor_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_sailor_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_sailor_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_sailor_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_sailor_8_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.3,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_sailor_9_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.86,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_sailor_10_tie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.86,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_78d22ba2f9",
+   "mix": "o_78d22ba2f9_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_bell_1_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_47e39b0a7c",
+   "mix": "o_47e39b0a7c_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 27.92,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_2_tied": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.97,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_jade_bell_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_8_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.34,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_9_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_10_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_11_bag": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_12_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_bell_13_tie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.86,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_mini_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8aae96d831",
+   "mix": "o_8aae96d831_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_mini_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_a0346704ae",
+   "mix": "o_a0346704ae_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_mini_2_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_cd3484697e",
+   "mix": "o_cd3484697e_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_mini_3_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_f3e216512c",
+   "mix": "o_f3e216512c_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.4,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_mini_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_mini_5_legs": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_mini_6_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_mini_7_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_check_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_7a6b950441",
+   "mix": "o_7a6b950441_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_jade_check_1_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_cd3484697e",
+   "mix": "o_cd3484697e_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_jade_check_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_756a2e70a6",
+   "mix": "o_756a2e70a6_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 26.6,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_check_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_check_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_check_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_check_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_check_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_check_8_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_jade_check_9_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_classic_0_tee": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_585eb6cba7",
+   "mix": "o_585eb6cba7_mr",
+   "normal": "o_relief_tee",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 35.29,
+   "weave": 1,
+   "loose": 0.8
+  },
+  "o_d_classic_1_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_c8b7efe621",
+   "mix": "o_c8b7efe621_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_d_classic_2_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8a6151055c",
+   "mix": "o_8a6151055c_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_d_classic_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_classic_4_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_varsity_0_hoodie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_4c2eff5f08",
+   "mix": "o_4c2eff5f08_mr",
+   "normal": "o_relief_hoodie",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 47.84,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_d_varsity_1_jeans": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_d78e69af48",
+   "mix": "o_d78e69af48_mr",
+   "normal": "o_relief_jeans",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 42.12,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_d_varsity_2_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8a6151055c",
+   "mix": "o_8a6151055c_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_d_varsity_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_lumber_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_eb929f41ab",
+   "mix": "o_eb929f41ab_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_d_lumber_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_7e837a87f5",
+   "mix": "o_7e837a87f5_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_d_lumber_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_dcb09c3878",
+   "mix": "o_dcb09c3878_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_d_lumber_3_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_a4fa732be8",
+   "mix": "o_a4fa732be8_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_d_lumber_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_aloha_0_tee": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_76c3658f26",
+   "mix": "o_76c3658f26_mr",
+   "normal": "o_relief_tee",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 35.29,
+   "weave": 1,
+   "loose": 0.8
+  },
+  "o_d_aloha_1_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_d18a2f413f",
+   "mix": "o_d18a2f413f_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_d_aloha_2_dshoe": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_f6fff17095",
+   "mix": "o_f6fff17095_mr",
+   "normal": "o_relief_dshoe",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 22.11,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_aloha_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_aloha_4_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_bolt_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_c590a9f367",
+   "mix": "o_c590a9f367_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 0.07999999999999996,
+   "loose": 0.5
+  },
+  "o_d_bolt_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_08ffeed8b0",
+   "mix": "o_08ffeed8b0_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 0.07999999999999996,
+   "loose": 0.5
+  },
+  "o_d_bolt_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_9cb08b2460",
+   "mix": "o_9cb08b2460_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 0.07999999999999996,
+   "loose": 0.2
+  },
+  "o_d_bolt_3_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_cd3484697e",
+   "mix": "o_cd3484697e_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_d_bolt_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_bolt_5_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.45,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_woodland_0_hoodie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_31011c0da7",
+   "mix": "o_31011c0da7_mr",
+   "normal": "o_relief_hoodie",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 47.84,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_d_woodland_1_cargo": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_36b3f5e2dd",
+   "mix": "o_36b3f5e2dd_mr",
+   "normal": "o_relief_cargo",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 52.94,
+   "weave": 1,
+   "loose": 0.8
+  },
+  "o_d_woodland_2_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_cd3484697e",
+   "mix": "o_cd3484697e_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_d_woodland_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_gym_0_tee": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_82afbdff76",
+   "mix": "o_82afbdff76_mr",
+   "normal": "o_relief_tee",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 35.29,
+   "weave": 1,
+   "loose": 0.8
+  },
+  "o_d_gym_1_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_435b0dd74b",
+   "mix": "o_435b0dd74b_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_d_gym_2_dshoe": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_87fccc2b39",
+   "mix": "o_87fccc2b39_mr",
+   "normal": "o_relief_dshoe",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 22.11,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_d_gym_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_gym_4_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_kilt_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_b4e38a3019",
+   "mix": "o_b4e38a3019_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_d_kilt_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8502677013",
+   "mix": "o_8502677013_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_d_kilt_2_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_a4fa732be8",
+   "mix": "o_a4fa732be8_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_d_kilt_3_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_886b4951d4",
+   "mix": "o_886b4951d4_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 27.87,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_kilt_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_kilt_5_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_kilt_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_kilt_7_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_kilt_8_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_hoops_0_tee": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_22d881fc4b",
+   "mix": "o_22d881fc4b_mr",
+   "normal": "o_relief_tee",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 35.29,
+   "weave": 1,
+   "loose": 0.8
+  },
+  "o_d_hoops_1_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5d0e30b8c1",
+   "mix": "o_5d0e30b8c1_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_d_hoops_2_dshoe": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_e558ef9bd0",
+   "mix": "o_e558ef9bd0_mr",
+   "normal": "o_relief_dshoe",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 22.11,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_d_hoops_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_hoops_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_hoops_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_hoops_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_beach_0_tee": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_7c840f781e",
+   "mix": "o_7c840f781e_mr",
+   "normal": "o_relief_tee",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 35.29,
+   "weave": 1,
+   "loose": 0.8
+  },
+  "o_d_beach_1_cargo": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_6eec889150",
+   "mix": "o_6eec889150_mr",
+   "normal": "o_relief_cargo",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 52.94,
+   "weave": 1,
+   "loose": 0.8
+  },
+  "o_d_beach_2_dshoe": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_f6fff17095",
+   "mix": "o_f6fff17095_mr",
+   "normal": "o_relief_dshoe",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 22.11,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_beach_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_beach_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_beach_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_beach_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_biker_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_07d9217c68",
+   "mix": "o_07d9217c68_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 0.07999999999999996,
+   "loose": 0.5
+  },
+  "o_d_biker_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_14fa3fcd00",
+   "mix": "o_14fa3fcd00_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 0.07999999999999996,
+   "loose": 0.5
+  },
+  "o_d_biker_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_dcb09c3878",
+   "mix": "o_dcb09c3878_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_d_biker_3_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_cd3484697e",
+   "mix": "o_cd3484697e_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_d_biker_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_biker_5_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.42,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_fjord_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8b76228b8f",
+   "mix": "o_8b76228b8f_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_d_fjord_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_fe3be9cb78",
+   "mix": "o_fe3be9cb78_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_d_fjord_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_ffb0733b20",
+   "mix": "o_ffb0733b20_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_d_fjord_3_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_814e71e194",
+   "mix": "o_814e71e194_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_d_fjord_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_d_fjord_5_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.55,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_monster_0_hoodie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_a1a8d5d659",
+   "mix": "o_a1a8d5d659_mr",
+   "normal": "o_relief_hoodie",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 47.84,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_pixels_monster_1_jeans": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_64e7615ba2",
+   "mix": "o_64e7615ba2_mr",
+   "normal": "o_relief_jeans",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 42.12,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_monster_2_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_32738f9067",
+   "mix": "o_32738f9067_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_pixels_monster_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_camo_0_hoodie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_28768376ad",
+   "mix": "o_28768376ad_mr",
+   "normal": "o_relief_hoodie",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 47.84,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_pixels_camo_1_cargo": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_ded4247f39",
+   "mix": "o_ded4247f39_mr",
+   "normal": "o_relief_cargo",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 52.94,
+   "weave": 1,
+   "loose": 0.8
+  },
+  "o_pixels_camo_2_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_814e71e194",
+   "mix": "o_814e71e194_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_pixels_camo_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_heart_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5d547ccc73",
+   "mix": "o_5d547ccc73_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_heart_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_3695875be6",
+   "mix": "o_3695875be6_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_heart_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_b63e81156b",
+   "mix": "o_b63e81156b_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_pixels_heart_3_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_1a4f71ba68",
+   "mix": "o_1a4f71ba68_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_pixels_heart_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_heart_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_moss_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_7fc2cea11b",
+   "mix": "o_7fc2cea11b_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_moss_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_422fb4088a",
+   "mix": "o_422fb4088a_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_moss_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_dcb09c3878",
+   "mix": "o_dcb09c3878_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_pixels_moss_3_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_a4fa732be8",
+   "mix": "o_a4fa732be8_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_pixels_moss_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_seventies_0_hoodie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_53f7512c68",
+   "mix": "o_53f7512c68_mr",
+   "normal": "o_relief_hoodie",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 47.84,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_pixels_seventies_1_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5aad148517",
+   "mix": "o_5aad148517_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_pixels_seventies_2_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5efbd13f07",
+   "mix": "o_5efbd13f07_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_seventies_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_seventies_4_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_glitch_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_00b8cb333b",
+   "mix": "o_00b8cb333b_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_glitch_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_2a78319ea2",
+   "mix": "o_2a78319ea2_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_glitch_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_b63e81156b",
+   "mix": "o_b63e81156b_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_pixels_glitch_3_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_ccff4b061d",
+   "mix": "o_ccff4b061d_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_pixels_glitch_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_glitch_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_denim_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_0b91b6faa5",
+   "mix": "o_0b91b6faa5_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_denim_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_bfce1e2c67",
+   "mix": "o_bfce1e2c67_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_denim_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_dcb09c3878",
+   "mix": "o_dcb09c3878_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_pixels_denim_3_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5efbd13f07",
+   "mix": "o_5efbd13f07_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_denim_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_denim_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_summer_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_2c96efc1b9",
+   "mix": "o_2c96efc1b9_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_summer_1_cargo": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_ded4247f39",
+   "mix": "o_ded4247f39_mr",
+   "normal": "o_relief_cargo",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 52.94,
+   "weave": 1,
+   "loose": 0.8
+  },
+  "o_pixels_summer_2_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_32738f9067",
+   "mix": "o_32738f9067_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_pixels_summer_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_summer_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_summer_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_summer_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_summer_7_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_summer_8_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_kilt_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_00b8cb333b",
+   "mix": "o_00b8cb333b_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_kilt_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_2a78319ea2",
+   "mix": "o_2a78319ea2_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_kilt_2_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_cd3484697e",
+   "mix": "o_cd3484697e_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_pixels_kilt_3_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_f4076fa149",
+   "mix": "o_f4076fa149_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 25.83,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_kilt_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_kilt_5_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_kilt_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_kilt_7_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_kilt_8_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_wizard_0_hoodie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_e5a5be5560",
+   "mix": "o_e5a5be5560_mr",
+   "normal": "o_relief_hoodie",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 47.84,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_pixels_wizard_1_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_a4fa732be8",
+   "mix": "o_a4fa732be8_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_pixels_wizard_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_aa82b85846",
+   "mix": "o_aa82b85846_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 55.95,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_wizard_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_wizard_4_legs": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_wizard_5_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_arcade_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_20684bde45",
+   "mix": "o_20684bde45_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 0.07999999999999996,
+   "loose": 0.5
+  },
+  "o_pixels_arcade_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_298604032a",
+   "mix": "o_298604032a_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 0.07999999999999996,
+   "loose": 0.5
+  },
+  "o_pixels_arcade_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_b63e81156b",
+   "mix": "o_b63e81156b_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_pixels_arcade_3_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_32738f9067",
+   "mix": "o_32738f9067_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_pixels_arcade_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_arcade_5_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.42,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_retro_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5710ac9270",
+   "mix": "o_5710ac9270_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_retro_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_4d7cd6eba1",
+   "mix": "o_4d7cd6eba1_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_pixels_retro_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_ffb0733b20",
+   "mix": "o_ffb0733b20_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_pixels_retro_3_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_5efbd13f07",
+   "mix": "o_5efbd13f07_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_retro_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_retro_5_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_pixels_retro_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_varsity_0_hoodie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_26bde2dee0",
+   "mix": "o_26bde2dee0_mr",
+   "normal": "o_relief_hoodie",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 47.84,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_robin_varsity_1_jeans": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_bf7f1eeb73",
+   "mix": "o_bf7f1eeb73_mr",
+   "normal": "o_relief_jeans",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 42.12,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_varsity_2_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_f6946fd0b8",
+   "mix": "o_f6946fd0b8_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_robin_varsity_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_meadow_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_865574cd9f",
+   "mix": "o_865574cd9f_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_meadow_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_7f6b9e82d0",
+   "mix": "o_7f6b9e82d0_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_meadow_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_d055bfdbfb",
+   "mix": "o_d055bfdbfb_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_robin_meadow_3_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_db4b5b8d86",
+   "mix": "o_db4b5b8d86_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_robin_meadow_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_meadow_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_breton_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_3edca069b3",
+   "mix": "o_3edca069b3_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_breton_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_7756e72d11",
+   "mix": "o_7756e72d11_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_breton_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_64b1221f81",
+   "mix": "o_64b1221f81_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_robin_breton_3_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_f6946fd0b8",
+   "mix": "o_f6946fd0b8_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_robin_breton_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_breton_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_autumn_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_dfbd5a5a7f",
+   "mix": "o_dfbd5a5a7f_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_autumn_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_83308328f4",
+   "mix": "o_83308328f4_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_autumn_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_d29410c5ca",
+   "mix": "o_d29410c5ca_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_robin_autumn_3_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_a4fa732be8",
+   "mix": "o_a4fa732be8_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_robin_autumn_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_swirl_0_hoodie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_6fe9e59e04",
+   "mix": "o_6fe9e59e04_mr",
+   "normal": "o_relief_hoodie",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 47.84,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_robin_swirl_1_jeans": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_0c34d1d5ec",
+   "mix": "o_0c34d1d5ec_mr",
+   "normal": "o_relief_jeans",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 42.12,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_swirl_2_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8a6151055c",
+   "mix": "o_8a6151055c_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_robin_swirl_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_denim_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_0b91b6faa5",
+   "mix": "o_0b91b6faa5_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_denim_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_bfce1e2c67",
+   "mix": "o_bfce1e2c67_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_denim_2_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_b63e81156b",
+   "mix": "o_b63e81156b_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_robin_denim_3_boots": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_814e71e194",
+   "mix": "o_814e71e194_mr",
+   "normal": "o_relief_boots",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.05,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_robin_denim_4_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_sunny_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_cd7e11f986",
+   "mix": "o_cd7e11f986_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_sunny_1_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_386d68338f",
+   "mix": "o_386d68338f_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 69.16,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_sunny_2_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_sunny_3_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_sunny_4_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_sunny_5_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.42,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_sunny_6_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_sunny_7_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_polka_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_9fdf069f84",
+   "mix": "o_9fdf069f84_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_polka_1_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_f9b69096b5",
+   "mix": "o_f9b69096b5_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 91.05,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_polka_2_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_polka_3_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_polka_4_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_polka_5_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.34,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_polka_6_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_polka_7_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_polka_8_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_lilac_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_3425e0e047",
+   "mix": "o_3425e0e047_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_lilac_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_28ff15fc3d",
+   "mix": "o_28ff15fc3d_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_lilac_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_1a6801e5b3",
+   "mix": "o_1a6801e5b3_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 28.22,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_lilac_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_lilac_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_lilac_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_lilac_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_lilac_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_lilac_8_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.34,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boho_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_c823f65a41",
+   "mix": "o_c823f65a41_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_boho_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_573ffeba76",
+   "mix": "o_573ffeba76_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_boho_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_264ac8d572",
+   "mix": "o_264ac8d572_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 53.97,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boho_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boho_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boho_5_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boho_6_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.5,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_chestnut_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_37031b0e0b",
+   "mix": "o_37031b0e0b_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_chestnut_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_561102b13e",
+   "mix": "o_561102b13e_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_chestnut_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_6a07b58cf6",
+   "mix": "o_6a07b58cf6_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 24.73,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_chestnut_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_chestnut_4_legs": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.8,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_chestnut_5_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_chestnut_6_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.5,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_chestnut_7_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_picnic_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_28862019af",
+   "mix": "o_28862019af_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_picnic_1_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8a6151055c",
+   "mix": "o_8a6151055c_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_robin_picnic_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_2b02154eee",
+   "mix": "o_2b02154eee_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 58.25,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_picnic_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_picnic_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_picnic_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_picnic_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_picnic_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_picnic_8_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_picnic_9_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_picnic_10_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_garden_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_d56da50bc0",
+   "mix": "o_d56da50bc0_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_garden_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_c2ee47d1fd",
+   "mix": "o_c2ee47d1fd_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_garden_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8418c2a164",
+   "mix": "o_8418c2a164_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 70.67,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_garden_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_garden_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_garden_5_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_garden_6_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.5,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boardwalk_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_f172e515a2",
+   "mix": "o_f172e515a2_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_boardwalk_1_slim": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_d055bfdbfb",
+   "mix": "o_d055bfdbfb_mr",
+   "normal": "o_relief_slim",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 46.91,
+   "weave": 1,
+   "loose": 0.2
+  },
+  "o_robin_boardwalk_2_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_1a4f71ba68",
+   "mix": "o_1a4f71ba68_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_robin_boardwalk_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boardwalk_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boardwalk_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boardwalk_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boardwalk_7_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_boardwalk_8_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_academy_0_sleeve": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_95f685355b",
+   "mix": "o_95f685355b_mr",
+   "normal": "o_relief_sleeve",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 50.47,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_academy_1_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_337a7a8332",
+   "mix": "o_337a7a8332_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_academy_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_74f270634c",
+   "mix": "o_74f270634c_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 27.82,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_academy_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_academy_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_academy_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_academy_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_academy_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_academy_8_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.28,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_academy_9_tie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.86,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_academy_10_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_78d22ba2f9",
+   "mix": "o_78d22ba2f9_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_bell_1_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_0a58b6240b",
+   "mix": "o_0a58b6240b_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 27.93,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_2_tied": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.97,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 1
+  },
+  "o_robin_bell_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_8_shoes": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.34,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_9_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_10_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_11_bag": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_12_collar": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_bell_13_tie": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.86,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_milk_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_3b459e4e92",
+   "mix": "o_3b459e4e92_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_milk_1_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_8a6151055c",
+   "mix": "o_8a6151055c_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_robin_milk_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_97f3012a29",
+   "mix": "o_97f3012a29_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 27.53,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_milk_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_milk_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_milk_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_milk_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_milk_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_milk_8_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_milk_9_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_cola_0_vest": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_27b4fedebb",
+   "mix": "o_27b4fedebb_mr",
+   "normal": "o_relief_vest",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 34.84,
+   "weave": 1,
+   "loose": 0.5
+  },
+  "o_robin_cola_1_sneak": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_1a4f71ba68",
+   "mix": "o_1a4f71ba68_mr",
+   "normal": "o_relief_sneak",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.48,
+   "weave": 0.07999999999999996,
+   "loose": 0
+  },
+  "o_robin_cola_2_skirt": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": "o_dc47c1eb56",
+   "mix": "o_dc47c1eb56_mr",
+   "normal": "o_relief_skirt",
+   "normalScale": 1,
+   "two": true,
+   "painted": false,
+   "tile": 23.06,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_cola_3_skin": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_cola_4_legs": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.58,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_cola_5_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_cola_6_sock": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.95,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_cola_7_under": {
+   "type": "cloth",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.9,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_cola_8_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  },
+  "o_robin_cola_9_arm": {
+   "type": "skin",
+   "face": true,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "rough": 0.62,
+   "alpha": 1,
+   "map": null,
+   "mix": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": true,
+   "tile": 0,
+   "weave": 1,
+   "loose": 0
+  }
+ },
+ "pictures": {
+  "o_relief_boots": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_boots.jpg"
+  },
+  "o_relief_cargo": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_cargo.jpg"
+  },
+  "o_relief_dshoe": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_dshoe.jpg"
+  },
+  "o_relief_hoodie": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_hoodie.jpg"
+  },
+  "o_relief_jeans": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_jeans.jpg"
+  },
+  "o_relief_skirt": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_skirt.jpg"
+  },
+  "o_relief_sleeve": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_sleeve.jpg"
+  },
+  "o_relief_slim": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_slim.jpg"
+  },
+  "o_relief_sneak": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_sneak.jpg"
+  },
+  "o_relief_tee": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_tee.jpg"
+  },
+  "o_relief_vest": {
+   "flat": "relief",
+   "green": true,
+   "file": "o_relief_vest.jpg"
+  },
+  "o_96f69211a5": {
+   "flat": false,
+   "green": false,
+   "file": "o_96f69211a5.jpg"
+  },
+  "o_96f69211a5_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_96f69211a5_mr.jpg"
+  },
+  "o_b63e81156b": {
+   "flat": false,
+   "green": false,
+   "file": "o_b63e81156b.jpg"
+  },
+  "o_b63e81156b_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_b63e81156b_mr.jpg"
+  },
+  "o_db4b5b8d86": {
+   "flat": false,
+   "green": false,
+   "file": "o_db4b5b8d86.jpg"
+  },
+  "o_db4b5b8d86_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_db4b5b8d86_mr.jpg"
+  },
+  "o_c558d51125": {
+   "flat": false,
+   "green": false,
+   "file": "o_c558d51125.jpg"
+  },
+  "o_c558d51125_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_c558d51125_mr.jpg"
+  },
+  "o_becf714062": {
+   "flat": false,
+   "green": false,
+   "file": "o_becf714062.jpg"
+  },
+  "o_becf714062_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_becf714062_mr.jpg"
+  },
+  "o_e2dd6222d6": {
+   "flat": false,
+   "green": false,
+   "file": "o_e2dd6222d6.jpg"
+  },
+  "o_e2dd6222d6_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_e2dd6222d6_mr.jpg"
+  },
+  "o_cd3484697e": {
+   "flat": false,
+   "green": false,
+   "file": "o_cd3484697e.jpg"
+  },
+  "o_cd3484697e_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_cd3484697e_mr.jpg"
+  },
+  "o_3edca069b3": {
+   "flat": false,
+   "green": false,
+   "file": "o_3edca069b3.jpg"
+  },
+  "o_3edca069b3_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_3edca069b3_mr.jpg"
+  },
+  "o_7756e72d11": {
+   "flat": false,
+   "green": false,
+   "file": "o_7756e72d11.jpg"
+  },
+  "o_7756e72d11_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_7756e72d11_mr.jpg"
+  },
+  "o_c8b7efe621": {
+   "flat": false,
+   "green": false,
+   "file": "o_c8b7efe621.jpg"
+  },
+  "o_c8b7efe621_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_c8b7efe621_mr.jpg"
+  },
+  "o_1a4f71ba68": {
+   "flat": false,
+   "green": false,
+   "file": "o_1a4f71ba68.jpg"
+  },
+  "o_1a4f71ba68_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_1a4f71ba68_mr.jpg"
+  },
+  "o_fb525a7790": {
+   "flat": false,
+   "green": false,
+   "file": "o_fb525a7790.jpg"
+  },
+  "o_fb525a7790_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_fb525a7790_mr.jpg"
+  },
+  "o_47ec3fc539": {
+   "flat": false,
+   "green": false,
+   "file": "o_47ec3fc539.jpg"
+  },
+  "o_47ec3fc539_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_47ec3fc539_mr.jpg"
+  },
+  "o_814e71e194": {
+   "flat": false,
+   "green": false,
+   "file": "o_814e71e194.jpg"
+  },
+  "o_814e71e194_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_814e71e194_mr.jpg"
+  },
+  "o_f4db58a2b6": {
+   "flat": false,
+   "green": false,
+   "file": "o_f4db58a2b6.jpg"
+  },
+  "o_f4db58a2b6_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_f4db58a2b6_mr.jpg"
+  },
+  "o_7d66f161c4": {
+   "flat": false,
+   "green": false,
+   "file": "o_7d66f161c4.jpg"
+  },
+  "o_7d66f161c4_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_7d66f161c4_mr.jpg"
+  },
+  "o_e3a3afdf95": {
+   "flat": false,
+   "green": false,
+   "file": "o_e3a3afdf95.jpg"
+  },
+  "o_e3a3afdf95_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_e3a3afdf95_mr.jpg"
+  },
+  "o_498d731d9c": {
+   "flat": false,
+   "green": false,
+   "file": "o_498d731d9c.jpg"
+  },
+  "o_498d731d9c_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_498d731d9c_mr.jpg"
+  },
+  "o_8aae96d831": {
+   "flat": false,
+   "green": false,
+   "file": "o_8aae96d831.jpg"
+  },
+  "o_8aae96d831_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_8aae96d831_mr.jpg"
+  },
+  "o_a0346704ae": {
+   "flat": false,
+   "green": false,
+   "file": "o_a0346704ae.jpg"
+  },
+  "o_a0346704ae_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_a0346704ae_mr.jpg"
+  },
+  "o_5cc4c23713": {
+   "flat": false,
+   "green": false,
+   "file": "o_5cc4c23713.jpg"
+  },
+  "o_5cc4c23713_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_5cc4c23713_mr.jpg"
+  },
+  "o_b7a89630a0": {
+   "flat": false,
+   "green": false,
+   "file": "o_b7a89630a0.jpg"
+  },
+  "o_b7a89630a0_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_b7a89630a0_mr.jpg"
+  },
+  "o_20652467ed": {
+   "flat": false,
+   "green": false,
+   "file": "o_20652467ed.jpg"
+  },
+  "o_20652467ed_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_20652467ed_mr.jpg"
+  },
+  "o_68daa318c4": {
+   "flat": false,
+   "green": false,
+   "file": "o_68daa318c4.jpg"
+  },
+  "o_68daa318c4_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_68daa318c4_mr.jpg"
+  },
+  "o_40b4b003c7": {
+   "flat": false,
+   "green": false,
+   "file": "o_40b4b003c7.jpg"
+  },
+  "o_40b4b003c7_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_40b4b003c7_mr.jpg"
+  },
+  "o_aef30ddecc": {
+   "flat": false,
+   "green": false,
+   "file": "o_aef30ddecc.jpg"
+  },
+  "o_aef30ddecc_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_aef30ddecc_mr.jpg"
+  },
+  "o_e9aa6ead78": {
+   "flat": false,
+   "green": false,
+   "file": "o_e9aa6ead78.jpg"
+  },
+  "o_e9aa6ead78_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_e9aa6ead78_mr.jpg"
+  },
+  "o_5c97f3e0e1": {
+   "flat": false,
+   "green": false,
+   "file": "o_5c97f3e0e1.jpg"
+  },
+  "o_5c97f3e0e1_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_5c97f3e0e1_mr.jpg"
+  },
+  "o_d67c19be80": {
+   "flat": false,
+   "green": false,
+   "file": "o_d67c19be80.jpg"
+  },
+  "o_d67c19be80_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_d67c19be80_mr.jpg"
+  },
+  "o_95f685355b": {
+   "flat": false,
+   "green": false,
+   "file": "o_95f685355b.jpg"
+  },
+  "o_95f685355b_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_95f685355b_mr.jpg"
+  },
+  "o_8af92581bd": {
+   "flat": false,
+   "green": false,
+   "file": "o_8af92581bd.jpg"
+  },
+  "o_8af92581bd_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_8af92581bd_mr.jpg"
+  },
+  "o_56fbd34052": {
+   "flat": false,
+   "green": false,
+   "file": "o_56fbd34052.jpg"
+  },
+  "o_56fbd34052_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_56fbd34052_mr.jpg"
+  },
+  "o_88d69e8c81": {
+   "flat": false,
+   "green": false,
+   "file": "o_88d69e8c81.jpg"
+  },
+  "o_88d69e8c81_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_88d69e8c81_mr.jpg"
+  },
+  "o_7b1f4c96c2": {
+   "flat": false,
+   "green": false,
+   "file": "o_7b1f4c96c2.jpg"
+  },
+  "o_7b1f4c96c2_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_7b1f4c96c2_mr.jpg"
+  },
+  "o_3c3bf2be6c": {
+   "flat": false,
+   "green": false,
+   "file": "o_3c3bf2be6c.jpg"
+  },
+  "o_3c3bf2be6c_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_3c3bf2be6c_mr.jpg"
+  },
+  "o_4463cd7e89": {
+   "flat": false,
+   "green": false,
+   "file": "o_4463cd7e89.jpg"
+  },
+  "o_4463cd7e89_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_4463cd7e89_mr.jpg"
+  },
+  "o_8a6151055c": {
+   "flat": false,
+   "green": false,
+   "file": "o_8a6151055c.jpg"
+  },
+  "o_8a6151055c_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_8a6151055c_mr.jpg"
+  },
+  "o_f82cd3c493": {
+   "flat": false,
+   "green": false,
+   "file": "o_f82cd3c493.jpg"
+  },
+  "o_f82cd3c493_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_f82cd3c493_mr.jpg"
+  },
+  "o_5c6ae3b521": {
+   "flat": false,
+   "green": false,
+   "file": "o_5c6ae3b521.jpg"
+  },
+  "o_5c6ae3b521_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_5c6ae3b521_mr.jpg"
+  },
+  "o_5016d715d9": {
+   "flat": false,
+   "green": false,
+   "file": "o_5016d715d9.jpg"
+  },
+  "o_5016d715d9_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_5016d715d9_mr.jpg"
+  },
+  "o_fbcf534b8f": {
+   "flat": false,
+   "green": false,
+   "file": "o_fbcf534b8f.jpg"
+  },
+  "o_fbcf534b8f_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_fbcf534b8f_mr.jpg"
+  },
+  "o_78d22ba2f9": {
+   "flat": false,
+   "green": false,
+   "file": "o_78d22ba2f9.jpg"
+  },
+  "o_78d22ba2f9_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_78d22ba2f9_mr.jpg"
+  },
+  "o_47e39b0a7c": {
+   "flat": false,
+   "green": false,
+   "file": "o_47e39b0a7c.jpg"
+  },
+  "o_47e39b0a7c_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_47e39b0a7c_mr.jpg"
+  },
+  "o_f3e216512c": {
+   "flat": false,
+   "green": false,
+   "file": "o_f3e216512c.jpg"
+  },
+  "o_f3e216512c_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_f3e216512c_mr.jpg"
+  },
+  "o_7a6b950441": {
+   "flat": false,
+   "green": false,
+   "file": "o_7a6b950441.jpg"
+  },
+  "o_7a6b950441_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_7a6b950441_mr.jpg"
+  },
+  "o_756a2e70a6": {
+   "flat": false,
+   "green": false,
+   "file": "o_756a2e70a6.jpg"
+  },
+  "o_756a2e70a6_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_756a2e70a6_mr.jpg"
+  },
+  "o_585eb6cba7": {
+   "flat": false,
+   "green": false,
+   "file": "o_585eb6cba7.jpg"
+  },
+  "o_585eb6cba7_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_585eb6cba7_mr.jpg"
+  },
+  "o_4c2eff5f08": {
+   "flat": false,
+   "green": false,
+   "file": "o_4c2eff5f08.jpg"
+  },
+  "o_4c2eff5f08_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_4c2eff5f08_mr.jpg"
+  },
+  "o_d78e69af48": {
+   "flat": false,
+   "green": false,
+   "file": "o_d78e69af48.jpg"
+  },
+  "o_d78e69af48_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_d78e69af48_mr.jpg"
+  },
+  "o_eb929f41ab": {
+   "flat": false,
+   "green": false,
+   "file": "o_eb929f41ab.jpg"
+  },
+  "o_eb929f41ab_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_eb929f41ab_mr.jpg"
+  },
+  "o_7e837a87f5": {
+   "flat": false,
+   "green": false,
+   "file": "o_7e837a87f5.jpg"
+  },
+  "o_7e837a87f5_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_7e837a87f5_mr.jpg"
+  },
+  "o_dcb09c3878": {
+   "flat": false,
+   "green": false,
+   "file": "o_dcb09c3878.jpg"
+  },
+  "o_dcb09c3878_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_dcb09c3878_mr.jpg"
+  },
+  "o_a4fa732be8": {
+   "flat": false,
+   "green": false,
+   "file": "o_a4fa732be8.jpg"
+  },
+  "o_a4fa732be8_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_a4fa732be8_mr.jpg"
+  },
+  "o_76c3658f26": {
+   "flat": false,
+   "green": false,
+   "file": "o_76c3658f26.jpg"
+  },
+  "o_76c3658f26_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_76c3658f26_mr.jpg"
+  },
+  "o_d18a2f413f": {
+   "flat": false,
+   "green": false,
+   "file": "o_d18a2f413f.jpg"
+  },
+  "o_d18a2f413f_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_d18a2f413f_mr.jpg"
+  },
+  "o_f6fff17095": {
+   "flat": false,
+   "green": false,
+   "file": "o_f6fff17095.jpg"
+  },
+  "o_f6fff17095_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_f6fff17095_mr.jpg"
+  },
+  "o_c590a9f367": {
+   "flat": false,
+   "green": false,
+   "file": "o_c590a9f367.jpg"
+  },
+  "o_c590a9f367_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_c590a9f367_mr.jpg"
+  },
+  "o_08ffeed8b0": {
+   "flat": false,
+   "green": false,
+   "file": "o_08ffeed8b0.jpg"
+  },
+  "o_08ffeed8b0_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_08ffeed8b0_mr.jpg"
+  },
+  "o_9cb08b2460": {
+   "flat": false,
+   "green": false,
+   "file": "o_9cb08b2460.jpg"
+  },
+  "o_9cb08b2460_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_9cb08b2460_mr.jpg"
+  },
+  "o_31011c0da7": {
+   "flat": false,
+   "green": false,
+   "file": "o_31011c0da7.jpg"
+  },
+  "o_31011c0da7_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_31011c0da7_mr.jpg"
+  },
+  "o_36b3f5e2dd": {
+   "flat": false,
+   "green": false,
+   "file": "o_36b3f5e2dd.jpg"
+  },
+  "o_36b3f5e2dd_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_36b3f5e2dd_mr.jpg"
+  },
+  "o_82afbdff76": {
+   "flat": false,
+   "green": false,
+   "file": "o_82afbdff76.jpg"
+  },
+  "o_82afbdff76_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_82afbdff76_mr.jpg"
+  },
+  "o_435b0dd74b": {
+   "flat": false,
+   "green": false,
+   "file": "o_435b0dd74b.jpg"
+  },
+  "o_435b0dd74b_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_435b0dd74b_mr.jpg"
+  },
+  "o_87fccc2b39": {
+   "flat": false,
+   "green": false,
+   "file": "o_87fccc2b39.jpg"
+  },
+  "o_87fccc2b39_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_87fccc2b39_mr.jpg"
+  },
+  "o_b4e38a3019": {
+   "flat": false,
+   "green": false,
+   "file": "o_b4e38a3019.jpg"
+  },
+  "o_b4e38a3019_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_b4e38a3019_mr.jpg"
+  },
+  "o_8502677013": {
+   "flat": false,
+   "green": false,
+   "file": "o_8502677013.jpg"
+  },
+  "o_8502677013_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_8502677013_mr.jpg"
+  },
+  "o_886b4951d4": {
+   "flat": false,
+   "green": false,
+   "file": "o_886b4951d4.jpg"
+  },
+  "o_886b4951d4_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_886b4951d4_mr.jpg"
+  },
+  "o_22d881fc4b": {
+   "flat": false,
+   "green": false,
+   "file": "o_22d881fc4b.jpg"
+  },
+  "o_22d881fc4b_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_22d881fc4b_mr.jpg"
+  },
+  "o_5d0e30b8c1": {
+   "flat": false,
+   "green": false,
+   "file": "o_5d0e30b8c1.jpg"
+  },
+  "o_5d0e30b8c1_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_5d0e30b8c1_mr.jpg"
+  },
+  "o_e558ef9bd0": {
+   "flat": false,
+   "green": false,
+   "file": "o_e558ef9bd0.jpg"
+  },
+  "o_e558ef9bd0_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_e558ef9bd0_mr.jpg"
+  },
+  "o_7c840f781e": {
+   "flat": false,
+   "green": false,
+   "file": "o_7c840f781e.jpg"
+  },
+  "o_7c840f781e_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_7c840f781e_mr.jpg"
+  },
+  "o_6eec889150": {
+   "flat": false,
+   "green": false,
+   "file": "o_6eec889150.jpg"
+  },
+  "o_6eec889150_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_6eec889150_mr.jpg"
+  },
+  "o_07d9217c68": {
+   "flat": false,
+   "green": false,
+   "file": "o_07d9217c68.jpg"
+  },
+  "o_07d9217c68_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_07d9217c68_mr.jpg"
+  },
+  "o_14fa3fcd00": {
+   "flat": false,
+   "green": false,
+   "file": "o_14fa3fcd00.jpg"
+  },
+  "o_14fa3fcd00_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_14fa3fcd00_mr.jpg"
+  },
+  "o_8b76228b8f": {
+   "flat": false,
+   "green": false,
+   "file": "o_8b76228b8f.jpg"
+  },
+  "o_8b76228b8f_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_8b76228b8f_mr.jpg"
+  },
+  "o_fe3be9cb78": {
+   "flat": false,
+   "green": false,
+   "file": "o_fe3be9cb78.jpg"
+  },
+  "o_fe3be9cb78_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_fe3be9cb78_mr.jpg"
+  },
+  "o_ffb0733b20": {
+   "flat": false,
+   "green": false,
+   "file": "o_ffb0733b20.jpg"
+  },
+  "o_ffb0733b20_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_ffb0733b20_mr.jpg"
+  },
+  "o_a1a8d5d659": {
+   "flat": false,
+   "green": false,
+   "file": "o_a1a8d5d659.jpg"
+  },
+  "o_a1a8d5d659_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_a1a8d5d659_mr.jpg"
+  },
+  "o_64e7615ba2": {
+   "flat": false,
+   "green": false,
+   "file": "o_64e7615ba2.jpg"
+  },
+  "o_64e7615ba2_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_64e7615ba2_mr.jpg"
+  },
+  "o_32738f9067": {
+   "flat": false,
+   "green": false,
+   "file": "o_32738f9067.jpg"
+  },
+  "o_32738f9067_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_32738f9067_mr.jpg"
+  },
+  "o_28768376ad": {
+   "flat": false,
+   "green": false,
+   "file": "o_28768376ad.jpg"
+  },
+  "o_28768376ad_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_28768376ad_mr.jpg"
+  },
+  "o_ded4247f39": {
+   "flat": false,
+   "green": false,
+   "file": "o_ded4247f39.jpg"
+  },
+  "o_ded4247f39_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_ded4247f39_mr.jpg"
+  },
+  "o_5d547ccc73": {
+   "flat": false,
+   "green": false,
+   "file": "o_5d547ccc73.jpg"
+  },
+  "o_5d547ccc73_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_5d547ccc73_mr.jpg"
+  },
+  "o_3695875be6": {
+   "flat": false,
+   "green": false,
+   "file": "o_3695875be6.jpg"
+  },
+  "o_3695875be6_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_3695875be6_mr.jpg"
+  },
+  "o_7fc2cea11b": {
+   "flat": false,
+   "green": false,
+   "file": "o_7fc2cea11b.jpg"
+  },
+  "o_7fc2cea11b_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_7fc2cea11b_mr.jpg"
+  },
+  "o_422fb4088a": {
+   "flat": false,
+   "green": false,
+   "file": "o_422fb4088a.jpg"
+  },
+  "o_422fb4088a_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_422fb4088a_mr.jpg"
+  },
+  "o_53f7512c68": {
+   "flat": false,
+   "green": false,
+   "file": "o_53f7512c68.jpg"
+  },
+  "o_53f7512c68_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_53f7512c68_mr.jpg"
+  },
+  "o_5aad148517": {
+   "flat": false,
+   "green": false,
+   "file": "o_5aad148517.jpg"
+  },
+  "o_5aad148517_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_5aad148517_mr.jpg"
+  },
+  "o_5efbd13f07": {
+   "flat": false,
+   "green": false,
+   "file": "o_5efbd13f07.jpg"
+  },
+  "o_5efbd13f07_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_5efbd13f07_mr.jpg"
+  },
+  "o_00b8cb333b": {
+   "flat": false,
+   "green": false,
+   "file": "o_00b8cb333b.jpg"
+  },
+  "o_00b8cb333b_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_00b8cb333b_mr.jpg"
+  },
+  "o_2a78319ea2": {
+   "flat": false,
+   "green": false,
+   "file": "o_2a78319ea2.jpg"
+  },
+  "o_2a78319ea2_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_2a78319ea2_mr.jpg"
+  },
+  "o_ccff4b061d": {
+   "flat": false,
+   "green": false,
+   "file": "o_ccff4b061d.jpg"
+  },
+  "o_ccff4b061d_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_ccff4b061d_mr.jpg"
+  },
+  "o_0b91b6faa5": {
+   "flat": false,
+   "green": false,
+   "file": "o_0b91b6faa5.jpg"
+  },
+  "o_0b91b6faa5_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_0b91b6faa5_mr.jpg"
+  },
+  "o_bfce1e2c67": {
+   "flat": false,
+   "green": false,
+   "file": "o_bfce1e2c67.jpg"
+  },
+  "o_bfce1e2c67_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_bfce1e2c67_mr.jpg"
+  },
+  "o_2c96efc1b9": {
+   "flat": false,
+   "green": false,
+   "file": "o_2c96efc1b9.jpg"
+  },
+  "o_2c96efc1b9_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_2c96efc1b9_mr.jpg"
+  },
+  "o_f4076fa149": {
+   "flat": false,
+   "green": false,
+   "file": "o_f4076fa149.jpg"
+  },
+  "o_f4076fa149_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_f4076fa149_mr.jpg"
+  },
+  "o_e5a5be5560": {
+   "flat": false,
+   "green": false,
+   "file": "o_e5a5be5560.jpg"
+  },
+  "o_e5a5be5560_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_e5a5be5560_mr.jpg"
+  },
+  "o_aa82b85846": {
+   "flat": false,
+   "green": false,
+   "file": "o_aa82b85846.jpg"
+  },
+  "o_aa82b85846_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_aa82b85846_mr.jpg"
+  },
+  "o_20684bde45": {
+   "flat": false,
+   "green": false,
+   "file": "o_20684bde45.jpg"
+  },
+  "o_20684bde45_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_20684bde45_mr.jpg"
+  },
+  "o_298604032a": {
+   "flat": false,
+   "green": false,
+   "file": "o_298604032a.jpg"
+  },
+  "o_298604032a_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_298604032a_mr.jpg"
+  },
+  "o_5710ac9270": {
+   "flat": false,
+   "green": false,
+   "file": "o_5710ac9270.jpg"
+  },
+  "o_5710ac9270_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_5710ac9270_mr.jpg"
+  },
+  "o_4d7cd6eba1": {
+   "flat": false,
+   "green": false,
+   "file": "o_4d7cd6eba1.jpg"
+  },
+  "o_4d7cd6eba1_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_4d7cd6eba1_mr.jpg"
+  },
+  "o_26bde2dee0": {
+   "flat": false,
+   "green": false,
+   "file": "o_26bde2dee0.jpg"
+  },
+  "o_26bde2dee0_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_26bde2dee0_mr.jpg"
+  },
+  "o_bf7f1eeb73": {
+   "flat": false,
+   "green": false,
+   "file": "o_bf7f1eeb73.jpg"
+  },
+  "o_bf7f1eeb73_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_bf7f1eeb73_mr.jpg"
+  },
+  "o_f6946fd0b8": {
+   "flat": false,
+   "green": false,
+   "file": "o_f6946fd0b8.jpg"
+  },
+  "o_f6946fd0b8_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_f6946fd0b8_mr.jpg"
+  },
+  "o_865574cd9f": {
+   "flat": false,
+   "green": false,
+   "file": "o_865574cd9f.jpg"
+  },
+  "o_865574cd9f_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_865574cd9f_mr.jpg"
+  },
+  "o_7f6b9e82d0": {
+   "flat": false,
+   "green": false,
+   "file": "o_7f6b9e82d0.jpg"
+  },
+  "o_7f6b9e82d0_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_7f6b9e82d0_mr.jpg"
+  },
+  "o_d055bfdbfb": {
+   "flat": false,
+   "green": false,
+   "file": "o_d055bfdbfb.jpg"
+  },
+  "o_d055bfdbfb_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_d055bfdbfb_mr.jpg"
+  },
+  "o_64b1221f81": {
+   "flat": false,
+   "green": false,
+   "file": "o_64b1221f81.jpg"
+  },
+  "o_64b1221f81_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_64b1221f81_mr.jpg"
+  },
+  "o_dfbd5a5a7f": {
+   "flat": false,
+   "green": false,
+   "file": "o_dfbd5a5a7f.jpg"
+  },
+  "o_dfbd5a5a7f_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_dfbd5a5a7f_mr.jpg"
+  },
+  "o_83308328f4": {
+   "flat": false,
+   "green": false,
+   "file": "o_83308328f4.jpg"
+  },
+  "o_83308328f4_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_83308328f4_mr.jpg"
+  },
+  "o_d29410c5ca": {
+   "flat": false,
+   "green": false,
+   "file": "o_d29410c5ca.jpg"
+  },
+  "o_d29410c5ca_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_d29410c5ca_mr.jpg"
+  },
+  "o_6fe9e59e04": {
+   "flat": false,
+   "green": false,
+   "file": "o_6fe9e59e04.jpg"
+  },
+  "o_6fe9e59e04_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_6fe9e59e04_mr.jpg"
+  },
+  "o_0c34d1d5ec": {
+   "flat": false,
+   "green": false,
+   "file": "o_0c34d1d5ec.jpg"
+  },
+  "o_0c34d1d5ec_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_0c34d1d5ec_mr.jpg"
+  },
+  "o_cd7e11f986": {
+   "flat": false,
+   "green": false,
+   "file": "o_cd7e11f986.jpg"
+  },
+  "o_cd7e11f986_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_cd7e11f986_mr.jpg"
+  },
+  "o_386d68338f": {
+   "flat": false,
+   "green": false,
+   "file": "o_386d68338f.jpg"
+  },
+  "o_386d68338f_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_386d68338f_mr.jpg"
+  },
+  "o_9fdf069f84": {
+   "flat": false,
+   "green": false,
+   "file": "o_9fdf069f84.jpg"
+  },
+  "o_9fdf069f84_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_9fdf069f84_mr.jpg"
+  },
+  "o_f9b69096b5": {
+   "flat": false,
+   "green": false,
+   "file": "o_f9b69096b5.jpg"
+  },
+  "o_f9b69096b5_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_f9b69096b5_mr.jpg"
+  },
+  "o_3425e0e047": {
+   "flat": false,
+   "green": false,
+   "file": "o_3425e0e047.jpg"
+  },
+  "o_3425e0e047_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_3425e0e047_mr.jpg"
+  },
+  "o_28ff15fc3d": {
+   "flat": false,
+   "green": false,
+   "file": "o_28ff15fc3d.jpg"
+  },
+  "o_28ff15fc3d_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_28ff15fc3d_mr.jpg"
+  },
+  "o_1a6801e5b3": {
+   "flat": false,
+   "green": false,
+   "file": "o_1a6801e5b3.jpg"
+  },
+  "o_1a6801e5b3_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_1a6801e5b3_mr.jpg"
+  },
+  "o_c823f65a41": {
+   "flat": false,
+   "green": false,
+   "file": "o_c823f65a41.jpg"
+  },
+  "o_c823f65a41_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_c823f65a41_mr.jpg"
+  },
+  "o_573ffeba76": {
+   "flat": false,
+   "green": false,
+   "file": "o_573ffeba76.jpg"
+  },
+  "o_573ffeba76_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_573ffeba76_mr.jpg"
+  },
+  "o_264ac8d572": {
+   "flat": false,
+   "green": false,
+   "file": "o_264ac8d572.jpg"
+  },
+  "o_264ac8d572_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_264ac8d572_mr.jpg"
+  },
+  "o_37031b0e0b": {
+   "flat": false,
+   "green": false,
+   "file": "o_37031b0e0b.jpg"
+  },
+  "o_37031b0e0b_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_37031b0e0b_mr.jpg"
+  },
+  "o_561102b13e": {
+   "flat": false,
+   "green": false,
+   "file": "o_561102b13e.jpg"
+  },
+  "o_561102b13e_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_561102b13e_mr.jpg"
+  },
+  "o_6a07b58cf6": {
+   "flat": false,
+   "green": false,
+   "file": "o_6a07b58cf6.jpg"
+  },
+  "o_6a07b58cf6_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_6a07b58cf6_mr.jpg"
+  },
+  "o_28862019af": {
+   "flat": false,
+   "green": false,
+   "file": "o_28862019af.jpg"
+  },
+  "o_28862019af_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_28862019af_mr.jpg"
+  },
+  "o_2b02154eee": {
+   "flat": false,
+   "green": false,
+   "file": "o_2b02154eee.jpg"
+  },
+  "o_2b02154eee_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_2b02154eee_mr.jpg"
+  },
+  "o_d56da50bc0": {
+   "flat": false,
+   "green": false,
+   "file": "o_d56da50bc0.jpg"
+  },
+  "o_d56da50bc0_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_d56da50bc0_mr.jpg"
+  },
+  "o_c2ee47d1fd": {
+   "flat": false,
+   "green": false,
+   "file": "o_c2ee47d1fd.jpg"
+  },
+  "o_c2ee47d1fd_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_c2ee47d1fd_mr.jpg"
+  },
+  "o_8418c2a164": {
+   "flat": false,
+   "green": false,
+   "file": "o_8418c2a164.jpg"
+  },
+  "o_8418c2a164_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_8418c2a164_mr.jpg"
+  },
+  "o_f172e515a2": {
+   "flat": false,
+   "green": false,
+   "file": "o_f172e515a2.jpg"
+  },
+  "o_f172e515a2_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_f172e515a2_mr.jpg"
+  },
+  "o_337a7a8332": {
+   "flat": false,
+   "green": false,
+   "file": "o_337a7a8332.jpg"
+  },
+  "o_337a7a8332_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_337a7a8332_mr.jpg"
+  },
+  "o_74f270634c": {
+   "flat": false,
+   "green": false,
+   "file": "o_74f270634c.jpg"
+  },
+  "o_74f270634c_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_74f270634c_mr.jpg"
+  },
+  "o_0a58b6240b": {
+   "flat": false,
+   "green": false,
+   "file": "o_0a58b6240b.jpg"
+  },
+  "o_0a58b6240b_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_0a58b6240b_mr.jpg"
+  },
+  "o_3b459e4e92": {
+   "flat": false,
+   "green": false,
+   "file": "o_3b459e4e92.jpg"
+  },
+  "o_3b459e4e92_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_3b459e4e92_mr.jpg"
+  },
+  "o_97f3012a29": {
+   "flat": false,
+   "green": false,
+   "file": "o_97f3012a29.jpg"
+  },
+  "o_97f3012a29_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_97f3012a29_mr.jpg"
+  },
+  "o_27b4fedebb": {
+   "flat": false,
+   "green": false,
+   "file": "o_27b4fedebb.jpg"
+  },
+  "o_27b4fedebb_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_27b4fedebb_mr.jpg"
+  },
+  "o_dc47c1eb56": {
+   "flat": false,
+   "green": false,
+   "file": "o_dc47c1eb56.jpg"
+  },
+  "o_dc47c1eb56_mr": {
+   "flat": true,
+   "green": false,
+   "file": "o_dc47c1eb56_mr.jpg"
+  }
+ },
+ "list": [
+  {
+   "person": "Jade",
+   "id": "desert",
+   "name": "Desert Ops",
+   "dye": 1,
+   "hide": [],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Jade",
+   "id": "arctic",
+   "name": "Arctic Ops",
+   "dye": 2,
+   "hide": [],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Jade",
+   "id": "street",
+   "name": "Moonlight",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Jade",
+   "id": "racer",
+   "name": "Flame Racer",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Jade",
+   "id": "weekend",
+   "name": "Seaside",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Jade",
+   "id": "trail",
+   "name": "Trailhead",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Jade",
+   "id": "starry",
+   "name": "Night Sky",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Jade",
+   "id": "plaid",
+   "name": "Plaid Pleats",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Jade",
+   "id": "rose",
+   "name": "Midnight Rose",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Jade",
+   "id": "denim",
+   "name": "Denim Days",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Jade",
+   "id": "wine",
+   "name": "Evening Wine",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Jade",
+   "id": "office",
+   "name": "City Lights",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Jade",
+   "id": "snow",
+   "name": "Snow Day",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Jade",
+   "id": "court",
+   "name": "Match Point",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Jade",
+   "id": "sailor",
+   "name": "Sailor Uniform",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Jade",
+   "id": "bell",
+   "name": "After Class",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [
+    "o_jade_bell_11_bag"
+   ],
+   "skirt": true
+  },
+  {
+   "person": "Jade",
+   "id": "mini",
+   "name": "After Dark",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Jade",
+   "id": "check",
+   "name": "Check Mini",
+   "dye": 0,
+   "hide": [
+    "jade_body",
+    "jade_Jade_finger_skin",
+    "jade_Jade_sleeve_cloth",
+    "jade_Jade_cloth_inside"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "D",
+   "id": "classic",
+   "name": "Classic",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "D",
+   "id": "varsity",
+   "name": "Varsity",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin",
+    "d_D_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "D",
+   "id": "lumber",
+   "name": "Lumberjack",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "D",
+   "id": "aloha",
+   "name": "Aloha",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "D",
+   "id": "bolt",
+   "name": "Bolt Racer",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin",
+    "d_D_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "D",
+   "id": "woodland",
+   "name": "Woodland",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin",
+    "d_D_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "D",
+   "id": "gym",
+   "name": "Gym Day",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "D",
+   "id": "kilt",
+   "name": "Highland",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "D",
+   "id": "hoops",
+   "name": "Court King",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "D",
+   "id": "beach",
+   "name": "Beach Day",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "D",
+   "id": "biker",
+   "name": "Road Captain",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "D",
+   "id": "fjord",
+   "name": "Fisherman",
+   "dye": 0,
+   "hide": [
+    "d_D_body",
+    "d_D_skin",
+    "d_D_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Pixels",
+   "id": "monster",
+   "name": "High Score",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Pixels",
+   "id": "camo",
+   "name": "Pixel Camo",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Pixels",
+   "id": "heart",
+   "name": "Extra Life",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Pixels",
+   "id": "moss",
+   "name": "Moss Flannel",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Pixels",
+   "id": "seventies",
+   "name": "Seventies",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Pixels",
+   "id": "glitch",
+   "name": "Night Shift",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Pixels",
+   "id": "denim",
+   "name": "Double Denim",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Pixels",
+   "id": "summer",
+   "name": "Summer LAN",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Pixels",
+   "id": "kilt",
+   "name": "Night Kilt",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Pixels",
+   "id": "wizard",
+   "name": "Pixel Wizard",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Pixels",
+   "id": "arcade",
+   "name": "Arcade Jacket",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Pixels",
+   "id": "retro",
+   "name": "Retro Stripe",
+   "dye": 0,
+   "hide": [
+    "pixels_Pixels_body",
+    "pixels_Pixels_skin",
+    "pixels_Pixels_face",
+    "pixels_Pixels_body_under_the_chin",
+    "pixels_Pixels_skin_under_the_chin"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Robin",
+   "id": "cherry",
+   "name": "Cherry Zip",
+   "dye": 3,
+   "hide": [],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Robin",
+   "id": "varsity",
+   "name": "Team Robin",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Robin",
+   "id": "meadow",
+   "name": "Meadow",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Robin",
+   "id": "breton",
+   "name": "Harbor",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Robin",
+   "id": "autumn",
+   "name": "Autumn",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Robin",
+   "id": "swirl",
+   "name": "Lavender Swirl",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Robin",
+   "id": "denim",
+   "name": "Blue Note",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Robin",
+   "id": "sunny",
+   "name": "Sunflower",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Robin",
+   "id": "polka",
+   "name": "Polka Swing",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Robin",
+   "id": "lilac",
+   "name": "Lavender Pleats",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Robin",
+   "id": "boho",
+   "name": "Wildflower",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Robin",
+   "id": "chestnut",
+   "name": "Chestnut",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Robin",
+   "id": "picnic",
+   "name": "Picnic",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Robin",
+   "id": "garden",
+   "name": "Garden Party",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Robin",
+   "id": "boardwalk",
+   "name": "Boardwalk",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": false
+  },
+  {
+   "person": "Robin",
+   "id": "academy",
+   "name": "Sakura Academy",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Robin",
+   "id": "bell",
+   "name": "Last Bell",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [
+    "o_robin_bell_11_bag"
+   ],
+   "skirt": true
+  },
+  {
+   "person": "Robin",
+   "id": "milk",
+   "name": "Strawberry Milk",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": true
+  },
+  {
+   "person": "Robin",
+   "id": "cola",
+   "name": "Denim Mini",
+   "dye": 0,
+   "hide": [
+    "robin_Robin_body",
+    "robin_Robin_skin",
+    "robin_Robin_nails",
+    "robin_Robin_below_the_hair"
+   ],
+   "bag": [],
+   "skirt": true
+  }
+ ]
+}

@@ -1,11 +1,12 @@
 # Jade Unreal
 
-Jade in Unreal Engine 5: four people, twelve cars and two players, around the parking lot with the paint shop.
+Jade in Unreal Engine 5: four people with 65 outfits, twelve cars and two players, around the parking lot with the paint shop.
 This is the start of the Unreal version of [Jade Walking Studio](https://github.com/Pixels341/jade-walking-studio), the browser game. It is a small part of that game so far.
 
 ## What is in it
 
 - Four people to play: Jade, D, Pixels and Robin, each with strands of hair and 24 recorded movements of their own: walking, sprinting, crouching, jumping, aiming, sitting
+- 65 outfits: everybody has a wardrobe of their own, from flannel shirts to school uniforms and evening dresses. The cloth has its own weave and folds, and skirts and dresses swing, fall over the knees and are pushed by the legs. The game remembers what everybody wears
 - One rifle, with recoil, reloading and bullet holes
 - Twelve cars with their insides: Dandelion, Lakeside, Timewing, Goldfinch, Jukebox, Blue Heron, Peppermint, Undertow, Velvet, Cassette, Paper Crane and Nightshift. Each has its own power, weight, brakes, grip and engine sound; soft tops, pop-up lamps and gullwing doors work, and so do the back doors of Peppermint
 - Eight paint colors in the paint shop
@@ -13,7 +14,7 @@ This is the start of the Unreal version of [Jade Walking Studio](https://github.
 - The parking lot with the shops around it, sun, sky, clouds and hills
 - Three views: over the shoulder, further back, through their eyes
 
-Not in it yet: the motorbike, the four-wheeler, the helicopter and the car that drives itself, outfits, battle royale, Last Stop, bowling, tennis, the arcade and the rest of the map.
+Not in it yet: the motorbike, the four-wheeler, the helicopter and the car that drives itself, mixing outfits and putting your own pictures on them, battle royale, Last Stop, bowling, tennis, the arcade and the rest of the map.
 
 ## Playing it
 
@@ -37,6 +38,8 @@ You need about 60 GB of free space.
 
 `Build sample.bat` takes a while the first time and the Unreal window does not move while it works. That is normal.
 
+The models of the outfits are too big for this repository. A version you build yourself works without them: everybody keeps their own clothes on. The finished game under [Releases](https://github.com/Pixels341/jade-unreal/releases/latest) has them all.
+
 ## Keys
 
 | On foot | |
@@ -48,7 +51,7 @@ You need about 60 GB of free space.
 | V, X | View, other shoulder |
 | F | Get into the nearest car |
 | E | Open or close the back doors of Peppermint |
-| Esc | Menu: 1 to 4 choose the person, H and J are for two players, Q quits |
+| Esc | Menu: 1 to 4 choose the person, C opens the wardrobe, H and J are for two players, Q quits |
 
 | In the car | |
 |---|---|
@@ -59,6 +62,13 @@ You need about 60 GB of free space.
 | T | Soft top up or down, in the open cars |
 | Q, E | Paint color, inside the paint shop |
 | R, F | Back on its wheels, get out |
+
+| In the wardrobe | |
+|---|---|
+| W, S or the wheel | Next and previous outfit |
+| A, D | Turn |
+| 1 to 4 | Person |
+| Enter | Done |
 
 ## Folders
 

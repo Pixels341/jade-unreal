@@ -10,3 +10,6 @@ Build result.txt
 .vs/
 *.sln
 *.slnx
+Import/outfits/
+Import/skirts/
+Import/textures/o_*

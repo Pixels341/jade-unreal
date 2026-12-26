@@ -21,7 +21,7 @@ for (const f of files(to)) {
     for (let i = b.indexOf(a); i >= 0; i = b.indexOf(a, i + a.length)) { z.copy(b, i); changed++; hit = true; }
   }
   if (hit) writeFileSync(f, b);
-  if (new RegExp('Users[\\\\/]+' + who, 'i').test(b.toString('latin1').replaceAll('\0', ''))) throw Error('the name is still in ' + f);
+  for (let i = 0; i < b.length; i += 6.4e7) if (new RegExp('Users[\\\\/]+' + who, 'i').test(b.toString('latin1', i, i + 6.4e7 + 400).replaceAll('\0', ''))) throw Error('the name is still in ' + f);   // a string holds half a gigabyte at most
 }
 execFileSync(join(process.env.SystemRoot ?? 'C:/Windows', 'System32/tar.exe'), ['-a', '-c', '-f', zip, '-C', build, 'Jade Unreal ' + version], { stdio: 'inherit' });
 console.log('places changed:', changed, ' zip:', (statSync(zip).size / 1e6).toFixed(0) + ' MB');
