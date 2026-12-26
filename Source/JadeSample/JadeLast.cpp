@@ -26,7 +26,7 @@
 #include "GameFramework/PlayerStart.h"
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
-#include "Materials/MaterialInterface.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Sound/SoundBase.h"
 
@@ -133,7 +133,8 @@ void AJadeLast::BeginPlay()
 		for (const TCHAR* C : ClipNames) F.Clips.Add(LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("/Game/Jade/Dead/Moves_Dead_%s/%s.%s"), Name, C, C)));
 	}
 	UStaticMesh* Rod = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
-	UMaterialInterface* Hot = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Jade/Materials/M_Hot.M_Hot"));
+	UMaterialInstanceDynamic* Hot = nullptr;
+	if (UMaterialInterface* Glow = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Jade/Materials/M_Glow.M_Glow"))) { Hot = UMaterialInstanceDynamic::Create(Glow, this); Hot->SetVectorParameterValue(TEXT("Color"), FLinearColor(1.f, .10f, .03f)); Hot->SetScalarParameterValue(TEXT("GlowPower"), 18.f); }
 	for (int32 I = 0; I < Sticks8; ++I)
 	{
 		UStaticMeshComponent* S = NewObject<UStaticMeshComponent>(this);

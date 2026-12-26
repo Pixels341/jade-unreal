@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/HUD.h"
+#include "JadeRace.h"
 #include "JadeGame.generated.h"
 
 UCLASS()
@@ -33,6 +34,11 @@ private:
 	bool bDress = false, bLast = false;
 	void Last(class AJadeLast& Game, float W, float H, float K);
 	void LastMenu(float W, float H, float K);
+	void Race(AJadeRace& Game, float W, float H, float K);
+	void RaceMenu(float W, float H, float K);
+	FJadeRules Rules;
+	int32 Row = 0, Soon = 0;                               // the line of the menu, and how many pictures until the track is made ready
+	bool bRace = false;
 	void Middle(const TArray<TPair<FString, FLinearColor>>& Parts, float X, float Y, float Size);
 	FString Typed;
 	void Trip(const class AJadeCar& Car, float W, float H, float K);

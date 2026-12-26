@@ -18,6 +18,11 @@ public:
 	virtual void BeginPlay() override;
 	virtual void Tick(float Dt) override;
 
+	/** Which map it reads, where that map lies, and what it grows on. Set before it begins; the country's own if nothing is said. */
+	FString File = TEXT("meadow.bin");
+	FVector Shift = FVector::ZeroVector;
+	void On(UPrimitiveComponent* What) { Ground.Add(What); }
+
 private:
 	enum { Kinds = 9 };
 	struct FPatch { TObjectPtr<UInstancedStaticMeshComponent> Of[4]; FIntPoint At = FIntPoint(MAX_int32, 0); bool bUsed = false; };

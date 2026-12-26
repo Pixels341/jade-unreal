@@ -86,10 +86,10 @@ private:
 	FString Digits4, Said, Id;
 	int32 Tries = 0, Points = 0, Mine = 0;
 	float Away[Seats] = {};                              // until when nothing late of somebody who left is listened to
-	float Since = 0.f, NextCars = 0.f, Beat = 0.f, NextState = 0.f, NextHorde = 0.f, NextPing = 0.f, Clock = 0.f;
+	float Since = 0.f, NextCars = 0.f, Beat = 0.f, NextState = 0.f, NextHorde = 0.f, NextRace = 0.f, NextPing = 0.f, Clock = 0.f;
 	TSharedPtr<IWebSocket> Broker;
 	TArray<TSharedPtr<FPeer>> Peers;
-	uint32 Sent = 0, Heard[Seats] = {}, HordeSent = 0, HordeHeard = 0;
+	uint32 Sent = 0, Heard[Seats] = {}, HordeSent = 0, HordeHeard = 0, RaceSent = 0, RaceHeard = 0;
 	UPROPERTY() TObjectPtr<AJadeCharacter> Them[Seats];
 
 	void Enter(const FString& Name);

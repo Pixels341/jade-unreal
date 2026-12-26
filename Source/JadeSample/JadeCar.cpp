@@ -2,8 +2,10 @@
 #include "JadeCars.h"
 #include "JadeBorder.h"
 #include "JadeCharacter.h"
+#include "JadeCourse.h"
 #include "JadeGame.h"
 #include "JadeLink.h"
+#include "JadeRace.h"
 #include "JadeTour.h"
 #include "Camera/CameraTypes.h"
 #include "Components/AudioComponent.h"
@@ -111,6 +113,7 @@ void AJadeCar::BeginPlay()
 void AJadeCar::Build()
 {
 	Is = &JadeCars::Get(Kind);
+	KindNo = static_cast<int32>(Is - JadeCars::All().GetData());
 	Hull->SetBoxExtent(FVector(Is->HalfLong - 7.f, Is->HalfWide - 6.f, 34.f));
 	Hull->SetMassOverrideInKg(NAME_None, Is->Mass, true);
 	const bool bBike = Sort() == ESort::Bike;
@@ -149,7 +152,7 @@ void AJadeCar::Build()
 FVector AJadeCar::SeatShift(bool bMate) const { if (Sort() != ESort::Car) return FVector::ZeroVector; FVector Off = Is->Hip - JadeCars::All()[0].Hip; if (bMate) Off.X = -Off.X; return Off; }   // the others were recorded each in its own
 FVector AJadeCar::DoorPlace(bool bMate) const { return GetActorTransform().TransformPosition(FVector(Is->Hip.Y - 2.f, (bMate ? 1.f : -1.f) * (Is->HalfWide + 52.f), 0.f)); }
 AJadeCharacter* AJadeCar::Own() const { return Driver && !Driver->bGuest ? Driver : Mate && !Mate->bGuest ? Mate : nullptr; }
-bool AJadeCar::Led() const { return Driver && Driver->bGuest; }
+bool AJadeCar::Led() const { return Run == ERun::Follows || (Run == ERun::Driver && Driver && Driver->bGuest); }
 bool AJadeCar::Reaches(const FVector& From) const { const FVector P = GetActorTransform().InverseTransformPosition(From); return FVector2D(FMath::Max(0., FMath::Abs(P.X) - Is->HalfLong), FMath::Max(0., FMath::Abs(P.Y) - Is->HalfWide)).Size() < 130. && FMath::Abs(P.Z) < 220.; }
 
 /** Doors nobody gets in by: two at the back that swing to the sides, and a second one on each side of a car with four doors. */
@@ -189,7 +192,7 @@ void AJadeCar::TakeSeat(AJadeCharacter* Who, bool bAsMate)
 	}
 	Driver = Who;
 	Hull->SetEnableGravity(!Led());                           // the other player's computer moves it
-	DoorWant = 1.f;
+	DoorWant = Extra ? 0.f : 1.f;
 	bBack = bHind[0] = bHind[1] = false;
 	GetWorldTimerManager().SetTimer(Shut, FTimerDelegate::CreateWeakLambda(this, [this] { DoorWant = 0.f; }), .5f, false);
 	if (Engine->Sound && !Engine->IsPlaying()) Engine->Play();
@@ -218,7 +221,7 @@ void AJadeCar::Leave(AJadeCharacter* Who)
 	bFlying = false; WantRise = WantAhead = 0.f;
 	Going.Stop();
 	Hull->SetEnableGravity(true);
-	if (UJadeLink* Link = bWasLed ? nullptr : GetWorld()->GetSubsystem<UJadeLink>()) Link->Tell(TEXT("car"), Tale());
+	if (UJadeLink* Link = bWasLed || Extra ? nullptr : GetWorld()->GetSubsystem<UJadeLink>()) Link->Tell(TEXT("car"), Tale());
 	Gas = Brake = 0.f;
 	bHand = true;
 	DoorWant = 1.f;
@@ -233,7 +236,7 @@ AJadeCar* AJadeCar::Find(const UWorld* World, int32 Number)
 	for (TActorIterator<AJadeCar> It(World); It; ++It) if (It->Number() == Number) return *It;
 	return nullptr;
 }
-int32 AJadeCar::Number() const { return static_cast<int32>(Is - JadeCars::All().GetData()); }
+int32 AJadeCar::Number() const { return Extra * 16 + KindNo; }
 
 TArray<float> AJadeCar::Tale() const
 {
@@ -259,7 +262,7 @@ void AJadeCar::Hear(const TArray<float>& N)
 	bBack = N[11] > .5f; bHind[0] = N[12] > .5f; bHind[1] = N[13] > .5f;
 	ToldAt = GetActorLocation();
 }
-bool AJadeCar::Moved() const { return !Driver && GetVelocity().Size() < 25. && FVector::DistSquared(ToldAt, GetActorLocation()) > 150.; }
+bool AJadeCar::Moved() const { return !Extra && !Driver && GetVelocity().Size() < 25. && FVector::DistSquared(ToldAt, GetActorLocation()) > 150.; }
 
 void AJadeCar::Shown(FJadeState& S, bool bAsMate) const
 {
@@ -321,9 +324,20 @@ void AJadeCar::Hands(float Dt)
 	if (PC && !bBusy && Own())
 	{
 		Look(*PC, Along, Dt);
-		if ((PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left)) && FMath::Abs(Along) < 250.f && Away <= 0.f && !Flying()) { Own()->GetOut(); return; }
+		if ((PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left)) && FMath::Abs(Along) < 250.f && Away <= 0.f && !Flying() && !Extra) { Own()->GetOut(); return; }
 	}
 	if (Led()) return;                                         // Follow() has set gas and wheel
+	const AJadeRace* Race = Extra ? AJadeRace::Of(GetWorld()) : nullptr;
+	const bool bStill = Race && Race->Held();                  // on the grid, until the lights go out
+	if (Run == ERun::Thinks)
+	{
+		const float Go = bStill ? 0.f : WantGo;
+		Gas = FMath::FInterpTo(Gas, Go > 0.f ? Go : Along < 60.f ? .55f * Go : 0.f, Dt, 7.f);
+		Brake = FMath::FInterpTo(Brake, bStill ? 1.f : Go < 0.f && Along >= 60.f ? -Go : 0.f, Dt, 10.f);
+		Steer = FMath::FInterpConstantTo(Steer, bStill ? 0.f : WantTurn, Dt, 2.9f * FMath::Max(1.f, Is->Quick));
+		bHand = bStill;
+		return;
+	}
 	if (Sort() == ESort::Pod) { Drive(Dt); return; }
 	if (PC && Driver && !bBusy)
 	{
@@ -337,12 +351,14 @@ void AJadeCar::Hands(float Dt)
 		if (Stop > 0.f) { if (Along > 60.f) WantBrake = Stop; else WantGas = -.55f * Stop; }
 		bHand = PC->IsInputKeyDown(EKeys::SpaceBar) || PC->IsInputKeyDown(EKeys::Gamepad_FaceButton_Bottom);
 		if (PC->WasInputKeyJustPressed(EKeys::L)) Light(!bLampsOn);
-		if (PC->WasInputKeyJustPressed(EKeys::R) && !bFlying) { const FRotator Flat(0.f, GetActorRotation().Yaw, 0.f); SetActorLocationAndRotation(GetActorLocation() + FVector(0.f, 0.f, 80.f), Flat, false, nullptr, ETeleportType::TeleportPhysics); Hull->SetPhysicsLinearVelocity(FVector::ZeroVector); Hull->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector); }
+		if (Extra) { if (PC->WasInputKeyJustPressed(EKeys::R)) if (AJadeRace* Mine = AJadeRace::Of(GetWorld())) Mine->Rescue(); }
+		else if (PC->WasInputKeyJustPressed(EKeys::R) && !bFlying) { const FRotator Flat(0.f, GetActorRotation().Yaw, 0.f); SetActorLocationAndRotation(GetActorLocation() + FVector(0.f, 0.f, 80.f), Flat, false, nullptr, ETeleportType::TeleportPhysics); Hull->SetPhysicsLinearVelocity(FVector::ZeroVector); Hull->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector); }
 		if (PC->WasInputKeyJustPressed(EKeys::T)) bTop = !bTop;
 		if (InShop() && PC->WasInputKeyJustPressed(EKeys::E)) Recolour(Colour + 1);
 		if (InShop() && PC->WasInputKeyJustPressed(EKeys::Q)) Recolour(Colour - 1);
 	}
 	else WantAhead = WantRise = 0.f;
+	if (bStill) { WantGas = 0.f; WantBrake = 1.f; bHand = true; }
 	if (Sort() == ESort::Copter)                              // nothing rolls: the stick turns it, and on the ground it stands still
 	{
 		Gas = FMath::FInterpTo(Gas, WantAhead, Dt, 6.f);
@@ -700,4 +716,69 @@ void AJadeCar::CalcCamera(float Dt, FMinimalViewInfo& Out)
 	Out.Location = Eye;
 	Out.Rotation = (Mid + FVector(0.f, 0.f, 12.f) - Eye).Rotation();
 	Out.FOV = 70.f + 14.f * Fast;
+}
+
+// ---------------------------------------------------------------- in a race
+AJadeCar* AJadeCar::Lend(UWorld& World, int32 Number, const FVector& At, float Yaw)
+{
+	if (Number < 16 || (Number & 15) >= JadeCars::All().Num()) return nullptr;
+	AJadeCar* C = World.SpawnActorDeferred<AJadeCar>(StaticClass(), FTransform(FRotator(0.f, Yaw, 0.f), At + FVector(0.f, 0.f, Lift + 4.f)), nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+	if (!C) return nullptr;
+	C->Kind = JadeCars::All()[Number & 15].Id;
+	C->Extra = Number / 16;
+	C->FinishSpawning(C->GetActorTransform());
+	return C;
+}
+
+void AJadeCar::Runs(ERun By)
+{
+	Run = By; WantGo = WantTurn = 0.f;
+	Hull->SetEnableGravity(!Led());
+}
+
+void AJadeCar::Put(const FVector& Ground, float Yaw)
+{
+	SetActorLocationAndRotation(Ground + FVector(0.f, 0.f, Lift + 4.f), FRotator(0.f, Yaw, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
+	Hull->SetPhysicsLinearVelocity(FVector::ZeroVector);
+	Hull->SetPhysicsAngularVelocityInRadians(FVector::ZeroVector);
+	Gas = Steer = WantGo = WantTurn = LookYaw = 0.f;
+	Eye = Dry = FVector::ZeroVector;
+}
+
+void AJadeCar::Match(const FCarSpec& To, float Much)
+{
+	Tuned = MakeShared<FCarSpec>(JadeCars::All()[KindNo]);
+	FCarSpec& S = *Tuned;
+	const auto Blend = [Much](float& Mine, float Theirs) { Mine = FMath::Lerp(Mine, Theirs, Much); };
+	const float Light = S.Mass / To.Mass;                       // what counts is how hard it is pushed for its weight
+	Blend(S.Power, To.Power * Light); Blend(S.Top, To.Top); Blend(S.Grip, To.Grip); Blend(S.StopFeet, To.StopFeet); Blend(S.Quick, FMath::Max(1.f, To.Quick));
+	Is = Tuned.Get();
+}
+
+/** The barriers are not bodies: each corner of the car that is over the line is pushed back, and rubs along it. Gives how hard it hit, in cm/s. */
+float AJadeCar::Fence(const FJadeCourse& Course, double Near)
+{
+	if (!Hull->IsSimulatingPhysics() || Led()) return 0.f;
+	const FTransform T = GetActorTransform();
+	const FVector Mid = Hull->GetCenterOfMass();
+	const double M = Hull->GetMass(), Turny = FMath::Max(1., Hull->GetInertiaTensor().Z);
+	float Hard = 0.f;
+	for (int32 K = 0; K < 4; ++K)
+	{
+		const FVector P = T.TransformPosition(FVector((K < 2 ? 1.f : -1.f) * (Is->HalfLong - 8.f), (K & 1 ? 1.f : -1.f) * (Is->HalfWide - 4.f), -10.f));
+		const FJadeCourse::FSpot W = Course.Where(FJadeCourse::Flat(P), Near);
+		const double Over = FMath::Max(W.Left - Course.Wide(W.I, false), -W.Left - Course.Wide(W.I, true));
+		if (Over <= 0. || Over > 12.) continue;
+		const FVector N = FVector(-W.Way.Y, W.Way.X, 0.) * (W.Left > 0. ? 1. : -1.), V = Hull->GetPhysicsLinearVelocityAtPoint(P), Arm = P - Mid;   // N: back towards the road
+		const double In = FVector::DotProduct(V, N), Want = FMath::Min(Over * 700., 260.) + (In < -250. ? -.12 * In : 0.);
+		if (In >= Want) continue;
+		const double Soft1 = 1. / M + FMath::Square(Arm.X * N.Y - Arm.Y * N.X) / Turny, J = (Want - In) / Soft1 * .55;
+		const FVector Rub = FVector(V.X, V.Y, 0.) - N * In;
+		const double Fast = Rub.Size();
+		FVector Push = N * J;
+		if (Fast > 1.) Push -= Rub / Fast * FMath::Min(.16 * J, Fast / Soft1 * .4);
+		Hull->AddImpulseAtLocation(Push, P);
+		Hard = FMath::Max(Hard, static_cast<float>(-In));
+	}
+	return Hard;
 }

@@ -303,7 +303,7 @@ def masters():
 
     # signs made of light in the game Last Stop: the ring in which points count twice, and what hangs over the boxes
     for name, color, text in (
-            ('M_Ring', (.08, .75, .62), 'float r = length(UV - 0.5) * 2.0; float edge = smoothstep(0.955, 0.965, r) * (1.0 - smoothstep(0.992, 1.0, r)); return Color.rgb * (edge * (1.6 + 0.6 * sin(T * 3.0)) + 0.05 * step(r, 0.96));'),
+            ('M_Ring', (.08, .75, .62), 'float r = length(UV - 0.5) * 2.0; float edge = smoothstep(0.955, 0.965, r) * (1.0 - smoothstep(0.992, 1.0, r)); return Color.rgb * (edge * (1.6 + 0.6 * sin(T * 3.0)) + 0.006 * step(r, 0.96));'),
             ('M_MarkAmmo', (1.0, .54, .05), 'float2 p = abs(UV - 0.5); float box = max(p.x, p.y), rim = smoothstep(0.40, 0.42, box) * (1.0 - smoothstep(0.45, 0.47, box)); float2 q = float2(frac((UV.x - 0.23) / 0.18) - 0.5, UV.y - 0.52); float shell = step(abs(q.x), 0.32) * step(abs(q.y), 0.19) * step(0.23, UV.x) * step(UV.x, 0.77); return Color.rgb * (rim + shell) * 1.6;'),
             ('M_MarkAid', (.20, .85, .36), 'float2 p = abs(UV - 0.5); float box = max(p.x, p.y), rim = smoothstep(0.40, 0.42, box) * (1.0 - smoothstep(0.45, 0.47, box)); float plus1 = max(step(p.x, 0.08) * step(p.y, 0.25), step(p.y, 0.08) * step(p.x, 0.25)); return Color.rgb * (rim + plus1) * 1.6;')):
         s = Sheet(name, shading_model=U.MaterialShadingModel.MSM_UNLIT, blend_mode=U.BlendMode.BLEND_ADDITIVE, two_sided=True)
@@ -397,7 +397,7 @@ def surfaces(looks, S, pics, pre):
                 picture('Map_%s_N' % t, 'T_' + t); picture('Map_%s_F' % t, 'T_' + t); picture('Relief_' + t, 'T_%s_n' % t)
         else:
             # nothing real is blacker than about 3 in 100; darker paint turns into a hole as soon as it is in the shade
-            if pre == 'Land' and kind == 'surface' and not l.get('map') and max(color) < .03: color = [max(.028, c) for c in color]
+            if pre in ('Land', 'Track') and kind == 'surface' and not l.get('map') and max(color) < .03: color = [max(.028, c) for c in color]
             if name in ('poly', 'polyrib'): color = (.045, .046, .050)
             if name == 'k_dark': color = (.060, .058, .055)
             if name == 'k_paving': color = [c * .40 for c in color]   # its model carries no paint that would make it darker
@@ -739,8 +739,28 @@ def last_stop():
     if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
 
 
+def race_track():
+    """The race circuit: its models, its sounds, and the list of what stands where, which the game reads by itself."""
+    track, meshes = read('track.json'), {}
+    mats = surfaces(track['looks'], masters(), pictures({n: (n + '.png', p['flat'], p['green']) for n, p in track['pictures'].items()}), 'Track')
+    meshes = surroundings(dict(track, things=[t for t in track['things'] if not t.get('like')]), mats)
+    if meshes is None: return
+    sounds()
+    things = []
+    for t in track['things']:
+        paths = meshes.get(t['name']) or [p for p in ('%s/Land/%s' % (GAME, t['like']), '%s/Land/%s_glass' % (GAME, t['like'])) if eas.does_asset_exist(p)]
+        things.append(dict(name=t['name'], models=[p.split('/')[-1] for p in paths], places=t['places']))
+    world = os.path.join(ROOT, 'Content/Jade/World')
+    os.makedirs(world, exist_ok=True)
+    with open(os.path.join(world, 'track.json'), 'w') as f: json.dump(dict(things=things), f)
+    for name in ('course.txt', 'meadow2.bin'): shutil.copyfile(os.path.join(IMPORT, 'world', name), os.path.join(world, name))
+    eas.save_directory(GAME + '/Materials', True, True)
+    if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
+
+
 def run():
     if os.environ.get('JADE_ONLY') == 'last': return last_stop()
+    if os.environ.get('JADE_ONLY') == 'track': return race_track()
     if os.environ.get('JADE_ONLY') == 'skin':   # one material after a change
         wardrobe = read('outfits.json')
         surfaces({n: l for n, l in wardrobe['looks'].items() if l['type'] == 'skin'}, masters(), {}, 'Outfit')
@@ -798,6 +818,7 @@ def run():
         meshes = surroundings(land, ground)
         slow.enter_progress_frame(1, 'Map')
         if meshes is not None: level(land, meshes)
+        race_track()
     if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
     eas.save_directory(GAME, False, True)
 

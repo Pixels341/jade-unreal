@@ -14,6 +14,7 @@ class UStaticMeshComponent;
 struct FCarSpec;
 struct FJadeState;
 class APlayerController;
+struct FJadeCourse;
 
 UCLASS()
 class JADESAMPLE_API AJadeCar : public APawn
@@ -29,6 +30,25 @@ public:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
+
+	/** Cars in a race are extra ones: 0 is a car of the country, 1 to 4 belongs to the player on that seat, from 5 on the computer drives. */
+	int32 Extra = 0;
+	/** Who gives the orders: whoever sits at the wheel, the computer here (Command), or another player's computer (Follow). */
+	enum class ERun : uint8 { Driver, Thinks, Follows };
+	void Runs(ERun By);
+	/** What the computer wants: gas above and brake below 0, the wheel to the right above 0. */
+	void Command(float Go, float Turn) { WantGo = Go; WantTurn = Turn; }
+	/** Stands it on the ground at this height, facing this way. */
+	void Put(const FVector& Ground, float Yaw);
+	/** Keeps it between the barriers of the circuit. Near: where on the lap it was before. */
+	float Fence(const FJadeCourse& Course, double Near);
+	/** Makes it as quick as another car, up to this much. */
+	void Match(const FCarSpec& To, float Much);
+	void Paint(int32 Which) { Recolour(Which); }
+	int32 Painted() const { return Colour; }
+	void Lights(bool bOn) { Light(bOn); }
+	/** One more car of a kind, by its number: Extra times 16 and the kind. */
+	static AJadeCar* Lend(UWorld& World, int32 Number, const FVector& At, float Yaw);
 
 	/** Where the driver gets in, and whether somebody at this place can reach it. */
 	FVector DoorPlace(bool bMate = false) const;
@@ -97,6 +117,10 @@ private:
 	UPROPERTY() TObjectPtr<AJadeCharacter> Mate;
 
 	const FCarSpec* Is = nullptr;
+	TSharedPtr<FCarSpec> Tuned;                                 // its own measures, when it was made as quick as another
+	int32 KindNo = 0;
+	ERun Run = ERun::Driver;
+	float WantGo = 0.f, WantTurn = 0.f;
 	/** The parts that move, by name. Shapes keeps them alive. */
 	TMap<FName, UStaticMeshComponent*> Joints;
 	UStaticMeshComponent* Joint(const TCHAR* Name) const { UStaticMeshComponent* const* C = Joints.Find(Name); return C ? *C : nullptr; }

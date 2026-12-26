@@ -3,6 +3,7 @@
 #include "JadeCars.h"
 #include "JadeCharacter.h"
 #include "JadeLast.h"
+#include "JadeRace.h"
 #include "JadeRtc.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Dom/JsonObject.h"
@@ -24,7 +25,7 @@
 namespace
 {
 	const TCHAR* Prefix = TEXT("jade-unreal-1-");
-	constexpr float Version = 6.f;                    // all need the same one
+	constexpr float Version = 7.f;                    // all need the same one
 
 	FString Letters(int32 N) { FString S; const FString All = TEXT("abcdefghijklmnopqrstuvwxyz0123456789"); for (int32 I = 0; I < N; ++I) S.AppendChar(All[FMath::RandHelper(All.Len())]); return S; }
 	FString Fresh() { const FGuid G = FGuid::NewGuid(); return FString::Printf(TEXT("%04u"), G.A % 10000u); }
@@ -238,7 +239,7 @@ void UJadeLink::Hear(const TSharedPtr<FPeer>& P)
 void UJadeLink::Quick(FPeer& P, const TArray<uint8>& Data)
 {
 	FMemoryReader Ar(Data);
-	uint8 Sort = 0, From = 0;                                    // 0: a player, 1: the dead of Last Stop
+	uint8 Sort = 0, From = 0;                                    // 0: a player, 1: the dead of Last Stop, 2: the computer drivers of a race
 	Ar << Sort << From;
 	P.Quiet = 0.f;
 	if (Sort == 1)
@@ -246,6 +247,13 @@ void UJadeLink::Quick(FPeer& P, const TArray<uint8>& Data)
 		uint32 Count = 0;
 		Ar << Count;
 		if (AJadeLast* Game = AJadeLast::Of(GetWorld()); Game && !bHost && !Ar.IsError() && Count > HordeHeard) { HordeHeard = Count; Game->HearHorde(Ar); }
+		return;
+	}
+	if (Sort == 2)
+	{
+		uint32 Count = 0;
+		Ar << Count;
+		if (AJadeRace* Race = AJadeRace::Of(GetWorld()); Race && !bHost && !Ar.IsError() && Count > RaceHeard) { RaceHeard = Count; Race->HearCars(Ar); }
 		return;
 	}
 	if (Sort || !P.bMet) return;
@@ -336,7 +344,7 @@ void UJadeLink::Come(int32 Which)
 	if (New) { New->bGuest = true; New->FinishSpawning(New->GetActorTransform()); }
 	UE_LOG(LogTemp, Display, TEXT("Link: seat %d is taken, own seat %d"), Which, Mine);
 	if (!bHost) return;
-	for (TActorIterator<AJadeCar> It(GetWorld()); It; ++It) Tell(TEXT("car"), It->Tale(), Which);      // the cars stand where they stand for the host
+	for (TActorIterator<AJadeCar> It(GetWorld()); It; ++It) if (!It->Extra) Tell(TEXT("car"), It->Tale(), Which);      // the cars stand where they stand for the host
 	if (const AJadeLast* Game = AJadeLast::Of(GetWorld())) Tell(TEXT("last"), { static_cast<float>(Game->Level) }, Which);
 	if (Peers.Num() >= Seats - 1) DropBroker();
 }
@@ -367,7 +375,9 @@ void UJadeLink::Obey(int32 From, const FString& What, const TArray<float>& N)
 	else if (What == TEXT("hit") && N.Num() >= 1) { if (AJadeCharacter* Me = Own()) Me->Hurt(FMath::Clamp(N[0], 0.f, 100.f), From); }
 	else if (What == TEXT("down")) ++Points;
 	else if (What == TEXT("last")) { if (!From && N.Num() == 1) AJadeLast::Open(*GetWorld(), FMath::RoundToInt(FMath::Clamp(N[0], 0.f, 2.f)), true); }
+	else if (What == TEXT("race")) { if (!From && N.Num() >= 5) AJadeRace::Open(*GetWorld(), FJadeRules(), N); }
 	else if (AJadeLast* Game = AJadeLast::Of(GetWorld())) Game->Hear(From, What, N);
+	else if (AJadeRace* Race = AJadeRace::Of(GetWorld())) Race->Hear(From, What, N);
 }
 
 void UJadeLink::Tick(float Dt)
@@ -415,6 +425,17 @@ void UJadeLink::Tick(float Dt)
 		Game->TellHorde(W);
 		Everybody(Data);
 	}
+	if (AJadeRace* Race = AJadeRace::Of(GetWorld()); Race && bHost && (NextRace -= Dt) <= 0.f)
+	{
+		NextRace = 1.f / 15.f;
+		TArray<uint8> Data;
+		FMemoryWriter W(Data);
+		uint8 Sort = 2, From = 0;
+		uint32 Count = ++RaceSent;
+		W << Sort << From << Count;
+		Race->TellCars(W);
+		Everybody(Data);
+	}
 	if (bHost && (NextCars -= Dt) <= 0.f) { NextCars = 1.f; for (TActorIterator<AJadeCar> It(GetWorld()); It; ++It) if (It->Moved()) Tell(TEXT("car"), It->Tale()); }   // cars that were pushed
 	if ((NextPing -= Dt) <= 0.f) { NextPing = 1.f; for (const TSharedPtr<FPeer>& P : Peers) if (P->bMet) Post(*P, Mine, P->Seat, TEXT("ping"), { Clock }); }
 }
@@ -433,5 +454,5 @@ void UJadeLink::Leave()
 	DropBroker();
 	Peers.Reset();
 	for (int32 I = 0; I < Seats; ++I) { Gone(I); Heard[I] = 0; Away[I] = 0.f; }
-	Now = EPhase::Alone; Said.Reset(); bLive = bHost = false; Points = 0; Mine = 0; Sent = HordeSent = HordeHeard = 0;
+	Now = EPhase::Alone; Said.Reset(); bLive = bHost = false; Points = 0; Mine = 0; Sent = HordeSent = HordeHeard = RaceSent = RaceHeard = 0;
 }

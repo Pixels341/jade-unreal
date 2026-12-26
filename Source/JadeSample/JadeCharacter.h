@@ -65,6 +65,10 @@ public:
 	float DressTurn = 25.f;
 
 	AJadeCar* Near() const { return NearCar; }
+	/** The car this person sits in, if any. */
+	AJadeCar* Riding() const { return Car; }
+	/** Somebody whom the computer plays sits down at the wheel. */
+	void Ride(AJadeCar* Which) { SitIn(Which, false); }
 	bool HasRifle() const { return bRifle; }
 	int32 RoundsLeft() const { return Rounds; }
 	bool Loading() const { return Reload > 0.f; }

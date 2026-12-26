@@ -1,0 +1,50 @@
+# A race for two on one computer: this one makes the game (start it with -JadeCode=4826), the other one plays race-guest.txt
+exec t.MaxFPS 30
+exec r.ScreenPercentage 50
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+exec sg.ReflectionQuality 1
+ride shark
+wait 1
+press Escape
+release Escape
+wait .6
+press H
+release H
+wait 3
+press Escape
+release Escape
+meet
+wait 2
+race 1 3 1 0 7
+wait 3
+race?
+wait 6
+shot rh-grid
+race?
+wait 5
+auto 1
+wait 8
+race?
+shot rh-go
+wait 15
+race?
+wait 20
+race?
+shot rh-mid
+wait 25
+race?
+wait 20
+race?
+shot rh-end
+wait 3
+press Enter
+release Enter
+wait 12
+race?
+shot rh-again
+auto 1
+wait 14
+race?
+wait 6
+quit

@@ -43,7 +43,7 @@ void AJadeHUD::BeginPlay()
 /** Esc stops the game and gives the mouse back. */
 void AJadeHUD::Pause(bool bOn)
 {
-	bPaused = bOn; bTyping = false; bLast = false; Typed.Reset();
+	bPaused = bOn; bTyping = false; bLast = bRace = false; Soon = 0; Typed.Reset();
 	UGameplayStatics::SetGamePaused(this, bOn);
 	PlayerOwner->SetShowMouseCursor(bOn);
 	if (bOn) PlayerOwner->SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false)); else PlayerOwner->SetInputMode(FInputModeGameOnly());
@@ -119,6 +119,8 @@ void AJadeHUD::Two(float W, float H, float K)
 void AJadeHUD::Beside(const UJadeLink& Link, float W, float H, float K)
 {
 	const FLinearColor Pink(1.f, .45f, .62f, 1.f);
+	const bool bGame = AJadeLast::Of(GetWorld()) || AJadeRace::Of(GetWorld());         // those have their own screen
+	if (bGame && !Link.Together()) return;
 	if (Link.Phase() == UJadeLink::EPhase::Waiting) { Say(FString::Printf(TEXT("Code   %s"), *Link.Code()), W * .5f, 40.f * K, 1.5f * K, Pink, true); return; }
 	if (!Link.Together())
 	{
@@ -134,7 +136,7 @@ void AJadeHUD::Beside(const UJadeLink& Link, float W, float H, float K)
 		if (P.Z > 0.) Say(JadeMoves::Bodies[FMath::Max(Them->Person(), 0)].Name, P.X, P.Y - 34.f * K, 1.9f * K, FLinearColor(1.f, .45f, .62f, .95f), true);
 	}
 	const AJadeCharacter* Me = Cast<AJadeCharacter>(PlayerOwner->GetPawn());
-	if (!Me || AJadeLast::Of(GetWorld())) return;                  // that game has its own screen
+	if (!Me || bGame) return;
 	if (Me->Struck() > 0.f) DrawRect(FLinearColor(.7f, .02f, .02f, .28f * Me->Struck()), 0.f, 0.f, W, H);
 	if (Me->Lying()) Say(TEXT("You are down"), W * .5f, H * .42f, 2.4f * K, FLinearColor::White, true);
 	const float Wide = 260.f * K, X = W * .5f - Wide * .5f, Y = H - 60.f * K;
@@ -214,8 +216,9 @@ void AJadeHUD::DrawHUD()
 		if (Me) Me->Dress(false);
 		bDress = false;
 	}
-	if (PlayerOwner->WasInputKeyJustPressed(EKeys::Escape) || PlayerOwner->WasInputKeyJustPressed(EKeys::Gamepad_Special_Right)) { if (bPaused && bLast) bLast = false; else Pause(!bPaused); }
+	if (PlayerOwner->WasInputKeyJustPressed(EKeys::Escape) || PlayerOwner->WasInputKeyJustPressed(EKeys::Gamepad_Special_Right)) { if (bPaused && (bLast || bRace)) bLast = bRace = false; else Pause(!bPaused); }
 	AJadeLast* Game = AJadeLast::Of(GetWorld());
+	AJadeRace* Track = AJadeRace::Of(GetWorld());
 	const UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();
 	const bool bTwo = Link && Link->Together();
 	if (bPaused)
@@ -224,6 +227,7 @@ void AJadeHUD::DrawHUD()
 		if (!bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::Q)) UKismetSystemLibrary::QuitGame(this, PlayerOwner, EQuitPreference::Quit, false);
 		DrawRect(FLinearColor(0.f, 0.f, 0.f, .55f), 0.f, 0.f, W, H);
 		if (bLast) { LastMenu(W, H, K); return; }
+		if (bRace) { RaceMenu(W, H, K); return; }
 		Say(bTwo ? TEXT("Menu") : TEXT("Paused"), W * .5f, H * .27f, 3.f * K, White, true);
 		AJadeCharacter* Me = Cast<AJadeCharacter>(PlayerOwner->GetPawn());
 		if (const AJadeCar* In = Cast<AJadeCar>(PlayerOwner->GetPawn())) Me = In->Own();
@@ -241,12 +245,20 @@ void AJadeHUD::DrawHUD()
 			Say(TEXT("L   Leave Last Stop"), W * .5f, H * .435f, 1.4f * K, White, true);
 			if (!bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::L)) { Pause(false); Game->Leave(); return; }
 		}
-		else if (AJadeCharacter* Foot = Cast<AJadeCharacter>(PlayerOwner->GetPawn()))
+		else if (Track)
 		{
-			const bool bMay = !bTwo || Link->Hosting();
-			Say(bMay ? TEXT("C   Clothes          L   Last Stop") : TEXT("C   Clothes"), W * .5f, H * .435f, 1.4f * K, White, true);
+			Say(Track->Thinks() ? TEXT("B   Start again          R   Leave the race") : TEXT("R   Leave the race"), W * .5f, H * .435f, 1.4f * K, White, true);
+			if (!bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::R)) { Pause(false); Track->Leave(); return; }
+			if (!bTyping && Track->Thinks() && PlayerOwner->WasInputKeyJustPressed(EKeys::B)) { Pause(false); Track->Again(); return; }
+		}
+		else
+		{
+			AJadeCharacter* Foot = Cast<AJadeCharacter>(PlayerOwner->GetPawn());
+			const bool bMay = Foot && (!bTwo || Link->Hosting());
+			Say(FString(Foot ? TEXT("C   Clothes          ") : TEXT("")) + (bMay ? TEXT("L   Last Stop          ") : TEXT("")) + TEXT("R   Race track"), W * .5f, H * .435f, 1.4f * K, White, true);
 			if (bMay && !bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::L)) { bLast = true; return; }
-			if (!bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::C)) { Pause(false); bDress = true; Foot->Dress(true); return; }
+			if (!bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::R)) { bRace = true; Row = 0; Rules.Read(); return; }
+			if (Foot && !bTyping && PlayerOwner->WasInputKeyJustPressed(EKeys::C)) { Pause(false); bDress = true; Foot->Dress(true); return; }
 		}
 		Say(TEXT("Esc   Keep playing"), W * .5f, H * .70f, 1.4f * K, White, true);
 		Say(TEXT("Q   Quit"), W * .5f, H * .75f, 1.4f * K, White, true);
@@ -256,6 +268,7 @@ void AJadeHUD::DrawHUD()
 	if (Link) Beside(*Link, W, H, K);
 
 	if (Game) { Last(*Game, W, H, K); return; }
+	if (Track) { Race(*Track, W, H, K); return; }
 	if (const AJadeCharacter* Jade = Cast<AJadeCharacter>(PlayerOwner->GetPawn()))
 	{
 		if (Jade->HasRifle())

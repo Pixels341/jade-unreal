@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "CollisionQueryParams.h"
 #include "Engine/World.h"
+#include "JadeCourse.h"
 
 namespace JadeBorder
 {
@@ -10,6 +11,7 @@ namespace JadeBorder
 	/** How far beyond what is allowed a place is; nothing up to 0. Deep: how much water there may be above the ground. A pier over deep water is ground. */
 	inline double Beyond(const UWorld& World, const FVector& At, const FCollisionQueryParams& Query, double Deep)
 	{
+		if (FJadeCourse::Holds(At)) return -1000.;             // the circuit has its own barriers
 		const double Edge = FMath::Max(FMath::Max(X0 - At.X, At.X - X1), FMath::Max(Y0 - At.Y, At.Y - Y1)) + Inside;
 		if (Edge > 0.) return Edge;
 		FHitResult Hit;

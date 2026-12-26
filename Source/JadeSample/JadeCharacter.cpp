@@ -302,8 +302,9 @@ void AJadeCharacter::Follow(float Dt)
 	if (Theirs.Person != Who) Become(Theirs.Person);
 	if (Theirs.Outfit != Worn) Wear(Theirs.Outfit);
 	AJadeCar* Want = Theirs.Car >= 0 ? AJadeCar::Find(GetWorld(), Theirs.Car) : nullptr;
+	if (!Want && Theirs.Car >= 16) Want = AJadeCar::Lend(*GetWorld(), Theirs.Car, FVector(Theirs.CarAt), 0.f);   // their car in a race
 	const bool bAsMate = (Theirs.CarFlags & FJadeState::Mate) != 0;
-	if (Car && (Want != Car || bAsMate != bMate)) GetOut();
+	if (Car && (Want != Car || bAsMate != bMate)) { AJadeCar* Was = Car; GetOut(); if (Was->Extra) Was->Destroy(); }
 	if (Want && !Car)
 	{
 		if (bAsMate ? !Want->Room() : Want->Taken())            // both went for the same seat at once: it belongs to whoever came into the game first
@@ -331,7 +332,7 @@ void AJadeCharacter::Follow(float Dt)
 	if (Cool < .045f && Flash->IsVisible()) Flash->SetVisibility(false);
 }
 
-void AJadeCharacter::Vanish() { if (Car) GetOut(); Destroy(); }
+void AJadeCharacter::Vanish() { if (AJadeCar* Was = Car) { GetOut(); if (Was->Extra) Was->Destroy(); } Destroy(); }
 
 void AJadeCharacter::Hurt(float Much, int32 By)
 {
@@ -655,7 +656,7 @@ void AJadeCharacter::Tick(float Dt)
 	NearCar = nullptr;
 	if (bGuest || bDressing || Down > 0.f) return;
 	double Best = 1e12;
-	for (TActorIterator<AJadeCar> It(GetWorld()); It; ++It) if (It->Room() && It->Reaches(GetActorLocation())) { const double Far = FVector::DistSquared(It->GetActorLocation(), GetActorLocation()); if (Far < Best) { Best = Far; NearCar = *It; } }
+	for (TActorIterator<AJadeCar> It(GetWorld()); It; ++It) if (!It->Extra && It->Room() && It->Reaches(GetActorLocation())) { const double Far = FVector::DistSquared(It->GetActorLocation(), GetActorLocation()); if (Far < Best) { Best = Far; NearCar = *It; } }
 }
 
 void AJadeCharacter::CalcCamera(float Dt, FMinimalViewInfo& Out)

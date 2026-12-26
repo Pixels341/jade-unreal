@@ -1,0 +1,76 @@
+# one race alone against the computer drivers, with a computer driver at the own wheel
+exec t.MaxFPS 0
+wait 1
+press Escape
+release Escape
+wait .5
+shot r-menu0
+press R
+release R
+wait .6
+shot r-menu
+press Escape
+release Escape
+wait .3
+press Escape
+release Escape
+wait .3
+ride fastback
+race 2 5 1 0 7
+wait .6
+race?
+shot r-grid
+wait 3.2
+shot r-lights
+wait 5
+race?
+shot r-start
+auto 1
+pace start
+wait 6
+shot r-first
+race?
+wait 12
+shot r-bend
+race?
+pace lap
+press V
+release V
+wait 8
+shot r-inside
+press V
+release V
+wait 12
+race?
+wait 20
+race?
+shot r-lap2
+wait 25
+race?
+wait 25
+race?
+shot r-late
+wait 25
+race?
+wait 20
+race?
+shot r-end
+pace race
+press Escape
+release Escape
+wait .5
+press R
+release R
+wait 2
+where
+shot r-home
+race 1 7 2 1 9
+wait 9
+shot r-night
+race?
+auto 1
+wait 14
+shot r-night2
+race?
+pace night
+quit

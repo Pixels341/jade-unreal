@@ -1,0 +1,21 @@
+# the race track by night, all around, with a computer driver at the own wheel
+wait 1
+ride shark
+race 1 7 2 1 9
+wait 9
+shot n-grid
+auto 1
+pace night
+wait 9
+shot n-1
+wait 9
+shot n-2
+wait 9
+shot n-3
+wait 10
+shot n-4
+wait 12
+shot n-5
+pace night
+race?
+quit

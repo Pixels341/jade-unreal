@@ -40,7 +40,7 @@ void AJadeMeadow::BeginPlay()
 {
 	Super::BeginPlay();
 	TArray<uint8> Raw;
-	if (!FFileHelper::LoadFileToArray(Raw, *(FPaths::ProjectContentDir() / TEXT("Jade/World/meadow.bin"))) || Raw.Num() < 20) { SetActorTickEnabled(false); return; }
+	if (!FFileHelper::LoadFileToArray(Raw, *(FPaths::ProjectContentDir() / TEXT("Jade/World") / File)) || Raw.Num() < 20) { SetActorTickEnabled(false); return; }
 	float Head[3];
 	int32 Size[2];
 	FMemory::Memcpy(Head, Raw.GetData(), 12);
@@ -49,7 +49,7 @@ void AJadeMeadow::BeginPlay()
 	if (Raw.Num() != 20 + 2 * Nx * Nz) { SetActorTickEnabled(false); return; }
 	Map.Append(Raw.GetData() + 20, Raw.Num() - 20);
 	for (const TCHAR* N : Names) Models.Add(LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Jade/Land/%s.%s"), N, N)));
-	for (TActorIterator<AStaticMeshActor> It(GetWorld()); It; ++It)
+	if (Ground.IsEmpty()) for (TActorIterator<AStaticMeshActor> It(GetWorld()); It; ++It)
 		if (const UStaticMesh* M = It->GetStaticMeshComponent()->GetStaticMesh(); M && M->GetName().StartsWith(TEXT("Ground"))) Ground.Add(It->GetStaticMeshComponent());
 	Carpets.Add({ 1.f, 9, 27.f, 0, 3 });
 	Carpets.Add({ 1.9f, 11, 72.f, 3, 2 });
@@ -88,7 +88,7 @@ float AJadeMeadow::Grows(float X, float Z, uint8& Marks) const
 /** Stands a plant on the ground, leaning as the ground does. */
 bool AJadeMeadow::Rest(float X, float Z, float Turn, float Size, float Tall, float Sink, FTransform& Out) const
 {
-	const FVector Top(X * 100., Z * 100., 40000.), Low(X * 100., Z * 100., -8000.);
+	const FVector Top = Shift + FVector(X * 100., Z * 100., 40000.), Low = Shift + FVector(X * 100., Z * 100., -8000.);
 	for (UPrimitiveComponent* G : Ground)
 	{
 		const FBoxSphereBounds& B = G->Bounds;
@@ -147,7 +147,7 @@ void AJadeMeadow::Tick(float Dt)
 	Super::Tick(Dt);
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (!PC || !PC->PlayerCameraManager || Ground.IsEmpty()) return;
-	const FVector Eye = PC->PlayerCameraManager->GetCameraLocation() / 100.;
+	const FVector Eye = (PC->PlayerCameraManager->GetCameraLocation() - Shift) / 100.;
 	int32 Work = 3;      // squares per picture, the nearest first
 	for (int32 W = 0; W < Carpets.Num(); ++W)
 	{
