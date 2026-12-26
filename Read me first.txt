@@ -1,6 +1,6 @@
 JADE SAMPLE FOR UNREAL ENGINE 5
-Four people (Jade, D, Pixels, Robin) with 65 outfits, twelve cars, one rifle (Goshawk) and a country
-three kilometers wide.
+Four people (Jade, D, Pixels, Robin) with 65 outfits, twelve cars, a motorbike, a four-wheeler,
+a helicopter, a car that drives itself, one rifle (Goshawk) and a country three kilometers wide.
 
 
 WHAT YOU INSTALL ONCE
@@ -39,16 +39,25 @@ Driving   W gas, S brake and reverse, A D steer, Space handbrake
           V inside or outside, L lights, R back on its wheels, F get out
           Q E paint color, inside the paint shop, T soft top
 
+Bike and  the same keys; A D also lean, Space is the back brake
+four-wheeler
+
+Flying    Space up (hold it to take off), C or Ctrl down, W S forward and back,
+          A D turn, F get out on the ground
+
+Sundial   W S or the wheel choose a place, Enter go, Space stop
+
 
 WHAT IS IN HERE AND WHAT IS NOT
 
 In:   four people with strands of hair and their own recorded movements,
       65 outfits with skirts and dresses that swing,
       the rifle with recoil and bullet holes, twelve cars with their insides,
+      a motorbike, a four-wheeler, a helicopter and a car that drives itself,
       two players with a 4-digit code,
       driving on springs, the whole country with its coast, village, pier, lighthouse,
       woods and trails, grass that grows around you, sun, sky and clouds.
-Not:  the motorbike, four-wheeler, helicopter and self-driving car, mixing outfits, battle royale, Last Stop,
+Not:  mixing outfits, battle royale, Last Stop,
       bowling, tennis and the arcade.
 
 

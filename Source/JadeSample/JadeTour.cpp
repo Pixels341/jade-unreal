@@ -11,6 +11,7 @@
 #include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
+#include "HAL/FileManager.h"
 #include "HAL/PlatformTime.h"
 #include "InputCoreTypes.h"
 #include "InputKeyEventArgs.h"
@@ -52,6 +53,13 @@ void UJadeTour::Initialize(FSubsystemCollectionBase& Collection)
 	Wait = 2.f;
 }
 
+/** The packed game writes no log, so what was measured also goes beside the pictures. */
+static void Note(const FString& What)
+{
+	UE_LOG(LogTemp, Display, TEXT("Tour: %s"), *What);
+	FFileHelper::SaveStringToFile(What + LINE_TERMINATOR, *(FPaths::ProjectSavedDir() / TEXT("Tour/notes.txt")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM, &IFileManager::Get(), FILEWRITE_Append);
+}
+
 void UJadeTour::Key(const FString& Name, bool bDown) const
 {
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
@@ -79,14 +87,14 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 	else if (Verb == TEXT("wear") && Jade) Jade->Wear(FMath::RoundToInt(Number(1)));
 	else if (Verb == TEXT("side") && Jade) Jade->DressTurn = Number(1);
 	else if (Verb == TEXT("shot")) { FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Tour") / W[1] + TEXT(".png")), true, false); Wait = .25f; }
-	else if (Verb == TEXT("where") && Who) { UE_LOG(LogTemp, Display, TEXT("Tour: at %s, turned %.0f, speed %.0f"), *Who->GetActorLocation().ToCompactString(), Who->GetActorRotation().Yaw, Who->GetVelocity().Size()); }
+	else if (Verb == TEXT("where") && Who) { Note(FString::Printf(TEXT("at %s, turned %.0f, speed %.0f"), *Who->GetActorLocation().ToCompactString(), Who->GetActorRotation().Yaw, Who->GetVelocity().Size())); }
 	else if (Verb == TEXT("bounds") && Who)
 	{
 		TArray<USkeletalMeshComponent*> Bodies;
 		Who->GetComponents(Bodies);
 		for (const USkeletalMeshComponent* B : Bodies) { UE_LOG(LogTemp, Display, TEXT("Tour: %s stands at %s, seen as %s with half size %s, own %s"), *B->GetName(), *B->GetComponentLocation().ToCompactString(), *B->Bounds.Origin.ToCompactString(), *B->Bounds.BoxExtent.ToCompactString(), B->GetSkeletalMeshAsset() ? *B->GetSkeletalMeshAsset()->GetBounds().ToString() : TEXT("none")); }
 	}
-	else if (Verb == TEXT("pace")) { if (Frames > 0) { UE_LOG(LogTemp, Display, TEXT("Tour: %s %.1f frames a second, slowest frame %.1f ms"), W.IsValidIndex(1) ? *W[1] : TEXT(""), Frames / FMath::Max(.001, FPlatformTime::Seconds() - Since), Worst); } Since = FPlatformTime::Seconds(); Frames = 0; Worst = 0.f; }
+	else if (Verb == TEXT("pace")) { if (Frames > 0) { Note(FString::Printf(TEXT("%s %.1f frames a second, slowest frame %.1f ms"), W.IsValidIndex(1) ? *W[1] : TEXT(""), Frames / FMath::Max(.001, FPlatformTime::Seconds() - Since), Worst)); } Since = FPlatformTime::Seconds(); Frames = 0; Worst = 0.f; }
 	else if (Verb == TEXT("meet"))                                 // goes on once the other player is there, or after a minute
 	{
 		const UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();

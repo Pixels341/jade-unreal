@@ -1,7 +1,7 @@
 # everything that is not a car: the bike, the four-wheeler, the helicopter and the one that drives itself
 wait 2
 be 0
-goto -2350 -140 110 -90
+goto -2168 -397 110 150
 wait 1
 orbit 200 -12 420 0 55
 wait .4
@@ -45,7 +45,7 @@ wait .6
 press F
 release F
 wait 1
-goto -2150 -540 110 -90
+goto -1950 -807 110 150
 wait 1
 press F
 release F
@@ -120,7 +120,7 @@ press F
 release F
 wait 1.5
 where
-goto -1150 -1250 110 90
+goto -1158 -947 110 160
 wait 1
 press F
 release F

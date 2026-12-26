@@ -438,6 +438,46 @@
    "seconds": 1,
    "from": -0.56,
    "to": 0.465
+  },
+  "car_mate": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "bike_ride": {
+   "seconds": 1,
+   "side": true
+  },
+  "bike_still": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "bike_back": {
+   "seconds": 1,
+   "side": true
+  },
+  "quad_ride": {
+   "seconds": 1,
+   "side": true
+  },
+  "quad_back": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "pod_sit": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "pod_mate": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "copter_fly": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "copter_mate": {
+   "seconds": 2.1,
+   "loop": true
   }
  },
  "bones": [

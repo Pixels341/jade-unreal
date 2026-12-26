@@ -1,20 +1,23 @@
 # Jade Unreal
 
-Jade in Unreal Engine 5: four people with 65 outfits, twelve cars and two players, in a country three kilometers wide.
+Jade in Unreal Engine 5: four people with 65 outfits, twelve cars, a motorbike, a four-wheeler, a helicopter, a car that drives itself and two players, in a country three kilometers wide.
 This is the start of the Unreal version of [Jade Walking Studio](https://github.com/Pixels341/jade-walking-studio), the browser game. It is a small part of that game so far.
 
 ## What is in it
 
-- Four people to play: Jade, D, Pixels and Robin, each with strands of hair and 24 recorded movements of their own: walking, sprinting, crouching, jumping, aiming, sitting
+- Four people to play: Jade, D, Pixels and Robin, each with strands of hair and 34 recorded movements of their own: walking, sprinting, crouching, jumping, aiming, sitting, riding
 - 65 outfits: everybody has a wardrobe of their own, from flannel shirts to school uniforms and evening dresses. The cloth has its own weave and folds, and skirts and dresses swing, fall over the knees and are pushed by the legs. The game remembers what everybody wears
 - One rifle, with recoil, reloading and bullet holes
 - Twelve cars with their insides: Dandelion, Lakeside, Timewing, Goldfinch, Jukebox, Blue Heron, Peppermint, Undertow, Velvet, Cassette, Paper Crane and Nightshift. Each has its own power, weight, brakes, grip and engine sound; soft tops, pop-up lamps and gullwing doors work, and so do the back doors of Peppermint
+- Mudlark, the motorbike: it leans into bends and whoever rides it puts a foot down when it stands. Packhorse, the four-wheeler, for hills and trails. Both have room for a second player
+- Maple Key, the helicopter: it holds its height by itself and lands where it is flat
+- Sundial, the car that drives itself: get in, choose one of 16 places and it takes you there
 - Eight paint colors in the paint shop
 - Two players over the internet with a 4-digit code: walk, shoot at each other, drive, and ride along in each other's cars
 - The whole country: the valley with the lake, the coast road along the sea, the village on the cliffs, the pier, the lighthouse, farms, woods and muddy trails. Grass and small plants grow around you wherever you go
 - Three views: over the shoulder, further back, through their eyes
 
-Not in it yet: the motorbike, the four-wheeler, the helicopter and the car that drives itself, mixing outfits and putting your own pictures on them, getting dirty in the mud, battle royale, Last Stop, bowling, tennis and the arcade.
+Not in it yet: mixing outfits and putting your own pictures on them, getting dirty in the mud, battle royale, Last Stop, bowling, tennis and the arcade.
 
 ## Playing it
 
@@ -49,7 +52,7 @@ The models of the outfits are too big for this repository. A version you build y
 | Mouse | Look, shoot, aim |
 | R, 1 | Reload, rifle away or out |
 | V, X | View, other shoulder |
-| F | Get into the nearest car |
+| F | Get into the nearest car, or on the bike, the four-wheeler and into the helicopter |
 | E | Open or close the back doors of Peppermint |
 | Esc | Menu: 1 to 4 choose the person, C opens the wardrobe, H and J are for two players, Q quits |
 
@@ -62,6 +65,28 @@ The models of the outfits are too big for this repository. A version you build y
 | T | Soft top up or down, in the open cars |
 | Q, E | Paint color, inside the paint shop |
 | R, F | Back on its wheels, get out |
+
+| On the motorbike and the four-wheeler | |
+|---|---|
+| W, S | Gas, brake and backwards |
+| A, D | Steer and lean |
+| Space | Back brake |
+| V, L, F | View, lights, get off |
+
+| In the helicopter | |
+|---|---|
+| Space | Up (hold it to take off) |
+| C or Ctrl | Down, and land |
+| W, S | Forward and back |
+| A, D | Turn |
+| V, F | View, get out (on the ground) |
+
+| In Sundial | |
+|---|---|
+| W, S or the wheel | Choose a place |
+| Enter or E | Go |
+| Space | Stop |
+| V, F | View, get out |
 
 | In the wardrobe | |
 |---|---|

@@ -496,12 +496,22 @@ def resting(name, mats):
             eas.save_loaded_asset(i, False)
 
 
+def whole(path):
+    """Is the movement there, and does it know its bones?"""
+    if not eas.does_asset_exist(path): return False
+    try:
+        bones = eas.load_asset(path).get_editor_property('skeleton')
+        return bool(bones) and bones.get_path_name().startswith(GAME + '/Character/')
+    except Exception:   # it has lost them
+        return False
+
+
 def person(who, S, pics):
     j = read(who + '.json')
     name = j.get('name', 'Jade')
     folder = GAME + '/Character/Moves' + ('' if who == 'jade' else '_' + name)
     mats = surfaces(j['looks'], S, pics, name)
-    if KEEP and eas.does_asset_exist(GAME + '/Character/' + name) and all(eas.does_asset_exist(folder + '/' + c) for c in j['clips']):
+    if KEEP and eas.does_asset_exist(GAME + '/Character/' + name) and all(whole(folder + '/' + c) for c in j['clips']):
         dress(eas.load_asset(GAME + '/Character/' + name), mats, True)
         eas.save_asset(GAME + '/Character/' + name, False)
         resting(name, mats)
@@ -513,18 +523,19 @@ def person(who, S, pics):
         return
     if len(parts) > 1: note('%s came in %d parts: %s' % (name, len(parts), ', '.join(a.get_name() for a in parts)))
     mesh = parts[0]
+    # the bones first: whatever is saved before they are at their place looks for them where they were
+    skeleton = mesh.get_editor_property('skeleton')
+    if skeleton: eas.save_loaded_asset(move(skeleton, GAME + '/Character/' + name + 'Bones'), False)
     for a in came:
         if isinstance(a, unreal.AnimSequence):
             clip = next((c for c in sorted(j['clips'], key=len, reverse=True) if a.get_name() == c or a.get_name().endswith('_' + c) or a.get_name().endswith(c)), None)
             if clip: eas.save_loaded_asset(move(a, folder + '/' + clip), False)
             else: note('unknown movement ' + a.get_name())
-    skeleton = mesh.get_editor_property('skeleton')
-    if skeleton: eas.save_loaded_asset(move(skeleton, GAME + '/Character/' + name + 'Bones'), False)
     mesh = move(mesh, GAME + '/Character/' + name)
     dress(mesh, mats, True)
     eas.save_loaded_asset(mesh, False)
     resting(name, mats)
-    missing = [c for c in j['clips'] if not eas.does_asset_exist(folder + '/' + c)]
+    missing = [c for c in j['clips'] if not whole(folder + '/' + c)]
     if missing: note('movements of %s missing: %s' % (name, ', '.join(missing)))
 
 

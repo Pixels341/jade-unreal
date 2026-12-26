@@ -22,9 +22,9 @@ try {
     for (const [car, list, off] of [['muscle', [['car_mate', 2.4]], 1.9], ['dirtbike', [['bike_ride', 3], ['bike_still', 2.4], ['bike_back', 3]], 1.1], ['quad', [['quad_ride', 3], ['quad_back', 2.4]], 1.4], ['pod', [['pod_sit', 2.4], ['pod_mate', 2.4]], 2.0], ['copter', [['copter_fly', 2.4], ['copter_mate', 2.4]], 2.2]]) {
       if (process.argv[5] && process.argv[5] !== car) continue;
       await A.ev(`(()=>{const d=${D};d.pickCar('${car}');return 1})()`); await A.W(1500); await A.until(`!${D}.loading&&${D}.model==='${car}'`, 60000);
-      await A.ev(`(()=>{const d=${D},c=d.car,r=d.walk.root;r.position.set(c.x+Math.cos(c.yaw)*${off},d.map.height(c.x,c.z),c.z-Math.sin(c.yaw)*${off});return 1})()`); await A.W(300); await A.key('KeyF'); await A.until(`${D}.state==='drive'`, 25000); await A.W(800);
+      if (await A.ev(`${D}.state`) !== 'drive') { await A.ev(`(()=>{const d=${D},c=d.car,r=d.walk.root;r.position.set(c.x+Math.cos(c.yaw)*${off},d.map.height(c.x,c.z),c.z-Math.sin(c.yaw)*${off});return 1})()`); await A.W(300); await A.key('KeyF'); await A.until(`${D}.state==='drive'`, 25000); }   /* the next one is changed under whoever sits already */ await A.W(800);
       for (const [name, secs] of list) { await A.ev(`__play('${name}')`); await A.W(1700); await A.ev('window.__n=0;1'); await rec(name, secs); await A.shot('ride-' + id + '-' + name); }
-      await A.ev(`(()=>{const d=${D};delete d.car.step;delete d.seat.driving;d.car.vx=d.car.vz=d.car.roll=d.car.steer=0;return 1})()`); await A.W(300); await A.key('KeyF'); await A.until(`${D}.state==='foot'`, 25000); await A.W(400);
+      await A.ev(`(()=>{const d=${D};delete d.car.step;delete d.seat.driving;d.car.vx=d.car.vz=d.car.roll=d.car.steer=0;return 1})()`); await A.W(300);
     }
   }
   writeFileSync(join(moves, set + '.json'), JSON.stringify({ joints, clips }));

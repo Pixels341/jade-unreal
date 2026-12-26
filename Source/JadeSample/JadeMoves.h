@@ -4,7 +4,7 @@
 
 namespace JadeMoves
 {
-	inline const TCHAR* const Names[] = { TEXT("idle"), TEXT("walk"), TEXT("sprint"), TEXT("crouch"), TEXT("crouchwalk"), TEXT("jump"), TEXT("leap"), TEXT("rifle_idle"), TEXT("rifle_walk"), TEXT("rifle_sprint"), TEXT("rifle_aim"), TEXT("rifle_back"), TEXT("rifle_left"), TEXT("rifle_right"), TEXT("rifle_crouch"), TEXT("rifle_crouchwalk"), TEXT("eyes_idle"), TEXT("eyes_walk"), TEXT("eyes_sprint"), TEXT("eyes_aim"), TEXT("jog_back"), TEXT("jog_left"), TEXT("jog_right"), TEXT("sit") };
+	inline const TCHAR* const Names[] = { TEXT("idle"), TEXT("walk"), TEXT("sprint"), TEXT("crouch"), TEXT("crouchwalk"), TEXT("jump"), TEXT("leap"), TEXT("rifle_idle"), TEXT("rifle_walk"), TEXT("rifle_sprint"), TEXT("rifle_aim"), TEXT("rifle_back"), TEXT("rifle_left"), TEXT("rifle_right"), TEXT("rifle_crouch"), TEXT("rifle_crouchwalk"), TEXT("eyes_idle"), TEXT("eyes_walk"), TEXT("eyes_sprint"), TEXT("eyes_aim"), TEXT("jog_back"), TEXT("jog_left"), TEXT("jog_right"), TEXT("sit"), TEXT("car_mate"), TEXT("bike_ride"), TEXT("bike_still"), TEXT("bike_back"), TEXT("quad_ride"), TEXT("quad_back"), TEXT("pod_sit"), TEXT("pod_mate"), TEXT("copter_fly"), TEXT("copter_mate") };
 	struct FBody { const TCHAR* Name; float Eyes, WalkMetres, SprintMetres, LowMetres, JogBackMetres, JogSideMetres, WalkSpeed, SprintSpeed, JumpUp, JumpDown, LeapUp, LeapDown, SteerFrom, SteerTo; };
 	inline constexpr FBody Bodies[] =
 	{

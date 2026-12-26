@@ -1,7 +1,9 @@
 {
+ "name": "Jade",
  "looks": {
   "jade_body": {
    "type": "skin",
+   "face": false,
    "color": [
     1,
     1,
@@ -19,6 +21,7 @@
   },
   "jade_Jade_oral_interior": {
    "type": "model",
+   "face": false,
    "color": [
     1,
     1,
@@ -36,6 +39,7 @@
   },
   "jade_Jade_sclera": {
    "type": "model",
+   "face": false,
    "color": [
     1,
     1,
@@ -53,6 +57,7 @@
   },
   "jade_Jade_blue_iris_pupil_and_wet_catchlight": {
    "type": "model",
+   "face": false,
    "color": [
     1,
     1,
@@ -70,6 +75,7 @@
   },
   "jade_Jade_eyelid_skin_from_original_albedo": {
    "type": "skin",
+   "face": false,
    "color": [
     1,
     1,
@@ -87,6 +93,7 @@
   },
   "jade_Jade_mouth_cavity": {
    "type": "model",
+   "face": false,
    "color": [
     1,
     1,
@@ -104,6 +111,7 @@
   },
   "jade_Jade_glove_leather": {
    "type": "model",
+   "face": false,
    "color": [
     0.0165,
     0.0168,
@@ -121,6 +129,7 @@
   },
   "jade_Jade_finger_skin": {
    "type": "skin",
+   "face": false,
    "color": [
     1,
     1,
@@ -138,6 +147,7 @@
   },
   "jade_Jade_nails": {
    "type": "model",
+   "face": false,
    "color": [
     1,
     1,
@@ -155,6 +165,7 @@
   },
   "jade_Jade_hair_strands": {
    "type": "hair",
+   "face": false,
    "color": [
     1,
     1,
@@ -172,6 +183,7 @@
   },
   "jade_Jade_hair_under_layer": {
    "type": "hair",
+   "face": false,
    "color": [
     1,
     1,
@@ -189,6 +201,7 @@
   },
   "jade_Jade_sleeve_cloth": {
    "type": "model",
+   "face": false,
    "color": [
     1,
     1,
@@ -206,6 +219,7 @@
   },
   "jade_Jade_cloth_inside": {
    "type": "model",
+   "face": false,
    "color": [
     0.004,
     0.004,
@@ -383,6 +397,46 @@
    "seconds": 1,
    "from": -0.56,
    "to": 0.48
+  },
+  "car_mate": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "bike_ride": {
+   "seconds": 1,
+   "side": true
+  },
+  "bike_still": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "bike_back": {
+   "seconds": 1,
+   "side": true
+  },
+  "quad_ride": {
+   "seconds": 1,
+   "side": true
+  },
+  "quad_back": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "pod_sit": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "pod_mate": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "copter_fly": {
+   "seconds": 2.1,
+   "loop": true
+  },
+  "copter_mate": {
+   "seconds": 2.1,
+   "loop": true
   }
  },
  "bones": [

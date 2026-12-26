@@ -56,7 +56,8 @@ void AJadeHUD::Prepare(float W, float H, float K)
 	Most = FMath::Max(Most, Left);
 	Waited += Dt;
 	Calm = Left < 4 ? Calm + Dt : 0.f;
-	if ((Waited > 1.2f && Calm > .7f) || PlayerOwner->WasInputKeyJustPressed(EKeys::Enter))
+	// four seconds at least: the fine shape of the hills is still being read until then and throws jagged shadows
+	if ((Waited > 4.f && Calm > .7f) || PlayerOwner->WasInputKeyJustPressed(EKeys::Enter))
 	{
 		bBusy = false;
 		UE_LOG(LogTemp, Display, TEXT("Ready after %.0f s, %u pieces at most"), Waited, Most);
