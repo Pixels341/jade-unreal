@@ -5,6 +5,7 @@
 #include "JadeBorder.h"
 #include "JadeFx.h"
 #include "JadeLink.h"
+#include "JadeSkirt.h"
 #include "Animation/AnimSequence.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -205,6 +206,9 @@ void AJadeCharacter::Flatten(float Dt)
 		for (int32 I = 1; I < 5; ++I) D.Part[I] = Nearer(D.Part[I], I == Now ? 1.f : 0.f, 20.f, Dt);
 		D.At[Now] = D.Is == EJadeLow::Dive && D.bStood ? D.T + FJadeDown::Dip : D.T;
 	}
+	// lying down she reaches far out of the room a standing body takes up: without more of it her old shadows stay on the ground behind her
+	const bool bFlat = D.Shown > .001f || Lie > .002f;
+	if (const float Room1 = bFlat ? 6.f : 2.3f; GetMesh()->BoundsScale != Room1) { GetMesh()->SetBoundsScale(Room1); if (Skirt) Skirt->SetBoundsScale(bFlat ? 5.f : 2.5f); }
 	if (LowBody) LowBody->SetCollisionEnabled(D.Lies() || D.Is == EJadeLow::Dive ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision);
 	if (Lie > .002f || Car || InSky()) return;
 	const float Half1 = GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight(), S = FMath::SmoothStep(0.f, 1.f, D.Shown) * (D.Is == EJadeLow::Rise ? 1.f - FMath::SmoothStep(.5f, 1.f, D.T) : D.Is == EJadeLow::Sink ? FMath::SmoothStep(.2f, .6f, D.T) : D.Is == EJadeLow::Dive ? FMath::SmoothStep(.35f, .6f, D.T) : 1.f);

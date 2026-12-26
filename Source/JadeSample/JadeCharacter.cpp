@@ -219,7 +219,7 @@ void AJadeCharacter::Hands(float Dt)
 	else if (GetActorLocation().Z < -9000.) SetActorLocation(FVector(-1950., 500., 110.), false, nullptr, ETeleportType::TeleportPhysics);
 
 	const bool bTrigger = PC->IsInputKeyDown(EKeys::LeftMouseButton) || PC->GetInputAnalogKeyState(EKeys::Gamepad_RightTriggerAxis) > .4f, bPlanting = Act == EJadeAct::Plant;
-	const bool bAim = Spec().Of > 0 && Reload <= 0.f && !bPlanting && !Prone.Busy() && (PC->IsInputKeyDown(EKeys::RightMouseButton) || PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftTriggerAxis) > .4f);
+	const bool bEye = PC->IsInputKeyDown(EKeys::RightMouseButton) || PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftTriggerAxis) > .4f, bAim = Spec().Of > 0 && Reload <= 0.f && !bPlanting && !Prone.Busy() && bEye;
 	const bool bShift = PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::Gamepad_LeftThumbstick), bLow = Ducked();
 	const bool bRun = !bPlanting && !Prone.On() && !bLow && !(FistUp > 0.f && Act != EJadeAct::None) && (PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::Gamepad_LeftThumbstick)) && Stick1.X > .5 && !bAim && !(bTrigger && HasRifle());
 	// C crouches as long as it is held. Ctrl: a tap goes down into the crouch or up again, held down it is the ground, and out of a sprint a dive
@@ -244,7 +244,7 @@ void AJadeCharacter::Hands(float Dt)
 	const float Aside = static_cast<float>(FMath::Abs(Stick1.Y)), Behind = Stick1.X < 0. ? 1.f : 0.f;
 	C->MaxWalkSpeed = bRun ? SprintSpeed : FMath::Lerp(WalkSpeed * (1.f - .10f * Aside - .18f * Behind), AimSpeed, Aim);
 
-	if (Prone.On()) Crawl(Dt, Onward, bShift, bAim || (bTrigger && HasRifle()), Now.Yaw);
+	if (Prone.On()) Crawl(Dt, Onward, bShift, bAim || ((bEye || bTrigger) && HasRifle()), Now.Yaw);   // the wish to aim is enough: from her back she first turns over
 
 	if (bScope)
 	{
