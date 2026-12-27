@@ -1,0 +1,154 @@
+# the skateboard: getting on, pushing, turning, a jump with a flip, the park with its curve and rail, falling off, and off again
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+goto -2600 700 100 0
+look 0 -10
+wait 1.5
+press J
+wait .1
+release J
+wait .6
+board
+shot sb-01-on
+press W
+wait .9
+orbit 90 -8 330 0 55
+wait .1
+shot sb-02-push
+wait .25
+shot sb-03-push
+wait .25
+shot sb-04-push
+orbit
+wait 1.2
+board
+release W
+press A
+wait .6
+shot sb-05-turn
+board
+release A
+wait .3
+press SpaceBar
+wait .5
+shot sb-06-low
+release SpaceBar
+wait .1
+press Q
+wait .1
+release Q
+wait .1
+board
+shot sb-07-flip
+wait 1
+board
+shot sb-08-landed
+press J
+wait .1
+release J
+wait 1
+board
+shot sb-09-off
+# the park, from the road
+goto 1150 -7320 250 0
+look 0 -10
+wait 2.5
+board
+shot sb-10-park
+# the curve at the south end
+roll 2550 -6080 88 90 8.4
+wait .1
+orbit 60 -8 620 60 60
+wait 0.03
+board
+shot sb-20-lip-1
+wait 0.03
+board
+shot sb-20-lip-2
+wait 0.03
+board
+shot sb-20-lip-3
+wait 0.03
+board
+shot sb-20-lip-4
+wait 0.03
+board
+shot sb-20-lip-5
+wait 0.03
+board
+shot sb-20-lip-6
+wait 0.03
+board
+shot sb-20-lip-7
+wait 0.03
+board
+shot sb-20-lip-8
+wait 0.03
+board
+shot sb-20-lip-9
+orbit
+wait 1.5
+board
+# the flat rail
+roll 1790 -7560 88 90 6
+press SpaceBar
+wait .33
+release SpaceBar
+orbit 80 -6 480 20 60
+wait .3
+shot sb-30-ollie
+wait .15
+board
+shot sb-31-rail
+wait .2
+board
+shot sb-32-rail
+orbit
+wait 1.2
+board
+shot sb-33-points
+wait 1
+board
+shot sb-34-points
+# the bowl
+roll 2220 -8900 88 0 5.4
+wait .5
+board
+shot sb-40-bowl
+wait .5
+board
+shot sb-41-bowl
+wait .5
+board
+shot sb-42-bowl
+wait 1
+board
+# down the stairs
+roll 2100 -8240 258 90 6
+press SpaceBar
+wait .28
+release SpaceBar
+press C
+wait .35
+shot sb-50-grab
+board
+release C
+wait .8
+board
+shot sb-51-landed
+# into the fence
+roll 3150 -7250 88 0 7
+wait .75
+board
+shot sb-60-bail
+wait .35
+shot sb-61-bail
+wait .6
+board
+shot sb-62-bail
+wait 2.6
+board
+shot sb-63-up
+quit

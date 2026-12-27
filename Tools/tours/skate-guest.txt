@@ -1,0 +1,66 @@
+# the skateboard with two players: this one watches
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 9
+press Escape
+release Escape
+wait .6
+press Two
+release Two
+wait .4
+press J
+release J
+wait .4
+press Four
+release Four
+wait .2
+press Eight
+release Eight
+wait .2
+press Two
+release Two
+wait .2
+press Six
+release Six
+wait .2
+press Escape
+release Escape
+meet
+goto 1500 -7150 180 0
+look 0 -8
+wait 5
+look 30 -8
+wait 2
+shot sg-01
+board
+wait .3
+shot sg-02
+wait .4
+shot sg-03
+wait 1
+look 45 -4
+wait .8
+shot sg-04
+wait .4
+shot sg-05
+wait .4
+shot sg-06
+wait .4
+shot sg-07
+wait .5
+shot sg-08
+wait .5
+shot sg-09
+wait .5
+shot sg-10
+wait 1
+shot sg-11
+wait 1
+shot sg-12
+wait 2
+shot sg-13
+other
+wait 1
+quit

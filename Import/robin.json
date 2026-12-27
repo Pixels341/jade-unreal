@@ -794,6 +794,82 @@
   },
   "ten_toss": {
    "seconds": 1.5
+  },
+  "sk_roll": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_low": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_leanl": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_leanr": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_air": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_tuck": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_grab": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_slide": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_push": {
+   "seconds": 1,
+   "loop": true,
+   "metres": 0,
+   "speed": 0
+  },
+  "sk_roll_b": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_low_b": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_leanl_b": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_leanr_b": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_air_b": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_tuck_b": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_grab_b": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_slide_b": {
+   "seconds": 0.5,
+   "loop": true
+  },
+  "sk_push_b": {
+   "seconds": 1,
+   "loop": true,
+   "metres": 0,
+   "speed": 0
   }
  },
  "bones": [

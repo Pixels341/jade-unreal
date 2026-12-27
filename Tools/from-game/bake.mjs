@@ -1,4 +1,4 @@
-// node bake.mjs helper.mjs plain|rifle|jog|seat|ride|arms|low|air|tennis jade|d|pixels|robin : records the game's own movements bone by bone, so that Unreal can play them.
+// node bake.mjs helper.mjs plain|rifle|jog|seat|ride|arms|low|air|tennis|skate jade|d|pixels|robin : records the game's own movements bone by bone, so that Unreal can play them.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'; import { join, resolve } from 'node:path'; import { pathToFileURL } from 'node:url'; import { Reader } from './glb.mjs';
 const here = import.meta.dirname, out = resolve(here, '../../Import'), game = resolve(here, '../../../JadeWalk'), { begin } = await import(pathToFileURL(process.argv[2])), set = process.argv[3] ?? 'plain', T = Date.now(), id = process.argv[4] ?? 'jade', moves = id === 'jade' ? join(out, 'moves') : join(out, 'moves', id); mkdirSync(moves, { recursive: true });
 const r = new Reader(join(game, { jade: 'Jade-1.7.vrm', d: 'D-1.4.vrm', pixels: 'Pixels-1.3.vrm', robin: 'Robin-1.0.vrm' }[id])), joints = r.j.skins[0].joints.map((i) => r.j.nodes[i].name), clean = (n) => n.replace(/\s/g, '_').replace(/[[\].:/]/g, ''), D = '__app.drive', clips = {};
@@ -58,6 +58,16 @@ try {
     }
   }
   let more = {};
+  if (set === 'skate') {   // on the skateboard: rolling, low, leaning, in the air, holding the board, along a rail and pushing, with either foot in front. The board's middle is where the feet stand otherwise
+    const { stance } = await import(pathToFileURL(join(game, 'src/skate/stance.js')).href), size = JSON.parse(await A.ev(`JSON.stringify(${D}.walk.prone.S??1)`)); say('size', size); await home(1); await A.ev(`(()=>{${D}.walk.sky.go('skate',true);return 1})()`);
+    const S = { roll: { crouch: .2 }, low: { crouch: .95 }, leanl: { crouch: .42, lean: 1 }, leanr: { crouch: .42, lean: -1 }, air: { crouch: .62, air: 1 }, tuck: { crouch: .62, air: 1, tuck: 1 }, grab: { crouch: .95, air: 1, grab: 1 }, slide: { crouch: .5, slide: 1 } }, row = (o) => { const { row, toes } = stance({ size, ...o }); return { row, toes, swift: 10 }; };
+    for (const [end, dir] of [['', 1], ['_b', -1]]) {
+      for (const [name, o] of Object.entries(S)) { await A.ev(`(()=>{${D}.walk.sky.want=${JSON.stringify(row({ dir, ...o }))};return 1})()`); await A.W(1000); await rec('sk_' + name + end, .3); }
+      const N = 60, list = Array.from({ length: N }, (_, i) => row({ dir, crouch: .2, push: 1, kick: i / N })); await A.ev(`(()=>{const l=${JSON.stringify(list)},s=${D}.walk.sky;let i=0;window.__turns=()=>{s.want=l[i=(i+1)%${N}];return i/${N}};return 1})()`);
+      await A.ev(`(()=>{${D}.walk.sky.want=${JSON.stringify(list[0])};return 1})()`); await A.W(900); await rec('sk_push' + end, 2); await A.ev('window.__turns=null;1');
+    }
+    await A.shot('skate-' + id); await A.ev(`${D}.walk.sky.go(null);1`);
+  }
   if (set === 'tennis') {   // on the court: waiting, running, throwing the ball up, and every stroke with the ball where it is met best. The racket goes where the weapon is otherwise
     await A.ev(`(()=>{const t=${D}.tennis;t.begin({kind:'cpu',length:'short',level:'easy',mine:0,first:0});return 1})()`); await A.until(`${D}.tennis.on&&!${D}.tennis.busy&&${D}.state==='seat'`, 45000); await A.W(600);
     more = JSON.parse(await A.ev(`(()=>{const t=${D}.tennis,me=t.me,still={x:0,z:0,run:0,face:0,pace:0};t.flow=()=>{};t.tickBall=()=>{};t.think=()=>{};t.steer=()=>still;t.phase='rally';window.__s={load:0,side:'fore',run:0,ball:null,left:null,toss:null};

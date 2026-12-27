@@ -236,6 +236,8 @@ void AJadeCharacter::Hands(float Dt)
 	if (NearCar && (PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left))) { GetIn(NearCar); return; }
 	if (const AJadeHose* Hose = NearCar && PC->WasInputKeyJustPressed(EKeys::E) ? AJadeHose::Of(this) : nullptr; NearCar && Gun != EJadeGun::Hose && PC->WasInputKeyJustPressed(EKeys::E) && !(Hose && *Hose->Offers(*this))) NearCar->Use(GetActorLocation());
 
+	if (PC->WasInputKeyJustPressed(EKeys::J) || (PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Up) && !Game && !AJadeBattle::Of(GetWorld()))) { OnBoard(); if (Deck.bOn) return; }
+
 	const bool bOnFoot = GetCharacterMovement()->IsMovingOnGround();
 	Dash = Ease(Dash, bRun && bOnFoot ? 1.f : bRun ? Dash : 0.f, bRun ? 9.f : 12.f, Dt);
 	Aim = Ease(Aim, bAim ? 1.f : 0.f, bAim ? 15.f : 11.f, Dt);
@@ -277,6 +279,7 @@ FJadeState AJadeCharacter::Shown() const
 		S.Bend[0] = static_cast<int8>(Play.Look.X); S.Bend[1] = static_cast<int8>(Play.Look.Y);
 	}
 	S.Low = static_cast<uint8>(Prone.Is) | (Prone.bStood ? 8 : 0); S.Roll = static_cast<int8>(FMath::RoundToInt(FMath::Atan2(FMath::Sin(Prone.Roll), FMath::Cos(Prone.Roll)) * 127.f / PI));
+	if (Deck.bOn) SkateTell(S);
 	S.Yaw = GetActorRotation().Yaw;
 	const FRotator L = Look();
 	S.LookYaw = L.Yaw; S.LookPitch = FRotator::NormalizeAxis(L.Pitch);
@@ -337,6 +340,20 @@ void AJadeCharacter::Follow(float Dt)
 	if (!FMath::IsNearlyEqual(GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight(), Tall)) { GetCapsuleComponent()->SetCapsuleHalfHeight(Tall); GetMesh()->SetRelativeLocation(FVector(0.f, 0.f, -Tall)); }
 	const FVector Goal = FVector(Theirs.Feet) + FVector(0.f, 0.f, Tall) + FVector(Theirs.Speed) * FMath::Min(Age, .25f), Is = GetActorLocation();
 	SetActorLocation(FVector::DistSquared(Is, Goal) > FMath::Square(500.) ? Goal : FMath::VInterpTo(Is, Goal, Dt, 20.f), false, nullptr, ETeleportType::TeleportPhysics);
+	if ((Theirs.Skate != 0) != Deck.bOn)
+	{
+		if (Theirs.Skate) { Deck = FJadeSkate(); Deck.bOn = true; Deck.bLip = (Theirs.Skate & 2) != 0; Deck.Flips = Theirs.Skate >> 2; Deck.Frame = FQuat(Theirs.CarTurn).GetNormalized(); }
+		else
+		{
+			OffBoard();
+			if ((Theirs.Low & 7) == static_cast<uint8>(EJadeLow::Dive))      // fell off: the board rolls on alone
+			{
+				const FVector V = FVector(Theirs.Speed) * .01;
+				Deck.Alone = FJadeRide(); Deck.Loose = 0.f;
+				Deck.Alone.Start(Feet() * .01, FMath::Atan2(V.X, V.Y) + FMath::FRandRange(-.8, .8), FMath::Clamp(V.Size2D() * .8, 2.2, 4.5), [this](double X, double Y, double Z) { return Paving(X, Y, Z); });
+			}
+		}
+	}
 	if (const EJadeGun G = static_cast<EJadeGun>(FMath::Min<int32>(Theirs.Gun, JadeArms::Count - 1)); G != Want) Want = G;
 	bSpray = Gun == EJadeGun::Hose && Theirs.Spray > 0;
 	if (bSpray) { Wide = FMath::Clamp((Theirs.Spray - 1) * .01f, 0.f, 1.f); SprayTo = SprayTo.IsZero() ? FVector(Theirs.Hit) : FMath::VInterpTo(SprayTo, FVector(Theirs.Hit), Dt, 18.f); } else SprayTo = FVector::ZeroVector;
@@ -397,7 +414,7 @@ void AJadeCharacter::Wounds(float Dt)
 	}
 	else if (Down <= 0.f && Calm <= 0.f) Life = FMath::Min(100.f, Life + 30.f * Dt);
 	Lie = Ease(Lie, Down > 0.f && !Prone.On() ? 1.f : 0.f, Down > 0.f ? 7.f : 14.f, Dt);
-	if (!Car && !InSky() && Prone.Shown <= 0.f) GetMesh()->SetRelativeRotation(FQuat(FRotator(0.f, -90.f, 0.f)) * FQuat(FVector::XAxisVector, -Lie * 1.5f));
+	if (!Car && !InSky() && !Deck.bOn && Prone.Shown <= 0.f) GetMesh()->SetRelativeRotation(FQuat(FRotator(0.f, -90.f, 0.f)) * FQuat(FVector::XAxisVector, -Lie * 1.5f));
 }
 
 // ---------------------------------------------------------------- how she moves
@@ -475,6 +492,7 @@ void AJadeCharacter::Animate(float Dt)
 	if (!Anim) return;
 	FJadePose P;
 	if (InSky()) { Soar(P); P.Sway = Sway; Anim->Pose = P; return; }
+	if (Deck.bOn) { Skated(P); P.Sway = Sway; Anim->Pose = P; return; }
 	const auto Loop = [this](const TCHAR* Name, float Weight, FJadeLayers& To, bool bCycle) { const UAnimSequence* A = Clip(Name); if (!A || Weight < .002f) return; const float Long = FMath::Max(.01f, A->GetPlayLength()); To.Add({ A, Weight, bCycle ? Phase * Long : FMath::Fmod(Clock, Long) }); };
 
 	if (Car)
@@ -726,6 +744,15 @@ void AJadeCharacter::Tick(float Dt)
 			return;
 		}
 	}
+	if (Deck.bOn)
+	{
+		NearCar = nullptr;
+		if (bGuest) SkateShown(Dt); else Skate(Dt);
+		if (Deck.bOn) SkateStand(Dt);
+		Boards(Dt); Animate(Dt); Parts(); HeadOff(false);
+		return;                                               // also when she just got off: the same key would put her on it again
+	}
+	if (Deck.Loose >= 0.f || Deck.SaysLeft > 0.f || Deck.Lying > 0.f || (Plank && Plank->IsVisible())) Boards(Dt);
 	if (Play.Racket)
 	{
 		NearCar = nullptr;
@@ -734,7 +761,7 @@ void AJadeCharacter::Tick(float Dt)
 		return;
 	}
 	if (!bGuest && !bDressing) Hands(Dt);
-	if (Car) return;
+	if (Car || Deck.bOn) return;
 	Legs(Dt);
 	if (bGuest) CrawlShown(Dt);
 	Flatten(Dt);
@@ -760,6 +787,7 @@ void AJadeCharacter::CalcCamera(float Dt, FMinimalViewInfo& Out)
 	if (FJadeOrbit::Apply(*this, Out)) return;
 	if (const AJadeBattle* Battle = AJadeBattle::Of(GetWorld())) if (const AJadeCharacter* Whom = Battle->Watching()) { WatchCamera(*Whom, Dt, Out); return; }
 	if (InSky()) { SkyCamera(Dt, Out); return; }
+	if (Deck.bOn) { SkateCamera(Dt, Out); return; }
 	if (Play.bLed) if (AJadeTennis* Match = AJadeTennis::Of(GetWorld())) { Match->Shoot(Dt, Out); return; }
 	if (bDressing)
 	{

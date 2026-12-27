@@ -40,7 +40,7 @@ void AJadeCharacter::Shrink(float HalfHeight)
 /** Onto the ground: out of a sprint or a jump a dive, otherwise knees, hands, belly. */
 void AJadeCharacter::GoDown(bool bShift)
 {
-	if (Prone.On() || Car || InSky() || Play.Racket || bDressing || Lying() || Act == EJadeAct::Plant) return;
+	if (Prone.On() || Car || InSky() || Deck.bOn || Play.Racket || bDressing || Lying() || Act == EJadeAct::Plant) return;
 	const float Fast = static_cast<float>(GetVelocity().Size2D()) / 100.f;
 	const bool bDive = bShift || Dash > .5f || Flying();
 	const FVector Ahead = Fast > .4f ? GetVelocity().GetSafeNormal2D() : GetActorForwardVector().GetSafeNormal2D();
@@ -67,6 +67,7 @@ void AJadeCharacter::ComeUp()
 /** On her feet at once: into a car, down after a hit, somewhere else. */
 void AJadeCharacter::OffGround()
 {
+	if (Deck.bOn) OffBoard();
 	if (!Prone.On() && Prone.Shown < .001f) return;
 	const bool bWas = Prone.On();
 	Prone = FJadeDown();

@@ -1,6 +1,6 @@
 # Jade Unreal
 
-Jade in Unreal Engine 5: four people with 65 outfits, twelve cars, a motorbike, a four-wheeler, a helicopter, a car that drives itself, a race track with computer drivers, the zombie game Last Stop, a battle royale, tennis and up to four players, in a country three kilometers wide.
+Jade in Unreal Engine 5: four people with 65 outfits, twelve cars, a motorbike, a four-wheeler, a helicopter, a car that drives itself, a race track with computer drivers, a skate park, the zombie game Last Stop, a battle royale, tennis and up to four players, in a country three kilometers wide.
 This is the start of the Unreal version of [Jade Walking Studio](https://github.com/Pixels341/jade-walking-studio), the browser game. It is a small part of that game so far.
 
 ## What is in it
@@ -20,12 +20,13 @@ This is the start of the Unreal version of [Jade Walking Studio](https://github.
 - **Tennis** at the court by the lake, against the computer in three strengths or one on one against another player: you run by yourself and only swing, and swinging early or late aims the ball. Real points, games and tiebreaks, a power serve, lobs and slices, and the score on the boards above both ends
 - **Mud**: forty holes full of it, beside the car park and along the trails. It keeps footprints and ruts, puddles run into them, and wheels that lose their grip sink in and throw it behind them. People and vehicles get dirty where the mud touches them, and whoever is covered in it gets heavier. Crawling through the grass rubs it off, and the lake washes it off; then you are wet, and a little heavier too, until you are dry
 - **The car wash** beside the paint shop: take the water hose off its reel and wash cars, the motorbike, the four-wheeler or each other. The mud comes off where the water hits, the ground gets wet, and the hose lies on the ground behind you and winds itself up again
+- **The skateboard and the skate park** beside the first road: push, lean into turns, jump, kickflips, shove-its and 360 flips, grabs, and grinds on every rail and edge. There are a bowl, curves on three sides, stairs, a funbox and a rail. Tricks in a row multiply their points, and falling off loses them. The board also works on every road
 - Eight paint colors in the paint shop
 - Two to four players over the internet with one 4-digit code: walk, shoot at each other, drive, and ride along in each other's cars
 - The whole country: the valley with the lake, the coast road along the sea, the village on the cliffs, the pier, the lighthouse, farms, woods and muddy trails. Grass and small plants grow around you wherever you go
 - Three views: over the shoulder, further back, through their eyes
 
-Not in it yet: mixing outfits and putting your own pictures on them, skating, the barber, bowling and the arcade.
+Not in it yet: mixing outfits and putting your own pictures on them, the barber, bowling and the arcade.
 
 ## Playing it
 
@@ -70,6 +71,7 @@ The models of the outfits are too big for this repository. A version you build y
 | V, X | View, other shoulder |
 | F | Get into the nearest car, or on the bike, the four-wheeler and into the helicopter |
 | E | Open or close the back doors of Peppermint |
+| J | Get on the skateboard |
 | Esc | Menu: 1 to 4 choose the person, C opens the wardrobe, L starts Last Stop or leaves it, R goes to the race track or leaves it, T opens tennis, B opens the battle royale or leaves it, H and J are for playing together, Q quits |
 
 | In Last Stop, besides the keys on foot | |
@@ -103,6 +105,18 @@ The models of the outfits are too big for this repository. A version you build y
 | Left mouse button or Space, or a flick of the mouse | Throw the ball up, swing. A ring closes around your feet: swing when it meets the inner one. Early or late aims the ball |
 | Right mouse button, Q | Lob, slice |
 | V, E twice | View, leave |
+
+| On the skateboard | |
+|---|---|
+| W, Shift | Push, push harder |
+| A, D | Turn; in the air, spin |
+| S | Brake |
+| Space | Hold it to crouch, let go to jump |
+| Q, E, both | In the air: kickflip, shove-it, 360 flip |
+| C | In the air: grab the board |
+| J | Get off |
+
+Land on a rail or an edge to grind along it.
 
 | In the car | |
 |---|---|

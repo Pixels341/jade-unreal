@@ -385,6 +385,20 @@ void AJadeHUD::DrawHUD()
 	if (Battle) { Fight(*Battle, W, H, K); return; }
 	if (const AJadeCharacter* Jade = Cast<AJadeCharacter>(PlayerOwner->GetPawn()))
 	{
+		if (const FJadeSkate& Board = Jade->Deck; Board.SaysLeft > 0.f && !Board.Says.IsEmpty())
+		{
+			const float Seen = FMath::Min(1.f, Board.SaysLeft * 3.f);
+			Say(Board.Says, W * .5f, H * .13f, (Board.Says.Len() > 40 ? 1.7f : 2.3f) * K, Board.bBad ? FLinearColor(1.f, .36f, .30f, Seen) : FLinearColor(1.f, 1.f, 1.f, Seen), true);
+			if (!Board.More.IsEmpty()) Say(Board.More, W * .5f, H * .13f + 52.f * K, 1.7f * K, FLinearColor(1.f, .45f, .62f, Seen), true);
+		}
+		if (Jade->Skates())
+		{
+			Say(FString::Printf(TEXT("%d"), FMath::RoundToInt32(Jade->Deck.Ride.Speed() * 2.237)), W - 200.f * K, H - 150.f * K, 3.2f * K, White);
+			Say(TEXT("mph"), W - 198.f * K, H - 70.f * K, 1.2f * K, Soft);
+			Say(TEXT("W   Push      Shift   Faster      S   Brake      A D   Turn      Hold Space, let go   Jump      Q  E   Tricks in the air      C   Grab      J   Get off"), 40.f * K, H - 60.f * K, .95f * K, Soft);
+			return;
+		}
+		if (!Jade->Lying() && JadePark::Inside(Jade->GetActorLocation().X * .01, Jade->GetActorLocation().Y * .01, 1.5)) Say(TEXT("J   Get out the skateboard"), W * .5f, H * .70f, 1.3f * K, White, true);
 		Armed(*Jade, W, H, K);
 		if (Jade->Scoped()) return;
 		if (!Jade->Near() && !Jade->Lying() && JadeCourt::Inside(Jade->GetActorLocation(), 1.))
@@ -406,7 +420,7 @@ void AJadeHUD::DrawHUD()
 		const float Fade = FMath::Clamp(14.f - Told, 0.f, 1.f);
 		if (Fade > 0.f)
 		{
-			const TCHAR* Lines[] = { TEXT("W A S D   Walk      Shift   Sprint"), TEXT("Space   Jump      C   Crouch      Hold Ctrl   Lie down, dive"), TEXT("Mouse   Look, shoot, aim      R   Reload      1   Rifle      2   Pistol      3   Knife      4   Sniper rifle      Q   Claymore"), TEXT("V   View      X   Other shoulder      F   Car      Esc   Person, two players, quit") };
+			const TCHAR* Lines[] = { TEXT("W A S D   Walk      Shift   Sprint"), TEXT("Space   Jump      C   Crouch      Hold Ctrl   Lie down, dive"), TEXT("Mouse   Look, shoot, aim      R   Reload      1   Rifle      2   Pistol      3   Knife      4   Sniper rifle      Q   Claymore"), TEXT("V   View      X   Other shoulder      F   Car      J   Skateboard      Esc   Person, two players, quit") };
 			for (int32 I = 0; I < 4; ++I) Say(Lines[I], 40.f * K, H - (190.f - 38.f * I) * K, 1.05f * K, FLinearColor(1.f, 1.f, 1.f, .8f * Fade));
 		}
 	}

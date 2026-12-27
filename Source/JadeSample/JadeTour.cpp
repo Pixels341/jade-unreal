@@ -100,6 +100,8 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 		else if (const AJadeCar* It = Cast<AJadeCar>(Who)) Note(It->MudNote());
 	}
 	else if (Verb == TEXT("hose")) { if (const AJadeHose* Hose = AJadeHose::Of(this)) Note(Hose->Note()); }
+	else if (Verb == TEXT("roll") && Jade) Jade->RollFrom(FVector(Number(1), Number(2), Number(3)), Number(4), Number(5));
+	else if (Verb == TEXT("board")) { if (const AJadeCharacter* Her = Cast<AJadeCharacter>(Who)) Note(Her->SkateNote()); }
 	else if (Verb == TEXT("soil") && Jade) { if (Jade->Near()) Jade->Near()->Soil(Number(1)); else Note(TEXT("no vehicle near")); }
 	else if (Verb == TEXT("limbs") && Who)                         // where her head, hips and feet are, seen from her place, and how she is turned
 	{

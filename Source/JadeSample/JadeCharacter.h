@@ -4,6 +4,7 @@
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/Character.h"
 #include "JadeArms.h"
+#include "JadeBoard.h"
 #include "JadeLink.h"
 #include "JadeMoves.h"
 #include "JadeDirt.h"
@@ -125,6 +126,14 @@ public:
 	FVector SprayTo = FVector::ZeroVector;
 	FTransform GunPlace() const;
 	void Rinsed(const FVector& P, float Reach, float Dt);
+	// on the skateboard (JadeSkate.cpp)
+	void OnBoard();
+	void OffBoard();
+	bool Skates() const { return Deck.bOn; }
+	FString SkateNote() const;
+	/** For tests: rolls from somewhere, at so many metres per second. */
+	void RollFrom(const FVector& At, float Yaw, float Fast);
+	FJadeSkate Deck;
 	// down on the ground (JadeDown.cpp)
 	void GoDown(bool bShift = false);
 	void ComeUp();
@@ -193,6 +202,11 @@ private:
 
 	UPROPERTY() TObjectPtr<AJadeSail> Sail;
 	UPROPERTY() TObjectPtr<UAudioComponent> Wind;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> Plank;
+	UPROPERTY() TObjectPtr<UAudioComponent> Rolls;
+	UPROPERTY() TObjectPtr<UAudioComponent> Grinds;
+	TWeakObjectPtr<AActor> Park;
+	TWeakObjectPtr<class AJadeMeadow> Lawn;
 	bool bShowing = false;
 	FVector ShowFrom = FVector::ZeroVector;
 	float WatchYaw = 0.f;
@@ -202,14 +216,14 @@ private:
 	bool bMate = false;
 
 	FRotator Look() const;
-	FVector Speeding() const { return Play.bLed ? Play.Speed : bGuest ? FVector(Theirs.Speed) : Air2.Is != EJadeSky::None ? Air2.Speed : GetVelocity(); }
+	FVector Speeding() const { return Play.bLed ? Play.Speed : bGuest ? FVector(Theirs.Speed) : Deck.bOn ? Deck.Ride.V * 100. : Air2.Is != EJadeSky::None ? Air2.Speed : GetVelocity(); }
 	bool Flying() const;
 	void Follow(float Dt);
 	void Flare();
 	void SitIn(AJadeCar* Which, bool bAsMate);
 	void Wounds(float Dt);
 	const JadeMoves::FBody& Me() const { return JadeMoves::Bodies[FMath::Max(Who, 0)]; }
-	bool Eyes() const { return View == 2 && !Lying() && Prone.Shown < .3f && Air2.Is == EJadeSky::None && !Play.Racket; }            // lying on the ground there is nothing to see through them
+	bool Eyes() const { return View == 2 && !Lying() && Prone.Shown < .3f && Air2.Is == EJadeSky::None && !Play.Racket && !Deck.bOn; }            // lying on the ground there is nothing to see through them
 	void HeadOff(bool bOff);
 	void Swing(float Dt);
 	void Pieces(USkinnedMeshComponent* Of, const FString& Which, bool bShow) const;
@@ -232,6 +246,17 @@ private:
 	void Aloft(float Dt);
 	void Sails(float Dt);
 	void Soar(struct FJadePose& P) const;
+	void Skate(float Dt);
+	void SkateNews();
+	void SkateWalls(const FVector& From);
+	void SkateStand(float Dt);
+	void SkateShown(float Dt);
+	void SkateTell(FJadeState& S) const;
+	void SkateCamera(float Dt, FMinimalViewInfo& Out);
+	void Skated(struct FJadePose& P) const;
+	void Bail(FJadeRide::EWhy Why);
+	void Boards(float Dt);
+	FJadeRide::FGround Paving(double X, double Y, double Z) const;
 	void Crawl(float Dt, const FVector& Stick, bool bFast, bool bAim, float LookYaw);
 	void CrawlShown(float Dt);
 	void Pulling(float Dt, float Pace, float Across, float Swivel);

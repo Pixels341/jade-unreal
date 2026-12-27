@@ -22,6 +22,8 @@ public:
 	FString File = TEXT("meadow.bin");
 	FVector Shift = FVector::ZeroVector;
 	void On(UPrimitiveComponent* What) { Ground.Add(What); }
+	/** How much grows somewhere: 0 nothing, 1 as much as anywhere. */
+	float Thick(const FVector& At) const { uint8 Marks = 0; return Map.Num() ? Grows(static_cast<float>(At.X - Shift.X) * .01f, static_cast<float>(At.Y - Shift.Y) * .01f, Marks) : 0.f; }
 
 private:
 	enum { Kinds = 9 };

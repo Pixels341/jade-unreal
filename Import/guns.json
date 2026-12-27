@@ -711,6 +711,26 @@
    "map": "P_Tennis_ball",
    "two": false,
    "painted": false
+  },
+  "gun_deck": {
+   "type": "model",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "alpha": 1,
+   "coat": 0,
+   "coatRough": 0,
+   "normal": null,
+   "normalScale": 1,
+   "rough": 0.62,
+   "metal": 0.12,
+   "clear": false,
+   "glow": null,
+   "map": null,
+   "two": false,
+   "painted": true
   }
  },
  "pictures": {
@@ -755,6 +775,7 @@
   "Tin",
   "Racket_0",
   "Racket_1",
-  "Tennis_ball"
+  "Tennis_ball",
+  "Skateboard"
  ]
 }

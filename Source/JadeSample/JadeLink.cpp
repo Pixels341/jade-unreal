@@ -28,7 +28,7 @@
 namespace
 {
 	const TCHAR* Prefix = TEXT("jade-unreal-1-");
-	constexpr float Version = 12.f;                   // all need the same one
+	constexpr float Version = 13.f;                   // all need the same one
 
 	FString Letters(int32 N) { FString S; const FString All = TEXT("abcdefghijklmnopqrstuvwxyz0123456789"); for (int32 I = 0; I < N; ++I) S.AppendChar(All[FMath::RandHelper(All.Len())]); return S; }
 	FString Fresh() { const FGuid G = FGuid::NewGuid(); return FString::Printf(TEXT("%04u"), G.A % 10000u); }
@@ -40,6 +40,8 @@ void FJadeState::Pass(FArchive& Ar)
 {
 	Ar << Count << Person << Outfit << Flags << Shots << Gun << Act << Acts << Car << Feet << Speed << Yaw << LookYaw << LookPitch << Sky << Racket << Low;
 	if (Low) Ar << Roll;
+	Ar << Skate;
+	if (Skate) { Ar << CarTurn; for (int8& Part : Body) Ar << Part; }
 	if (Gun == 5) { Ar << Spray; if (Spray) Ar << Hit; }
 	if (Racket) Ar << Strokes << Moves << Has << Until << Toss << High << Hit;
 	if (Sky || Racket) Ar << Bend[0] << Bend[1] << Bend[2];

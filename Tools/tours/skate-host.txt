@@ -1,0 +1,41 @@
+# the skateboard with two players (start it with -JadeCode=4826): this one rides; the other one plays skate-guest.txt
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 1
+press Escape
+release Escape
+wait .6
+press H
+release H
+wait 3
+press Escape
+release Escape
+meet
+be 1
+goto 2550 -7000 180 90
+wait 7
+roll 1790 -7560 88 90 6
+press SpaceBar
+wait .33
+release SpaceBar
+wait 2.2
+board
+roll 2550 -6080 88 90 8.4
+wait 2.6
+board
+press SpaceBar
+wait .3
+release SpaceBar
+wait .12
+press Q
+wait .1
+release Q
+wait 1.2
+board
+roll 2950 -5820 88 0 7
+wait 5
+other
+wait 8
+quit

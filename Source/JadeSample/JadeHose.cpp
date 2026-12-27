@@ -90,8 +90,8 @@ void FJadeRope::Once(double H, const FVector& A, const FVector* B, TFunctionRef<
 		if (K % 2) for (int32 I = 0; I < N - 1; ++I) Pull(I, I + 1, Seg, 1.); else for (int32 I = N - 2; I >= 0; --I) Pull(I, I + 1, Seg, 1.);
 		if (K < 6)
 		{
-			for (int32 I = 0; I < N - 2; ++I) Pull(I, I + 2, Seg * 1.94, .30, true);
-			if (Seg < 12.) for (int32 I = 0; I < N - 5; ++I) Pull(I, I + 5, Seg * 4.2, .25, true);
+			for (int32 I = 0; I < N - 2; ++I) Pull(I, I + 2, Seg * 1.94, .24, true);
+			if (Seg < 12.) for (int32 I = 0; I < N - 5; ++I) Pull(I, I + 5, Seg * 4.0, .10, true);
 		}
 		Pin(0, A);
 		if (B) Pin(N - 1, *B);

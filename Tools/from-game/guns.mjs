@@ -30,6 +30,9 @@ for (const i of used) looks[names[i]] = look(i);
   const part = (g, mat) => { const a = g.attributes, n = a.position.count, col = a.color ? new Uint8Array(n * 4).fill(255) : null; if (col) for (let i = 0; i < n; i++) for (let q = 0; q < 3; q++) col[i * 4 + q] = Math.round(a.color.getComponent(i, q) * 255); return { mat, pos: Float32Array.from(a.position.array), nrm: Float32Array.from(a.normal.array), uv: Float32Array.from(a.uv.array, (x, i) => (i % 2 ? 1 - x : x)), col, idx: g.index ? Uint32Array.from(g.index.array) : Uint32Array.from({ length: n }, (_, i) => i) }; };
   for (const k of [0, 1]) { const [body, face] = racket(k).children; still(join(dir, 'Racket_' + k + '.glb'), 'Racket_' + k, [part(body.geometry, 'gun_racket'), part(face.geometry, 'gun_strings')]); all.push('Racket_' + k); }
   still(join(dir, 'Tennis_ball.glb'), 'Tennis_ball', [part(ball(.040).geometry, 'gun_felt')]); all.push('Tennis_ball'); console.log('rackets and ball');
+  // the skateboard: one piece, colored at its corners
+  const { skateboard } = await import(pathToFileURL(join(game, 'src/skate/deck.js')).href); looks.gun_deck = { ...plain, rough: .62, metal: .12, clear: false, glow: null, map: null, two: false, painted: true };
+  still(join(dir, 'Skateboard.glb'), 'Skateboard', [part(skateboard().geometry, 'gun_deck')]); all.push('Skateboard');
 }
 writeFileSync(join(out, 'guns.json'), JSON.stringify({ looks, pictures, models: all }, null, 1));
 // ---- the magazine: seen, and how far it is from its place, in the gun's frame (left, forward, up), centimetres
