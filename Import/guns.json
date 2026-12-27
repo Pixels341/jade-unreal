@@ -388,6 +388,46 @@
    "two": true,
    "painted": false
   },
+  "gun_orange": {
+   "type": "model",
+   "color": [
+    0.9,
+    0.2,
+    0.02
+   ],
+   "rough": 0.5,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
+  "gun_washb": {
+   "type": "model",
+   "color": [
+    0.01,
+    0.09,
+    0.3
+   ],
+   "rough": 0.36000001430511475,
+   "metal": 0,
+   "alpha": 1,
+   "clear": false,
+   "glow": null,
+   "coat": 0,
+   "coatRough": 0,
+   "map": null,
+   "normal": null,
+   "normalScale": 1,
+   "two": true,
+   "painted": false
+  },
   "gun_olive": {
    "type": "model",
    "color": [
@@ -476,26 +516,6 @@
     0.04
    ],
    "rough": 0.8999999761581421,
-   "metal": 0,
-   "alpha": 1,
-   "clear": false,
-   "glow": null,
-   "coat": 0,
-   "coatRough": 0,
-   "map": null,
-   "normal": null,
-   "normalScale": 1,
-   "two": true,
-   "painted": false
-  },
-  "gun_orange": {
-   "type": "model",
-   "color": [
-    0.9,
-    0.2,
-    0.02
-   ],
-   "rough": 0.5,
    "metal": 0,
    "alpha": 1,
    "clear": false,
@@ -716,6 +736,7 @@
   "Lanner_slide",
   "Lanner_mag",
   "Talon",
+  "Hosegun",
   "Claymore",
   "Crate",
   "Crate_lid",

@@ -38,7 +38,7 @@ void AJadeCharacter::PlayTennis(uint8 Racket, bool bLed)
 		if (Car) GetOut();
 		OffGround();
 		if (Ducked() && !bGuest) UnCrouch();
-		if (!bWas && !bGuest) Kept = Want;
+		if (!bWas && !bGuest) Kept = Later();
 		Dash = Aim = Air = 0.f; Reload = 0.f; Act = EJadeAct::None; FistUp = Guard = 0.f;
 		Want = EJadeGun::None; Hold(EJadeGun::None); Drawn = 1.f;
 		if (!bGuest) { GetCharacterMovement()->StopMovementImmediately(); GetCharacterMovement()->DisableMovement(); }

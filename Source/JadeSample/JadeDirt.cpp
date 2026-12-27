@@ -149,6 +149,18 @@ void AJadeCharacter::Counted()
 	}
 }
 
+/** Under the water hose. */
+void AJadeCharacter::Rinsed(const FVector& P, float Reach, float Dt)
+{
+	for (int32 I = 0; I < FJadeDirt::Count; ++I)
+	{
+		const float K = FMath::Exp(-static_cast<float>(FVector::DistSquared(P, Grime.Was[I])) / FMath::Square(Reach));
+		if (K < .03f) continue;
+		Grime.Mud[I] = FMath::Max(0.f, Grime.Mud[I] - Dt * 1.5f * K);
+		Grime.Wet[I] = FMath::Min(1.f, Grime.Wet[I] + Dt * 3.f * K);
+	}
+}
+
 /** What a wheel throws at whoever sits astride it: most of it onto the legs, some onto the back and the arms. */
 void AJadeCharacter::Splashed(float Much)
 {

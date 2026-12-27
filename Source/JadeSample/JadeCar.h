@@ -83,6 +83,18 @@ public:
 	bool InShop() const;
 	bool Inside() const { return bInside; }
 	FString MudNote() const;
+	// under the water hose (JadeWash.cpp)
+	/** How muddy it is, 0 to 1, and how much of that is still on it. */
+	float Dirt() const;
+	float Unwashed() const;
+	void Washed();
+	float Hosed(const FVector& P, float Reach, float Dt);
+	double Ground() const;
+	void Bare(bool bOn);
+	bool Met(const FVector& A, const FVector& B, FHitResult& Hit) const;
+	bool PushOut(FVector& P, double Margin) const;
+	/** For tests: as after a long way through the mud. */
+	void Soil(float Much) { Coat = FVector3f(Much, Much, Much); }
 	bool HasTop() const { return Joints.Contains(TEXT("softtop")); }
 	/** What kind of vehicle this is: Sort in JadeCars.h. */
 	enum class ESort : int32 { Car, Bike, Quad, Copter, Pod };
@@ -152,6 +164,9 @@ private:
 	UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Outside;
 	FVector3f Coat = FVector3f::ZeroVector, CoatShown = FVector3f(-1.f, -1.f, -1.f);   // mud on the body, on the wheels, and how wet it is
 	float CoatWait = 0.f, RingWait = 0.f, SayWait = 0.f;
+	float Clean[24] = {}, Soak[24] = {}, WashWait = 0.f;        // around it: four along, three across, two high
+	bool bWashNew = false;
+	void Washing(float Dt, float Again);
 	void Fly(float Dt);
 	void Tip(float Want, float Dt);
 	void Drive(float Dt);

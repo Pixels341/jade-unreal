@@ -2,7 +2,8 @@
 #pragma once
 #include "CoreMinimal.h"
 
-enum class EJadeGun : uint8 { None, Rifle, Pistol, Knife, Sniper };
+/** Hose: the spray gun of the wash place, which is no weapon (JadeHose.h). */
+enum class EJadeGun : uint8 { None, Rifle, Pistol, Knife, Sniper, Hose };
 /** Something short that the whole upper body does. Plant: the claymore goes down; Left to Big: bare hands; Away, Stab: the knife; Bolt: after a shot of the sniper rifle. */
 enum class EJadeAct : uint8 { None, Plant, Left, Right, Big, Away, Stab, Bolt };
 
@@ -27,7 +28,7 @@ struct FJadeGun
 
 namespace JadeArms
 {
-	inline constexpr int32 Count = 5;
+	inline constexpr int32 Count = 6, Real = 5;           // Real: without the hose
 	inline const FJadeGun Guns[Count] =
 	{
 		{ TEXT(""), TEXT(""), TEXT(""), TEXT(""), TEXT(""), false, false, .4f, 0, 0.f, 0.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 0.f, 0.f, FVector::ZeroVector, FVector::ZeroVector, 74.f, 84.f },
@@ -35,6 +36,7 @@ namespace JadeArms
 		{ TEXT("Nightjar"), TEXT("Pistol"), TEXT("pistol"), TEXT("Nightjar"), TEXT("Pistol"), false, false, .16f, 12, 24.f, 55.f, 15.f, .0035f, .016f, 1.65f, .75f, .50f, 3.4f, 2.6f, 3.6f, FVector(0., 15.5, 5.2), FVector(-1.4, 3.8, 6.3), 58.f, 60.f },
 		{ TEXT("Talon"), TEXT("Knife"), TEXT("knife"), TEXT("Talon"), TEXT("Swish"), false, false, .52f, 0, 55.f, 130.f, 55.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 0.f, 0.f, FVector::ZeroVector, FVector::ZeroVector, 70.f, 80.f },
 		{ TEXT("Lanner"), TEXT("Sniper rifle"), TEXT("sniper"), TEXT("Lanner"), TEXT("Sniper"), false, true, 1.42f, 5, 88.f, 135.f, 52.f, .0002f, .060f, 2.7f, 2.4f, 1.5f, 5.f, 3.4f, 7.8f, FVector(0., 78., 8.6), FVector(-1.7, 4.2, 8.9), 50.f, 50.f },
+		{ TEXT("Water hose"), TEXT("Hose"), TEXT("rifle"), TEXT("Hosegun"), TEXT("Swish"), false, true, .4f, 0, 0.f, 0.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 0.f, 0.f, FVector(0., 43.2, 6.6), FVector::ZeroVector, 70.f, 80.f },
 	};
 	inline const FJadeGun& Of(EJadeGun Which) { return Guns[FMath::Min(static_cast<int32>(Which), Count - 1)]; }
 
@@ -49,7 +51,7 @@ namespace JadeArms
 struct FJadeArms
 {
 	int32 Spare = -1;                                     // rounds for the rifle besides what is in it
-	int32 Also[JadeArms::Count] = { 0, -1, -1, -1, -1 };  // rounds for the others
+	int32 Also[JadeArms::Count] = { 0, -1, -1, -1, -1, 0 };  // rounds for the others
 	uint8 Has = 0xFF;                                     // which weapons, one bit each
 	int32 Mines = 2;
 	float Spread = 1.f, Kick = 1.f, Load = 2.15f, Rate = .095f;   // what a game makes of the rifle

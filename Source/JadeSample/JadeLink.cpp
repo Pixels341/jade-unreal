@@ -28,7 +28,7 @@
 namespace
 {
 	const TCHAR* Prefix = TEXT("jade-unreal-1-");
-	constexpr float Version = 11.f;                   // all need the same one
+	constexpr float Version = 12.f;                   // all need the same one
 
 	FString Letters(int32 N) { FString S; const FString All = TEXT("abcdefghijklmnopqrstuvwxyz0123456789"); for (int32 I = 0; I < N; ++I) S.AppendChar(All[FMath::RandHelper(All.Len())]); return S; }
 	FString Fresh() { const FGuid G = FGuid::NewGuid(); return FString::Printf(TEXT("%04u"), G.A % 10000u); }
@@ -40,6 +40,7 @@ void FJadeState::Pass(FArchive& Ar)
 {
 	Ar << Count << Person << Outfit << Flags << Shots << Gun << Act << Acts << Car << Feet << Speed << Yaw << LookYaw << LookPitch << Sky << Racket << Low;
 	if (Low) Ar << Roll;
+	if (Gun == 5) { Ar << Spray; if (Spray) Ar << Hit; }
 	if (Racket) Ar << Strokes << Moves << Has << Until << Toss << High << Hit;
 	if (Sky || Racket) Ar << Bend[0] << Bend[1] << Bend[2];
 	if (Car >= 0) Ar << CarFlags << Colour << Gas << Steer << CarAt << CarSpeed << CarTurn;
@@ -390,6 +391,7 @@ void UJadeLink::Obey(int32 From, const FString& What, const TArray<float>& N)
 	else if (What == TEXT("hit") && N.Num() >= 1) { if (AJadeCharacter* Me = Own()) Me->Hurt(FMath::Clamp(N[0], 0.f, 140.f), From, N.Num() >= 4 ? FVector(FMath::Clamp(N[1], -1.f, 1.f), FMath::Clamp(N[2], -1.f, 1.f), 0.f) * FMath::Clamp(N[3], 0.f, 6.f) * 100.f : FVector::ZeroVector); }
 	else if (What == TEXT("mine")) AJadeMine::Hear(*GetWorld(), From, N);
 	else if (What.StartsWith(TEXT("ten_"))) AJadeTennis::Hear(*GetWorld(), From, What, N);
+	else if (What == TEXT("clean") && N.Num() == 1) { if (AJadeCar* Car = AJadeCar::Find(GetWorld(), FMath::RoundToInt(N[0]))) Car->Washed(); }
 	else if (What == TEXT("down")) ++Points;
 	else if (What == TEXT("last")) { if (!From && N.Num() == 1) AJadeLast::Open(*GetWorld(), FMath::RoundToInt(FMath::Clamp(N[0], 0.f, 2.f)), true); }
 	else if (What == TEXT("race")) { if (!From && N.Num() >= 5) AJadeRace::Open(*GetWorld(), FJadeRules(), N); }

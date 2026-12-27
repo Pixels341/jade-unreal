@@ -47,6 +47,9 @@ Battle    Space jumps out of the plane and then opens the parachute; A D steer, 
 royale    E takes what lies there; Esc then B opens the menu with the rules and your parachute,
           and leaves again; Esc then N starts a new round
 
+Hose      E takes it off the reel beside the paint shop and hangs it up again. Left mouse button
+          water, right mouse button a wide spray; it reaches 27 meters
+
 Tennis    E on the court (or Esc, then T) opens the menu: against whom, how long, how strong.
           Click throws the ball up and swings, or flick the mouse. Early or late aims it: a ring closes
           around your feet, swing when it meets the inner one. Right mouse lob, Q slice, V view,
@@ -79,10 +82,11 @@ In:   four people with strands of hair and their own recorded movements,
       a race track by day and night with up to seven computer drivers,
       tennis against the computer or against one other player,
       mud with footprints and ruts that makes people and vehicles dirty, and grass and the lake that clean people,
+      a water hose beside the paint shop to wash vehicles and people,
       driving on springs, the whole country with its coast, village, pier, lighthouse,
       woods and trails, grass that grows around you, sun, sky and clouds.
 Not:  mixing outfits,
-      the water hose, skating, the barber, bowling and the arcade.
+      skating, the barber, bowling and the arcade.
 
 
 IF SOMETHING STOPS

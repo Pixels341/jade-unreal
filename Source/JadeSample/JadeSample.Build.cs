@@ -5,7 +5,7 @@ public class JadeSample : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		bUseUnity = false;
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "PhysicsCore", "RHI", "WebRTC", "WebSockets", "Json" });
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "PhysicsCore", "RHI", "WebRTC", "WebSockets", "Json", "ProceduralMeshComponent" });
 		AddEngineThirdPartyPrivateStaticDependencies(Target, "OpenSSL", "zlib");   // what WebRTC itself is built on
 	}
 }

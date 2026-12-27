@@ -2,6 +2,7 @@
 #include "JadeGame.h"
 #include "JadeCar.h"
 #include "JadeCharacter.h"
+#include "JadeHose.h"
 #include "JadeLink.h"
 #include "JadeLast.h"
 #include "JadeRace.h"
@@ -98,6 +99,8 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 		if (const AJadeCharacter* Her = Cast<AJadeCharacter>(Who)) Note(Her->MudNote());
 		else if (const AJadeCar* It = Cast<AJadeCar>(Who)) Note(It->MudNote());
 	}
+	else if (Verb == TEXT("hose")) { if (const AJadeHose* Hose = AJadeHose::Of(this)) Note(Hose->Note()); }
+	else if (Verb == TEXT("soil") && Jade) { if (Jade->Near()) Jade->Near()->Soil(Number(1)); else Note(TEXT("no vehicle near")); }
 	else if (Verb == TEXT("limbs") && Who)                         // where her head, hips and feet are, seen from her place, and how she is turned
 	{
 		const AJadeCharacter* Her = Cast<AJadeCharacter>(Who);

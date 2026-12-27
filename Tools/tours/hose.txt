@@ -1,0 +1,84 @@
+# the water hose: a muddy car in the wash bay, the hose off the reel, water on the car, the ground and into the air, and back again
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+goto -3770 1950 100 180
+wait 1
+press F
+wait .1
+release F
+wait 3
+goto -3300 2340 100 0
+wait 2
+press F
+wait .1
+release F
+wait 3
+soil 1
+wait 1
+goto -3300 2640 100 90
+wait 1.5
+shot ho-01-place
+hose
+press E
+wait .1
+release E
+wait 1.2
+shot ho-02-taken
+hose
+look -90 -14
+wait 1
+shot ho-03-facing
+press LeftMouseButton
+wait .7
+shot ho-04-water
+hose
+orbit 90 -8 420 0 55
+wait .3
+shot ho-05-side
+orbit
+turn 25
+wait .6
+turn -50
+wait .8
+shot ho-06-sweep
+hose
+release LeftMouseButton
+press RightMouseButton
+wait 1
+shot ho-07-wide
+turn 25
+wait .5
+release RightMouseButton
+wait .5
+hose
+press A
+wait 1.4
+release A
+wait .5
+hose
+shot ho-08-rope
+orbit 140 -30 700 0 60
+wait .3
+shot ho-09-above
+orbit
+look 180 -10
+press LeftMouseButton
+wait .8
+shot ho-10-ground
+hose
+look 150 25
+wait .8
+shot ho-11-air
+release LeftMouseButton
+press E
+wait .1
+release E
+wait 1
+shot ho-12-winding
+hose
+wait 6
+hose
+shot ho-13-home
+quit

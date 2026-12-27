@@ -100,6 +100,7 @@ void AJadeCar::Muddy(float Dt)
 		Coat.Y = FMath::Max(Coat.Y - Dt * FMath::Abs(V) * .012f * Coat.Y, FMath::Min(Coat.Y, .42f));
 		if (T.GetLocation().Z - 62. < JadeBorder::Water - 8.) { Coat.Y = FMath::Max(0.f, Coat.Y - Dt * (.25f + .08f * FMath::Abs(V))); Coat.X = FMath::Max(0.f, Coat.X - Dt * .04f * FMath::Abs(V)); }
 	}
+	Washing(Dt, bIn ? Dt * All * (.15f + Fast * .05f) : 0.f);
 	Coat.Z *= FMath::Exp(-Dt / 70.f);
 	if ((CoatWait -= Dt) > 0.f || Coat.Equals(CoatShown, .004f)) return;
 	CoatWait = .06f; CoatShown = Coat;
@@ -110,7 +111,8 @@ void AJadeCar::Muddy(float Dt)
 /** For the tours: how high the wheels stand over the mud, centimetres. */
 FString AJadeCar::MudNote() const
 {
-	FString Out = FString::Printf(TEXT("coat %.2f %.2f %.2f, parts %d"), Coat.X, Coat.Y, Coat.Z, Outside.Num());
+	FString Out = FString::Printf(TEXT("coat %.2f %.2f %.2f, parts %d, unwashed %.2f, clean"), Coat.X, Coat.Y, Coat.Z, Outside.Num(), Unwashed());
+	for (const float C : Clean) Out += FString::Printf(TEXT(" %.2f"), C);
 	FJadeMire There;
 	for (const FWheel& W : Wheels)
 	{

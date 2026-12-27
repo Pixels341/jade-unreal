@@ -119,6 +119,12 @@ public:
 	FVector Palm() const;
 	FVector Sweet(EJadeStroke Kind, float High) const;
 	FJadePlay Play;
+	// with the water hose (JadeHose.cpp)
+	bool bSpray = false;
+	float Wide = 0.f;                                     // 0 a stream, 1 a wide spray
+	FVector SprayTo = FVector::ZeroVector;
+	FTransform GunPlace() const;
+	void Rinsed(const FVector& P, float Reach, float Dt);
 	// down on the ground (JadeDown.cpp)
 	void GoDown(bool bShift = false);
 	void ComeUp();
@@ -165,8 +171,9 @@ private:
 	FJadeStride Stride;
 	int32 View = 0;                 // 0 over the shoulder, 1 further back, 2 through her eyes
 	float Shoulder = 1.f, ShoulderNow = 1.f, Phase = .23f, Dash = 0.f, Trot = 0.f, Aim = 0.f, Low = 0.f, Move = 0.f, Air = 0.f, AirTime = 0.f, Push = 0.f, Fall = 0.f, Clock = 0.f, Kick = 0.f, Cool = 0.f, Reload = 0.f, LastSpeed = 0.f, Seat = 0.f, Hot = 0.f, Between = 0.f;
-	int32 Rounds[JadeArms::Count] = { 0, 30, 12, 0, 5 }, Who = -1, Worn = 0;
+	int32 Rounds[JadeArms::Count] = { 0, 30, 12, 0, 5, 0 }, Who = -1, Worn = 0;
 	// what the hands are doing (JadeHands.cpp)
+	EJadeGun Later() const { return Want == EJadeGun::Hose ? EJadeGun::None : Want; }   // what comes back into the hands afterwards; nobody takes the hose along
 	EJadeGun Gun = EJadeGun::Rifle, Want = EJadeGun::Rifle, Before = EJadeGun::Rifle, Kept = EJadeGun::Rifle;
 	EJadeAct Act = EJadeAct::None;
 	float ActTime = 0.f, Drawn = 1.f, Slid = 9.f, Bloom = 0.f, Queued = 0.f, FistUp = 0.f, Guard = 0.f, MineBack = 0.f, FlashLeft = 0.f, Mark = 0.f, WordLeft = 0.f, Power = 6.f, Breath = 4.f, Unrest = 0.f;

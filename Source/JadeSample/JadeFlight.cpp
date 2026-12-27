@@ -184,7 +184,7 @@ void AJadeCharacter::ShowSail(bool bOn)
 	if (bOn == bShowing) return;
 	if (bOn)
 	{
-		ShowFrom = GetActorLocation(); Kept = Want;
+		ShowFrom = GetActorLocation(); Kept = Later();
 		Board(nullptr);
 		bShowing = true;
 		Air2.Is = EJadeSky::Hang; Air2.Open = 1.f;

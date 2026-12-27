@@ -234,7 +234,7 @@ void AJadeCharacter::Grovel(FJadePose& P) const
 	for (FJadeLayer& L : P.Whole) L.Weight *= 1.f - Seen;
 	P.UpperWeight *= 1.f - Seen; P.Pitch *= 1.f - Seen;
 	// whatever is in the hand stays in it: these movements were recorded without
-	P.Grip = Clip(Gun == EJadeGun::Rifle ? TEXT("low_rifle_aim") : Gun == EJadeGun::Pistol ? TEXT("low_pistol_aim") : Gun == EJadeGun::Sniper ? TEXT("low_sniper_aim") : TEXT("knife_idle"));
+	P.Grip = Clip(Gun == EJadeGun::Rifle || Gun == EJadeGun::Hose ? TEXT("low_rifle_aim") : Gun == EJadeGun::Pistol ? TEXT("low_pistol_aim") : Gun == EJadeGun::Sniper ? TEXT("low_sniper_aim") : TEXT("knife_idle"));
 	P.GripWeight = Seen;
 	float Sum = 1e-4f;
 	for (int32 I = 1; I < 5; ++I) Sum += D.Part[I];
@@ -245,7 +245,7 @@ void AJadeCharacter::Grovel(FJadePose& P) const
 	const float Lies = D.Part[2] / Sum;
 	if (Lies < .002f) return;
 	const float Back = FMath::SmoothStep(0.f, 1.f, (FMath::Abs(Around(D.Roll)) - 2.1f) / .8f) * (1.f - D.Tuck), Tuck = FMath::SmoothStep(0.f, 1.f, D.Tuck), Rest = Lies * FMath::Max(0.f, 1.f - Back - Tuck), Go = D.Go * (1.f - .75f * D.Ready);
-	const TCHAR* Ready = Gun == EJadeGun::Rifle ? TEXT("low_rifle_aim") : Gun == EJadeGun::Pistol ? TEXT("low_pistol_aim") : Gun == EJadeGun::Sniper ? TEXT("low_sniper_aim") : nullptr;
+	const TCHAR* Ready = Gun == EJadeGun::Rifle || Gun == EJadeGun::Hose ? TEXT("low_rifle_aim") : Gun == EJadeGun::Pistol ? TEXT("low_pistol_aim") : Gun == EJadeGun::Sniper ? TEXT("low_sniper_aim") : nullptr;
 	const float Up = Ready ? D.Ready : 0.f;
 	const auto Pulls = [&](const TCHAR* Name, float W) { if (const UAnimSequence* A = Clip(Name)) { const float C = D.Cycle - FMath::FloorToFloat(D.Cycle); Put(Name, W, C * A->GetPlayLength(), false); } };
 	Put(TEXT("low_idle"), Rest * (1.f - Go) * (1.f - Up), Clock, true);

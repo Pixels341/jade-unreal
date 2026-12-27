@@ -19,12 +19,13 @@ This is the start of the Unreal version of [Jade Walking Studio](https://github.
 - **The race track**, a circuit one mile long with stands, garages and floodlights: one to ten laps by day or night, for one to four players and up to seven computer drivers in three strengths. All twelve cars can race, and the best lap in each car is kept
 - **Tennis** at the court by the lake, against the computer in three strengths or one on one against another player: you run by yourself and only swing, and swinging early or late aims the ball. Real points, games and tiebreaks, a power serve, lobs and slices, and the score on the boards above both ends
 - **Mud**: forty holes full of it, beside the car park and along the trails. It keeps footprints and ruts, puddles run into them, and wheels that lose their grip sink in and throw it behind them. People and vehicles get dirty where the mud touches them, and whoever is covered in it gets heavier. Crawling through the grass rubs it off, and the lake washes it off; then you are wet, and a little heavier too, until you are dry
+- **The car wash** beside the paint shop: take the water hose off its reel and wash cars, the motorbike, the four-wheeler or each other. The mud comes off where the water hits, the ground gets wet, and the hose lies on the ground behind you and winds itself up again
 - Eight paint colors in the paint shop
 - Two to four players over the internet with one 4-digit code: walk, shoot at each other, drive, and ride along in each other's cars
 - The whole country: the valley with the lake, the coast road along the sea, the village on the cliffs, the pier, the lighthouse, farms, woods and muddy trails. Grass and small plants grow around you wherever you go
 - Three views: over the shoulder, further back, through their eyes
 
-Not in it yet: mixing outfits and putting your own pictures on them, the water hose, skating, the barber, bowling and the arcade.
+Not in it yet: mixing outfits and putting your own pictures on them, skating, the barber, bowling and the arcade.
 
 ## Playing it
 

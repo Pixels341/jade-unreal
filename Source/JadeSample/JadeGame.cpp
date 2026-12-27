@@ -6,6 +6,7 @@
 #include "JadeLink.h"
 #include "JadeLast.h"
 #include "JadeMine.h"
+#include "JadeHose.h"
 #include "JadeMud.h"
 #include "JadeRange.h"
 #include "CanvasItem.h"
@@ -44,6 +45,7 @@ void AJadeHUD::BeginPlay()
 	if (PlayerOwner) { PlayerOwner->SetInputMode(FInputModeGameOnly()); PlayerOwner->SetShowMouseCursor(false); }
 	AJadeRange::Open(*GetWorld());
 	if (!AJadeMud::Of(this)) GetWorld()->SpawnActor<AJadeMud>();
+	if (!AJadeHose::Of(this)) GetWorld()->SpawnActor<AJadeHose>();
 	UGameplayStatics::SetGamePaused(this, true);
 }
 
@@ -220,6 +222,7 @@ void AJadeHUD::Armed(const AJadeCharacter& Me, float W, float H, float K)
 	if (Me.HasRifle())
 	{
 		Say(G.Name, RX, Low - 26.f * K, 1.05f * K, Soft);
+		if (Me.Holds() == EJadeGun::Hose) Say(TEXT("E   Hang it up"), RX, Low + 4.f * K, 1.05f * K, White);
 		if (G.Of > 0)
 		{
 			const int32 Rest = Me.Arms.Rest(Me.Holds());
@@ -389,11 +392,16 @@ void AJadeHUD::DrawHUD()
 			Say(TEXT("E   Play tennis"), W * .5f, H * .70f, 1.3f * K, White, true);
 			if (PlayerOwner->WasInputKeyJustPressed(EKeys::E)) { Pause(true); bCourt = true; Row = 0; Court.Read(); return; }
 		}
+		if (const AJadeHose* Hose = AJadeHose::Of(this))
+		{
+			if (const TCHAR* What = Hose->Offers(*Jade); *What) Say(FString(TEXT("E   ")) + What, W * .5f, H * (Jade->Near() ? .665f : .70f), 1.3f * K, White, true);
+			if (const FString Seen = Hose->Readout(); !Seen.IsEmpty() && Jade->Holds() == EJadeGun::Hose) Say(Seen, W * .5f, H * .56f, 1.5f * K, White, true);
+		}
 		if (const AJadeCar* By = Jade->Near())
 		{
 			Say(FString::Printf(TEXT("F   %s the %s"), By->Sort() == AJadeCar::ESort::Bike || By->Sort() == AJadeCar::ESort::Quad ? (By->Taken() ? TEXT("Get on behind on") : TEXT("Get on")) : By->Taken() ? TEXT("Ride along in") : TEXT("Get in"), By->Spec().Name), W * .5f, H * .70f, 1.3f * K, White, true);
 			const FString Else = By->Offers(Jade->GetActorLocation());
-			if (!Else.IsEmpty()) Say(TEXT("E   ") + Else, W * .5f, H * .735f, 1.3f * K, White, true);
+			if (!Else.IsEmpty() && Jade->Holds() != EJadeGun::Hose) Say(TEXT("E   ") + Else, W * .5f, H * .735f, 1.3f * K, White, true);
 		}
 		const float Fade = FMath::Clamp(14.f - Told, 0.f, 1.f);
 		if (Fade > 0.f)

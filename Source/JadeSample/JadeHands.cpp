@@ -3,6 +3,7 @@
 #include "JadeBattle.h"
 #include "JadeFx.h"
 #include "JadeGame.h"
+#include "JadeHose.h"
 #include "JadeLast.h"
 #include "JadeMagazine.h"
 #include "JadeMine.h"
@@ -48,7 +49,7 @@ void AJadeCharacter::Choose(EJadeGun Which)
 {
 	if (Which == Want) return;
 	if (!Arms.Got(Which)) { Tell(TEXT("You do not have that yet")); AJadeFx::Say2D(this, TEXT("Dry"), .4f); return; }
-	if (Want != EJadeGun::None) Before = Want;
+	if (Want != EJadeGun::None && Want != EJadeGun::Hose) Before = Want;
 	Want = Which;
 	if (Gun != EJadeGun::None) AJadeFx::Say(this, TEXT("Holster"), GetActorLocation(), .6f, 1200.f);
 }
@@ -181,8 +182,8 @@ void AJadeCharacter::Weapons(APlayerController& PC, bool bTrigger, float Dt)
 		for (int32 I = 0; I < 4; ++I) if (PC.WasInputKeyJustPressed(Digits[I])) { const EJadeGun G = static_cast<EJadeGun>(I + 1); Choose(Want == G ? EJadeGun::None : G); }
 		if (PC.WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right) || PC.WasInputKeyJustPressed(EKeys::Gamepad_DPad_Left))
 		{
-			const int32 By = PC.WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right) ? 1 : JadeArms::Count - 1;
-			for (int32 I = 1; I <= JadeArms::Count; ++I) { const EJadeGun G = static_cast<EJadeGun>((static_cast<int32>(Want) + By * I) % JadeArms::Count); if (Arms.Got(G)) { Choose(G); break; } }
+			const int32 By = PC.WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right) ? 1 : JadeArms::Real - 1;
+			for (int32 I = 1; I <= JadeArms::Real; ++I) { const EJadeGun G = static_cast<EJadeGun>((static_cast<int32>(Later()) + By * I) % JadeArms::Real); if (Arms.Got(G)) { Choose(G); break; } }
 		}
 	}
 	if (PC.WasInputKeyJustPressed(EKeys::H) || PC.WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top)) Choose(Want == EJadeGun::None ? Before : EJadeGun::None);
@@ -193,6 +194,7 @@ void AJadeCharacter::Weapons(APlayerController& PC, bool bTrigger, float Dt)
 		if (Arms.Mines > 0) { Reload = 0.f; Do(EJadeAct::Plant); } else { Tell(TEXT("No claymores left")); AJadeFx::Say2D(this, TEXT("Dry"), .4f); }
 	}
 	if (AJadeBattle* Battle = AJadeBattle::Of(GetWorld()); Battle && Battle->Reaches() >= 0 && (PC.WasInputKeyJustPressed(EKeys::E) || PC.WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left))) Battle->Take();
+	else if (AJadeHose* Hose = Game || !PC.WasInputKeyJustPressed(EKeys::E) ? nullptr : AJadeHose::Of(this); Hose && Hose->Use(*this)) {}
 	else if (!Game && !NearCar && PC.WasInputKeyJustPressed(EKeys::E)) if (AJadeMine* M = AJadeMine::Near(*GetWorld(), GetActorLocation())) M->TakeBack(*this);
 
 	const FJadeGun& G = Spec();
@@ -203,6 +205,8 @@ void AJadeCharacter::Weapons(APlayerController& PC, bool bTrigger, float Dt)
 	int32& In = Rounds[static_cast<int32>(Gun)];
 	int32& Rest = Arms.Rest(Gun);
 	const bool bReady = Gun == Want && Drawn > .85f && Act == EJadeAct::None;
+	bSpray = Gun == EJadeGun::Hose && bReady && (bTrigger || Aim > .5f) && Dash < .5f;
+	if (Gun == EJadeGun::Hose) { Wide = FMath::FInterpTo(Wide, Aim > .5f ? 1.f : 0.f, Dt, 9.f); if (bSpray) Hot = .5f; return; }
 	if (Gun == EJadeGun::None)
 	{
 		if (bReady && Dash < .5f && (bTrigger || Queued > 0.f) && !Game && bOnFoot)
@@ -335,6 +339,8 @@ void AJadeCharacter::Parts()
 
 /** Through the scope: only when the sniper rifle is up and still. */
 bool AJadeCharacter::Scoped() const { return !bGuest && Gun == EJadeGun::Sniper && Aim > .86f && Reload <= 0.f && !(Act == EJadeAct::Bolt && ActTime > .14f && ActTime < 1.04f) && !Lying() && !Car && !Prone.Busy(); }
+
+FTransform AJadeCharacter::GunPlace() const { return Rifle->GetComponentTransform(); }
 
 FString AJadeCharacter::HandsNote() const
 {

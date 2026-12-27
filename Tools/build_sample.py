@@ -218,7 +218,7 @@ def soiled(s, color, rough, more=()):
 def mired(s, color, rough):
     """The same for vehicles (JadeCar.cpp): where the part sits, how muddy, and the measures of the vehicle, from the first number on."""
     own = lambda n, name: (s.add('VectorParameter', -1500, parameter_name=name, use_custom_primitive_data=True, primitive_data_index=n, default_value=unreal.LinearColor(0, 0, 0, 0)), 'RGBA')
-    both = s.code(text('mire.hlsl'), dict(C=color, R=rough, L=(s.add('LocalPosition', -1500), ''), At=own(0, 'PartAt'), Mire=own(4, 'Mire'), Axle=own(8, 'Axle')), 4)
+    both = s.code(text('mire.hlsl'), dict(C=color, R=rough, L=(s.add('LocalPosition', -1500), ''), At=own(0, 'PartAt'), Mire=own(4, 'Mire'), Axle=own(8, 'Axle'), **{'Z%d' % i: own(12 + 4 * i, 'Washed%d' % i) for i in range(6)}), 4)
     return s.code('return A.rgb;', dict(A=(both, ''))), s.code('return A.w;', dict(A=(both, '')), 1)
 
 
@@ -263,7 +263,7 @@ def masters():
     plain = s.scalar('Roughness', .8)
     color, rough = mired(s, (s.code(LIMITED, dict(Color=(c, ''), Map=(m, 'RGB'), Vertex=(v, ''), Painted=(p, ''), Brightest=(s.scalar('Brightest', .85), ''))), ''), (plain, ''))
     s.out(color, '', 'BASE_COLOR'); s.out(rough, '', 'ROUGHNESS')
-    s.out(s.code('return Coat * (1.0 - saturate(abs(Now - R) * 4.0));', dict(Coat=(s.scalar('Coat', 1.0), ''), Now=(rough, ''), R=(plain, '')), 1), '', 'CUSTOM_DATA0')
+    s.out(s.code('return Coat * (1.0 - saturate((Now - R) * 4.0));', dict(Coat=(s.scalar('Coat', 1.0), ''), Now=(rough, ''), R=(plain, '')), 1), '', 'CUSTOM_DATA0')
     s.out(s.scalar('CoatRoughness', .04), '', 'CUSTOM_DATA1')
     S['paint'] = s.finish('NANITE')
 
@@ -478,6 +478,28 @@ return normalize(float3(-sl.x + N.x * g, -sl.y + N.y * g, 1.0));''', dict(seen, 
     s = Sheet('M_Lump')
     s.out(s.vector('Color', (.115, .074, .045, 1)), '', 'BASE_COLOR'); s.out(s.scalar('Roughness', .32), '', 'ROUGHNESS')
     s.finish('INSTANCED_STATIC_MESHES')
+
+    # the water hose: the hose itself, the stream, and the ground that gets wet (JadeHose.cpp)
+    s = Sheet('M_Rubber', two_sided=True)
+    s.out(s.vector('Color', (.70, .33, .016, 1)), '', 'BASE_COLOR'); s.out(s.scalar('Roughness', .46), '', 'ROUGHNESS')
+    s.finish()
+    NOISE = '''struct Rough1 { float h(float2 p) { float3 q = frac(p.xyx * float3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return frac((q.x + q.y) * q.z); }
+  float n(float2 p) { float2 i = floor(p), f = p - i; f = f * f * (3.0 - 2.0 * f); return lerp(lerp(h(i), h(i + float2(1, 0)), f.x), lerp(h(i + float2(0, 1)), h(i + float2(1, 1)), f.x), f.y); } }; Rough1 K;
+'''
+    s = Sheet('M_Jet', blend_mode=U.BlendMode.BLEND_TRANSLUCENT, two_sided=True, translucency_lighting_mode=U.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
+    uv, along = (s.add('TextureCoordinate', -1400), ''), dict(Flow=(s.scalar('Flow', 0.0), ''), Wide=(s.scalar('Wide', 0.0), ''))
+    s.out(s.vector('Color', (.72, .80, .86, 1)), '', 'BASE_COLOR'); s.out(s.scalar('Roughness', .16), '', 'ROUGHNESS'); s.out(s.scalar('Shine', .5), '', 'SPECULAR')
+    s.out(s.code(NOISE + '''float far = UV.y; float2 q = float2(UV.x * lerp(3.0, 7.0, Wide), far * 1.55 - Flow); float a = K.n(q * float2(1.0, 1.0) + 3.0), b = K.n(q * float2(2.3, 3.1) + 11.0), c = K.n(q * float2(4.7, 7.9) + 23.0), n = a * 0.45 + b * 0.33 + c * 0.22;
+float tear = max(smoothstep(0.6, 9.0, far), Wide * smoothstep(0.0, 1.6, far)); float body = smoothstep(lerp(-0.1, 0.40, tear), lerp(0.55, 0.74, tear), n);
+return saturate(body * lerp(0.62, 0.50, tear) * lerp(1.0, 0.42, Wide) * Fade * Much);''', dict(along, UV=uv, Fade=(s.add('VertexColor', -1400), 'A'), Much=(s.scalar('Much', 1.0), '')), 1), '', 'OPACITY')
+    s.finish()
+    s = Sheet('M_Wet', material_domain=U.MaterialDomain.MD_DEFERRED_DECAL, blend_mode=U.BlendMode.BLEND_TRANSLUCENT)
+    here = dict(UV=(s.add('TextureCoordinate', -1400), ''), Seed=(s.scalar('Seed', 0.0), ''), Much=(s.scalar('Much', 1.0), ''))
+    EDGE = NOISE + 'float2 p = (UV - 0.5) * 2.0; float r = length(p), n = K.n(p * 2.6 + Seed) * 0.62 + K.n(p * 6.3 + Seed * 1.7) * 0.38, lies = smoothstep(0.0, 0.30, Much * 1.05 - r * 0.86 + (n - 0.5) * 0.75) * (1.0 - smoothstep(0.80, 1.0, r));'
+    s.out(s.code('return lerp(float3(0.020, 0.021, 0.022), float3(0.060, 0.039, 0.024), Mud);', dict(Mud=(s.scalar('Mud', 0.0), ''))), '', 'BASE_COLOR')
+    s.out(s.code(EDGE + 'return lerp(0.42, 0.07, smoothstep(0.35, 0.95, Much - r * 0.35 + (n - 0.5) * 0.5));', here, 1), '', 'ROUGHNESS')
+    s.out(s.code(EDGE + 'return lies * 0.62 * saturate(Much * 2.2);', here, 1), '', 'OPACITY')
+    s.finish()
 
     # the mark of a bullet
     s = Sheet('M_Hole', material_domain=U.MaterialDomain.MD_DEFERRED_DECAL, blend_mode=U.BlendMode.BLEND_TRANSLUCENT)
