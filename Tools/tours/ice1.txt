@@ -1,0 +1,24 @@
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+table 2 0
+wait 1.5
+press E
+release E
+wait 2.5
+orbit -80 -12 300 130 60
+wait .6
+shot ice_a
+press D
+wait .4
+shot ice_b
+release D
+press W
+wait .4
+shot ice_c
+release W
+orbit 180 -12 300 130 60
+wait .6
+shot ice_d
+quit

@@ -1,4 +1,4 @@
-// What the screen shows at a table in the arcade: whose turn it is, the balls of both sides, how hard the shot will be, the big words, and the keys.
+// What the screen shows at a game in the arcade: whose turn it is, the balls of both sides, how hard the shot will be, the big words, and the keys.
 #include "JadeGame.h"
 #include "JadeArcade.h"
 #include "JadeCharacter.h"
@@ -17,10 +17,20 @@ void AJadeHUD::Arcade(AJadeCharacter& Me, float W, float H, float K)
 	FJadeTable* T = Hall ? Hall->TableOf(Me.Sits.Where) : nullptr;
 	if (!T) return;
 	const float X = W * .5f, Top = 26.f * K;
-	const bool bPool = T->Number < 2;
-	const float PX = bPool ? X : 356.f * K;                       // over the air hockey table hangs a board of its own, which stays in sight
+	const int32 Kind = T->Kind();
+	const bool bPool = Kind == 0;
+	const float PX = bPool ? X : 356.f * K;                       // over the other games hangs a board of its own, which stays in sight
 	FString Turn, Under = T->Note;
 	const TCHAR* Keys = TEXT("");
+	// how hard: a bar that fills, with the best part marked
+	const auto Meter = [&](float At, float Low, float Best)
+	{
+		const float BW = 420.f * K, Y0 = H - 142.f * K;
+		DrawRect(Plate9, X - BW * .5f - 6.f * K, Y0 - 6.f * K, BW + 12.f * K, 30.f * K);
+		if (Best > Low) DrawRect(FLinearColor(.30f, 1.f, .50f, .42f), X - BW * .5f + BW * Low, Y0, BW * (Best - Low), 18.f * K);
+		DrawRect(FLinearColor(FMath::Min(1.f, .45f + At), FMath::Max(.18f, 1.f - .8f * At), .32f, Best > Low ? .85f : 1.f), X - BW * .5f, Y0 + (Best > Low ? 5.f * K : 0.f), BW * At, Best > Low ? 8.f * K : 18.f * K);
+		for (int32 I = 1; I < 4; ++I) DrawRect(FLinearColor(1.f, 1.f, 1.f, .22f), X - BW * .5f + BW * .25f * I, Y0, 2.f * K, 18.f * K);
+	};
 	if (bPool)
 	{
 		const FJadePoolTable& P = *static_cast<const FJadePoolTable*>(T);
@@ -51,13 +61,53 @@ void AJadeHUD::Arcade(AJadeCharacter& Me, float W, float H, float K)
 		if (bMine && !P.bOver && !P.bRoll && P.S.Phase != EPhase::Place)
 		{
 			const float BW = 420.f * K, Y0 = H - 142.f * K, At = static_cast<float>(FMath::Max(0., P.Charge));
-			DrawRect(Plate9, X - BW * .5f - 6.f * K, Y0 - 6.f * K, BW + 12.f * K, 30.f * K);
-			DrawRect(FLinearColor(FMath::Min(1.f, .45f + At), FMath::Max(.18f, 1.f - .8f * At), .32f, 1.f), X - BW * .5f, Y0, BW * At, 18.f * K);
-			for (int32 I = 1; I < 4; ++I) DrawRect(FLinearColor(1.f, 1.f, 1.f, .22f), X - BW * .5f + BW * .25f * I, Y0, 2.f * K, 18.f * K);
+			Meter(At, 0.f, 0.f);
 			const float R1 = 34.f * K, CX = X + BW * .5f + 70.f * K, CY = Y0 + 9.f * K;
 			for (int32 I = 0; I < 17; ++I) { const float Y1 = -R1 + (I + .5f) * R1 * 2.f / 17.f, HW = FMath::Sqrt(FMath::Max(0.f, R1 * R1 - Y1 * Y1)); DrawRect(FLinearColor(.95f, .94f, .90f, .95f), CX - HW, CY + Y1 - R1 / 17.f, HW * 2.f, R1 * 2.f / 17.f + 1.f); }
 			DrawRect(FLinearColor(.82f, .12f, .14f, 1.f), CX - static_cast<float>(P.Side1) * R1 * .68f - 5.f * K, CY - static_cast<float>(P.High) * R1 * .68f - 5.f * K, 10.f * K, 10.f * K);
 		}
+	}
+	else if (Kind == 2)
+	{
+		const FJadeBowlTable& P = *static_cast<const FJadeBowlTable*>(T);
+		using EPhase = FJadeBowlTable::EPhase;
+		const auto S = [&P](int32 Side) { return JadeBowl::Sheet(P.Rolls[Side]); };
+		const int32 Of = P.Pair() ? P.Turn : FMath::Max(0, P.Mine);
+		const bool bMine = P.My();
+		Turn = P.Pair() ? FString::Printf(TEXT("%s    %d : %d    %s"), *P.Name(0), S(0).Total, S(1).Total, *P.Name(1)) : FString::Printf(TEXT("Frame %d    %d points"), FMath::Min(10, S(Of).Frame + 1), S(Of).Total);
+		if (!P.bOver) Under = P.Phase == EPhase::Clear ? P.Note : P.Phase == EPhase::Roll ? FString::Printf(TEXT("%.1f mph"), P.O.Speed * 2.23694) : P.Phase == EPhase::Aim && P.Pair() ? (bMine ? FString(TEXT("Your turn")) : P.Name(P.Turn) + TEXT("'s turn")) + FString::Printf(TEXT(", frame %d"), FMath::Min(10, S(Of).Frame + 1)) : FString();
+		const bool bFirst = !P.bTwo && P.Rolls[0].IsEmpty() && P.Rolls[1].IsEmpty();
+		Keys = P.bOver ? TEXT("Enter   Play again          E   Leave") : P.Again1() ? TEXT("Click   Skip") : !bMine ? TEXT("V   Camera          E   Leave")
+			: bFirst ? (P.bCpu ? TEXT("Mouse   Aim          Hold the button, let go   Throw          A D   Step aside          Left Right   Curve          F   Ball          B   Bumpers          C   Play alone          E   Leave") : TEXT("Mouse   Aim          Hold the button, let go   Throw          A D   Step aside          Left Right   Curve          F   Ball          B   Bumpers          C   Play the computer          E   Leave"))
+			: TEXT("Mouse   Aim          Hold the button, let go   Throw          A D   Step aside          Left Right   Curve          F   Ball          B   Bumpers          V   Camera          E   Leave");
+		if (bMine)
+		{
+			Meter(static_cast<float>(FMath::Max(0., P.Charge)), .50f, .72f);
+			// which way the ball will curve
+			const float CX = X + 300.f * K, CY = H - 133.f * K, L = 60.f * K;
+			DrawRect(Plate9, CX - L - 8.f * K, CY - 15.f * K, L * 2.f + 16.f * K, 30.f * K);
+			DrawRect(FLinearColor(1.f, 1.f, 1.f, .35f), CX - 1.f * K, CY - 9.f * K, 2.f * K, 18.f * K);
+			const float To = -static_cast<float>(P.Spin1) * L;
+			DrawRect(FLinearColor(1.f, .82f, .24f, 1.f), CX + FMath::Min(0.f, To), CY - 4.f * K, FMath::Abs(To), 8.f * K);
+			Say(TEXT("Curve"), CX, CY - 46.f * K, .8f * K, Soft9, true);
+		}
+		if (P.Again1())
+		{
+			const float Edge = H * .10f;
+			DrawRect(FLinearColor(0.f, 0.f, 0.f, 1.f), 0.f, 0.f, W, Edge); DrawRect(FLinearColor(0.f, 0.f, 0.f, 1.f), 0.f, H - Edge, W, Edge);
+			if (FMath::Fmod(P.Time, 1.) < .65) { DrawRect(FLinearColor(1.f, .10f, .12f, 1.f), 60.f * K, Edge + 30.f * K, 22.f * K, 22.f * K); Say(TEXT("REPLAY"), 98.f * K, Edge + 24.f * K, 1.5f * K, Clear9, false); }
+			Say(Keys, X, H - 62.f * K, .95f * K, Soft9, true);
+			return;
+		}
+	}
+	else if (Kind == 3)
+	{
+		const FJadeHoopTable& P = *static_cast<const FJadeHoopTable*>(T);
+		const int32 Me1 = FMath::Max(0, P.Mine);
+		Turn = P.bTwo ? FString::Printf(TEXT("You    %d : %d    %s"), P.R[Me1].Score, P.R[1 - Me1].Score, *P.Name(1 - Me1)) : FString::Printf(TEXT("%d points"), P.R[Me1].Score);
+		if (!P.bOver) Under = P.Wait > 0. ? FString(TEXT("Get ready!")) : P.R[Me1].Left <= 0. ? FString(TEXT("Time is up!")) : P.R[Me1].IsHot() ? FString(TEXT("Every basket counts three!")) : FString();
+		Keys = P.bOver ? TEXT("Enter   Play again          E   Leave") : TEXT("Mouse   Aim          Hold the button, let go   Throw          E   Leave");
+		if (!P.bOver && P.Wait <= 0. && P.R[Me1].Left > 0.) Meter(static_cast<float>(FMath::Max(0., P.Charge)), static_cast<float>(JadeHoop::Perfect()) - .035f, static_cast<float>(JadeHoop::Perfect()) + .035f);
 	}
 	else
 	{

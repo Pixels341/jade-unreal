@@ -1,6 +1,6 @@
 # Jade Unreal
 
-Jade in Unreal Engine 5: four people with 65 outfits and twelve hairstyles, twelve cars, a motorbike, a four-wheeler, a helicopter, a car that drives itself, a race track with computer drivers, a skate park, a barber shop, an arcade with pool and air hockey, the zombie game Last Stop, a battle royale, tennis and up to four players, in a country three kilometers wide.
+Jade in Unreal Engine 5: four people with 65 outfits and twelve hairstyles, twelve cars, a motorbike, a four-wheeler, a helicopter, a car that drives itself, a race track with computer drivers, a skate park, a barber shop, an arcade with bowling, pool, air hockey and hoops, the zombie game Last Stop, a battle royale, tennis and up to four players, in a country three kilometers wide.
 This is the start of the Unreal version of [Jade Walking Studio](https://github.com/Pixels341/jade-walking-studio), the browser game. It is a small part of that game so far.
 
 ## What is in it
@@ -22,13 +22,13 @@ This is the start of the Unreal version of [Jade Walking Studio](https://github.
 - **The car wash** beside the paint shop: take the water hose off its reel and wash cars, the motorbike, the four-wheeler or each other. The mud comes off where the water hits, the ground gets wet, and the hose lies on the ground behind you and winds itself up again
 - **The skateboard and the skate park** beside the first road: push, lean into turns, jump, kickflips, shove-its and 360 flips, grabs, and grinds on every rail and edge. There are a bowl, curves on three sides, stairs, a funbox and a rail. Tricks in a row multiply their points, and falling off loses them. The board also works on every road
 - **The barber shop** Fresh Cuts beside the first road: walk in, sit down in one of the three chairs and see yourself in the mirror while you choose. Twelve hairstyles that everybody can wear: long waves, high ponytail, big pigtails, moon buns, bob with bangs, pixie, two braids, buzz cut, crop fade, slicked back, curls and top bun, in sixteen colors or your own. They are single strands with locks that swing when you move and stay off the body
-- **The arcade** Neon Alley: walk in through the sliding doors. Two pool tables with real eight-ball rules, spin on the white ball and lines that help you aim, and two air hockey tables, first to seven. Alone you play against the computer; walk up to somebody else's table and you join in, one on one. The camera glides along with every shot, and the balls that are down roll into the tray under the table
+- **The arcade** Neon Alley: walk in through the sliding doors. Two pool tables with real eight-ball rules, spin on the white ball and lines that help you aim, two air hockey tables, first to seven, four bowling lanes with pins that really knock each other over, a score sheet, a film camera and replays, and hoops against the clock. Alone you play against the computer; walk up to somebody else's table and you join in, one on one. The camera glides along with every shot, and the balls that are down roll into the tray under the table
 - Eight paint colors in the paint shop
 - Two to four players over the internet with one 4-digit code: walk, shoot at each other, drive, and ride along in each other's cars
 - The whole country: the valley with the lake, the coast road along the sea, the village on the cliffs, the pier, the lighthouse, farms, woods and muddy trails. Grass and small plants grow around you wherever you go
 - Three views: over the shoulder, further back, through their eyes
 
-Not in it yet: mixing outfits and putting your own pictures on them, and in the arcade bowling, the hoops and the machines, which stand there already but cannot be played.
+Not in it yet: mixing outfits and putting your own pictures on them, and in the arcade the machines, which stand there already but cannot be played.
 
 ## Playing it
 
@@ -142,6 +142,24 @@ After a foul by the other side you put the white ball down yourself: move it wit
 | At air hockey | |
 |---|---|
 | Mouse or W, A, S, D | Move your mallet |
+| E, Enter | Leave, play again |
+
+| At the bowling lane | |
+|---|---|
+| Mouse | Aim |
+| Left mouse button | Hold it for more speed, let go to throw. The green part of the bar is best |
+| A, D | Step aside |
+| Left and right arrow | Curve |
+| F, B | Another ball, bumpers up or down |
+| C | Before the first ball: play against the computer |
+| V | Camera |
+| Click | Skip the replay |
+| E, Enter | Leave, play again |
+
+| At the hoops | |
+|---|---|
+| Mouse | Aim |
+| Left mouse button | Hold it, let go to throw. Let go in the green part of the bar |
 | E, Enter | Leave, play again |
 
 Hair can also be changed in the wardrobe: Q and E for the style, Z and X for the color.

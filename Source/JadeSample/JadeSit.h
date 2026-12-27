@@ -18,6 +18,7 @@ struct FJadeSit
 	// at a table of the arcade
 	float Step = 0.f, Go = 0.f, Lean = 0.f;      // steps so far, how much of walking is seen, how far bent over the table
 	FVector WasAt = FVector::ZeroVector;
+	bool bHeadless = false;                      // the camera looks through the player's own eyes
 	bool bUnseen = false;                        // the camera is where the body would be in the way
 };
 

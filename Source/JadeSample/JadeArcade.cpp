@@ -12,6 +12,7 @@
 #include "Components/PostProcessComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Canvas.h"
+#include "Engine/Font.h"
 #include "Engine/Engine.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "EngineUtils.h"
@@ -19,6 +20,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetRenderingLibrary.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/ConfigCacheIni.h"
 #include "ProceduralMeshComponent.h"
 #include "Sound/SoundBase.h"
 
@@ -47,6 +49,7 @@ FJadeLens::FShot FJadeLens::Follow(const FShot& W, double Dt)
 {
 	Dt = FMath::Clamp(Dt, 0., .1);
 	Time += Dt;
+	if (W.bCut) { Put(W.T, W.P, W.Fov); What = W.What; Age = 9.; Soft = W.Soft; Blend = W.Blend; }
 	const double OX = W.P.X - W.T.X, OY = W.P.Y - W.T.Y;
 	if (!bOn) { Put(W.T, W.P, W.Fov); bOn = true; What = W.What; Age = 9.; }
 	if (W.What != What) { What = W.What; Age = 0.; Soft = W.Soft; Blend = W.Blend; }
@@ -122,50 +125,28 @@ void AJadeArcade::BeginPlay()
 	for (const TCHAR* Model : { TEXT("arcwash"), TEXT("arcboards"), TEXT("arcwords") }) Put(TEXT("Room"), Model, false);
 
 	// the score boards over the air hockey tables: two pictures the game draws itself, each seen from both ends
-	UMaterialInterface* Look = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Jade/Materials/M_Board.M_Board"));
 	for (int32 I = 0; I < 2; ++I)
 	{
-		UTextureRenderTarget2D* T = NewObject<UTextureRenderTarget2D>(this);
-		T->RenderTargetFormat = RTF_RGBA8_SRGB; T->ClearColor = FLinearColor(.004f, .003f, .01f);
-		T->InitAutoFormat(1024, 240); T->UpdateResourceImmediate(true);
-		Slates.Add(T);
-		UProceduralMeshComponent* S = NewObject<UProceduralMeshComponent>(this);
-		S->SetupAttachment(RootComponent); S->SetCollisionEnabled(ECollisionEnabled::NoCollision); S->SetCastShadow(false); S->bAffectDistanceFieldLighting = false;
-		S->RegisterComponent();
-		const double A = 3., B = I ? -8.4 : -5.2, H = Floor + 1.925, HA = .465, HH = .109;
-		for (int32 E = 0; E < 2; ++E)
-		{
-			const double G = E ? 1. : -1., X = A + G * .083;
-			// seen from the end it hangs towards, the picture begins on the left
-			const TArray<FVector> V = { FVector(X, B + G * HA, H - HH) * 100., FVector(X, B - G * HA, H - HH) * 100., FVector(X, B - G * HA, H + HH) * 100., FVector(X, B + G * HA, H + HH) * 100. };
-			TArray<FVector> Out; Out.Init(FVector(G, 0., 0.), 4);
-			S->CreateMeshSection_LinearColor(E, V, { 0, 1, 2, 0, 2, 3 }, Out, { { 0., 1. }, { 1., 1. }, { 1., 0. }, { 0., 0. } }, TArray<FLinearColor>(), TArray<FProcMeshTangent>(), false);
-			if (UMaterialInstanceDynamic* M = Look ? UMaterialInstanceDynamic::Create(Look, this) : nullptr) { M->SetTextureParameterValue(TEXT("Map"), T); S->SetMaterial(E, M); }
-		}
-		Sheets.Add(S);
+		const double B = I ? -8.4 : -5.2, H = Floor + 1.925;
+		Board(1024, 240, .93, .218, { MakeTuple(FVector(3. - .083, B, H), FVector(-1., 0., 0.), FVector(0., 0., 1.)), MakeTuple(FVector(3. + .083, B, H), FVector(1., 0., 0.), FVector(0., 0., 1.)) });
 	}
 
 	const auto Add = [this](TUniquePtr<FJadeTable> T, double A, double B) { T->Hall = this; T->Number = All2.Num(); T->A = A; T->B = B; All2.Add(MoveTemp(T)); All2.Last()->Prepare(); All2.Last()->Idle(); };
 	Add(MakeUnique<FJadePoolTable>(), 3., -13.2); Add(MakeUnique<FJadePoolTable>(), 3., -17.4);
 	Add(MakeUnique<FJadePuckTable>(), 3., -5.2); Add(MakeUnique<FJadePuckTable>(), 3., -8.4);
 
-	// what waits for its own games: the pins, the balls on the two returns, the balls of the hoops
-	static constexpr double Lanes[] = { -10.55, -8.65, -6.75, -4.85 };
-	for (const double Lane : Lanes)
-		for (int32 Row = 0; Row < 4; ++Row)
-			for (int32 K = 0; K <= Row; ++K)
-				if (UStaticMeshComponent* C = Thing(TEXT("arc_pin"))) C->SetRelativeLocation(FVector(Lane - (Row * .5 - K) * .3048, -10. - 18.288 - Row * .26396, Floor + .147) * 100.);
+	for (const double Lane : { -10.55, -8.65, -6.75, -4.85 }) Add(MakeUnique<FJadeBowlTable>(), Lane, -10.);
+	Add(MakeUnique<FJadeHoopTable>(), 9.05, -17.275);
+
+	// more balls on the two returns; the first two of each belong to the lanes beside it
 	for (int32 N = 0; N < 2; ++N)
-		for (int32 K = 0; K < 4; ++K)
+		for (int32 K = 2; K < 4; ++K)
 			if (UStaticMeshComponent* C = Thing(TEXT("arc_bowl")))
 			{
 				C->SetRelativeLocationAndRotation(FVector(N ? -5.80 : -9.60, -7.56 + K * .222, Floor + .520 + .108 * .80) * 100., FRotator(K * 70., K * 120., N * 57.));
-				if (UTexture* Skin = LoadObject<UTexture>(nullptr, *FString::Printf(TEXT("/Game/Jade/Pictures/A_bowl%d.A_bowl%d"), (N * 2 + K) % 4, (N * 2 + K) % 4)))
+				if (UTexture* Skin = LoadObject<UTexture>(nullptr, *FString::Printf(TEXT("/Game/Jade/Pictures/A_bowl%d.A_bowl%d"), N + 4, N + 4)))
 					if (UMaterialInstanceDynamic* M = C->CreateDynamicMaterialInstance(0)) M->SetTextureParameterValue(TEXT("Map"), Skin);
 			}
-	for (const double B : { -16.6, -17.95 })
-		for (int32 K = 0; K < 3; ++K)
-			if (UStaticMeshComponent* C = Thing(TEXT("arc_hoop"))) C->SetRelativeLocation(FVector(9.05 + .50, B + (K - 1) * .21, Floor + .90 + .12 + .03) * 100.);
 }
 
 UStaticMeshComponent* AJadeArcade::Thing(const FString& Model, const FLinearColor* Color)
@@ -191,7 +172,98 @@ UProceduralMeshComponent* AJadeArcade::Circle(double Radius, double Thick)
 	return S;
 }
 
-void AJadeArcade::Slate(int32 Which, const TArray<TTuple<FString, FVector2D, float, FLinearColor>>& Words)
+UProceduralMeshComponent* AJadeArcade::Pipe(double Radius, double Long)
+{
+	UProceduralMeshComponent* S = NewObject<UProceduralMeshComponent>(this);
+	S->SetupAttachment(RootComponent); S->SetCollisionEnabled(ECollisionEnabled::NoCollision); S->bAffectDistanceFieldLighting = false;
+	S->RegisterComponent();
+	TArray<FVector> V, Out; TArray<int32> F; TArray<FVector2D> UV;
+	constexpr int32 N = 14;
+	for (int32 I = 0; I <= N; ++I) for (const double E : { -.5, .5 }) { const double W = 2. * PI * I / N; const FVector D(FMath::Cos(W), 0., FMath::Sin(W)); V.Add((D * Radius + FVector(0., E * Long, 0.)) * 100.); Out.Add(D); UV.Add(FVector2D(I / static_cast<double>(N), (E + .5) * Long)); }
+	for (int32 I = 0; I < N; ++I) { const int32 K = I * 2; F.Append({ K, K + 2, K + 1, K + 1, K + 2, K + 3 }); }
+	S->CreateMeshSection_LinearColor(0, V, F, Out, UV, TArray<FLinearColor>(), TArray<FProcMeshTangent>(), false);
+	if (UMaterialInterface* Look = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Jade/Materials/M_Toy.M_Toy"))) if (UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Look, this)) { M->SetVectorParameterValue(TEXT("Color"), FLinearColor(.89f, .87f, .95f)); S->SetMaterial(0, M); }
+	Sheets.Add(S);
+	return S;
+}
+
+UProceduralMeshComponent* AJadeArcade::Bare(const FLinearColor& Color)
+{
+	UProceduralMeshComponent* S = NewObject<UProceduralMeshComponent>(this);
+	S->SetupAttachment(RootComponent); S->SetCollisionEnabled(ECollisionEnabled::NoCollision); S->bAffectDistanceFieldLighting = false;
+	S->RegisterComponent();
+	if (UMaterialInterface* Look = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Jade/Materials/M_Toy.M_Toy"))) if (UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Look, this)) { M->SetVectorParameterValue(TEXT("Color"), Color); S->SetMaterial(0, M); }
+	Sheets.Add(S);
+	return S;
+}
+
+void AJadeArcade::Confetti(const FVector& Where, int32 Many, double Wide)
+{
+	AJadeFx* Fx = AJadeFx::Of(GetWorld());
+	if (!Fx) return;
+	static const FLinearColor Papers[] = { FLinearColor(1.f, .03f, .27f), FLinearColor(.014f, .456f, 1.f), FLinearColor(1.f, .75f, .10f), FLinearColor(.21f, 1.f, .07f), FLinearColor(.45f, .12f, 1.f) };
+	for (int32 I = 0; I < Many; ++I)
+		Fx->Puff(Spot(Where.X + FMath::FRandRange(-Wide, Wide), Where.Y + FMath::FRandRange(-Wide, Wide), Where.Z + FMath::FRandRange(-.2, .5)), FVector(FMath::FRandRange(-60., 60.), FMath::FRandRange(-60., 60.), FMath::FRandRange(-20., 110.)), Papers[I % UE_ARRAY_COUNT(Papers)], 1.6f, 0.f, FMath::FRandRange(1.4f, 2.6f), .95f, 0.f, -110.f, 1.4f);
+}
+
+int32 AJadeArcade::Record(const TCHAR* Key, int32 Value)
+{
+	int32 Was = 0;
+	if (!GConfig) return Was;
+	GConfig->GetInt(TEXT("JadeArcade"), Key, Was, GGameUserSettingsIni);
+	if (Value > Was) { GConfig->SetInt(TEXT("JadeArcade"), Key, Value, GGameUserSettingsIni); GConfig->Flush(false, GGameUserSettingsIni); }
+	return Was;
+}
+
+int32 AJadeArcade::Board(int32 Wide, int32 Tall, double W, double H, const TArray<TTuple<FVector, FVector, FVector>>& Places)
+{
+	UTextureRenderTarget2D* T = NewObject<UTextureRenderTarget2D>(this);
+	T->RenderTargetFormat = RTF_RGBA8_SRGB; T->ClearColor = FLinearColor(.004f, .003f, .01f);
+	T->InitAutoFormat(Wide, Tall); T->UpdateResourceImmediate(true);
+	UProceduralMeshComponent* S = NewObject<UProceduralMeshComponent>(this);
+	S->SetupAttachment(RootComponent); S->SetCollisionEnabled(ECollisionEnabled::NoCollision); S->SetCastShadow(false); S->bAffectDistanceFieldLighting = false;
+	S->RegisterComponent();
+	UMaterialInterface* Look = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Jade/Materials/M_Board.M_Board"));
+	for (int32 E = 0; E < Places.Num(); ++E)
+	{
+		// for whoever stands in front of it the picture begins on the left
+		const FVector P = Places[E].Get<0>(), N = Places[E].Get<1>(), Up = Places[E].Get<2>() * (H * .5), Left = FVector::CrossProduct(Places[E].Get<2>(), N) * (W * .5);
+		TArray<FVector> Out; Out.Init(N, 4);
+		S->CreateMeshSection_LinearColor(E, { (P + Left - Up) * 100., (P - Left - Up) * 100., (P - Left + Up) * 100., (P + Left + Up) * 100. }, { 0, 1, 2, 0, 2, 3 }, Out, { { 0., 1. }, { 1., 1. }, { 1., 0. }, { 0., 0. } }, TArray<FLinearColor>(), TArray<FProcMeshTangent>(), false);
+		if (UMaterialInstanceDynamic* M = Look ? UMaterialInstanceDynamic::Create(Look, this) : nullptr) { M->SetTextureParameterValue(TEXT("Map"), T); S->SetMaterial(E, M); }
+	}
+	Sheets.Add(S);
+	return Slates.Add(T);
+}
+
+/** The picture is stored with the brightness curve of a screen, and the canvas puts the same curve on it once more, even on what shines through: this takes one of them away. A light layer on dark and a dark one on light look as they do on a screen. */
+FLinearColor AJadeArcade::Ink(const FLinearColor& C)
+{
+	const auto P = [](float X) { return FMath::Pow(FMath::Clamp(X, 0.f, 1.f), 2.2f); };
+	const float A = C.A >= 1.f ? 1.f : C.GetLuminance() > .06f ? P(C.A) : 1.f - P(1.f - C.A);
+	return FLinearColor(P(C.R), P(C.G), P(C.B), P(A));
+}
+
+void AJadeArcade::Word(UCanvas& C, const FString& Text, double X, double Y, double Tall, const FLinearColor& Color, int32 Align)
+{
+	const UFont* Font = GEngine->GetLargeFont();
+	const double K = Tall / FMath::Max(1.f, Font->GetMaxCharHeight());
+	FCanvasTextItem Item(FVector2D(X, Y), FText::FromString(Text), Font, Ink(Color));
+	Item.Scale = FVector2D(K, K);
+	Item.BlendMode = SE_BLEND_Translucent;
+	Item.bCentreX = Align == 0; Item.bCentreY = true;
+	if (Align > 0) Item.Position.X -= Font->GetStringSize(*Text) * K;
+	C.DrawItem(Item);
+}
+
+void AJadeArcade::Box(UCanvas& C, double X, double Y, double W, double H, const FLinearColor& Color)
+{
+	FCanvasTileItem Item(FVector2D(X, Y), FVector2D(W, H), Ink(Color));
+	Item.BlendMode = SE_BLEND_Translucent;
+	C.DrawItem(Item);
+}
+
+void AJadeArcade::Draw(int32 Which, TFunctionRef<void(UCanvas&, double, double)> How)
 {
 	if (!Slates.IsValidIndex(Which)) return;
 	UCanvas* Canvas = nullptr;
@@ -199,15 +271,22 @@ void AJadeArcade::Slate(int32 Which, const TArray<TTuple<FString, FVector2D, flo
 	FDrawToRenderTargetContext Context;
 	UKismetRenderingLibrary::ClearRenderTarget2D(this, Slates[Which], FLinearColor(.004f, .003f, .01f, 1.f));
 	UKismetRenderingLibrary::BeginDrawCanvasToRenderTarget(this, Slates[Which], Canvas, Size, Context);
-	if (Canvas)
-		for (const auto& W : Words)
-		{
-			FCanvasTextItem Item(FVector2D(W.Get<1>().X * Size.X, W.Get<1>().Y * Size.Y), FText::FromString(W.Get<0>()), GEngine->GetLargeFont(), W.Get<3>());
-			Item.Scale = FVector2D(W.Get<2>(), W.Get<2>());
-			Item.bCentreX = Item.bCentreY = true;
-			Canvas->DrawItem(Item);
-		}
+	if (Canvas) How(*Canvas, Size.X, Size.Y);
 	UKismetRenderingLibrary::EndDrawCanvasToRenderTarget(this, Context);
+}
+
+void AJadeArcade::Slate(int32 Which, const TArray<TTuple<FString, FVector2D, float, FLinearColor>>& Words)
+{
+	Draw(Which, [&Words](UCanvas& C, double W, double H)
+	{
+		for (const auto& Each : Words)
+		{
+			FCanvasTextItem Item(FVector2D(Each.Get<1>().X * W, Each.Get<1>().Y * H), FText::FromString(Each.Get<0>()), GEngine->GetLargeFont(), Each.Get<3>());
+			Item.Scale = FVector2D(Each.Get<2>(), Each.Get<2>());
+			Item.bCentreX = Item.bCentreY = true;
+			C.DrawItem(Item);
+		}
+	});
 }
 
 void AJadeArcade::Hum(int32 Which, double Level, const FVector& Where, double Pitch)
@@ -239,13 +318,14 @@ int32 AJadeArcade::Free(const AJadeCharacter& Who, int32& Side) const
 	for (int32 I = 0; I < All2.Num(); ++I)
 	{
 		const FJadeTable& T = *All2[I];
-		const double Off = FMath::Sqrt(FMath::Square(FMath::Max(0., FMath::Abs(Q.X - T.A) - 1.1)) + FMath::Square(FMath::Max(0., FMath::Abs(Q.Y - T.B) - .6)));
-		if (Off > 1.05 || Off >= Least) continue;
+		const FVector2D Is(Q.X - T.A, Q.Y - T.B);
+		const double Off = T.Off(Is);
+		if (Off > (T.Kind() < 2 ? 1.05 : .35) || Off >= Least) continue;
 		const bool bA = At(I, 0) != nullptr, bB = At(I, 1) != nullptr;
 		if (bA && bB) continue;
 		Least = Off; Best = I;
 		// alone: the side one stands at; to somebody else: the one that is left
-		Side = bA ? 1 : bB ? 0 : I >= 2 && Q.X > T.A ? 1 : 0;
+		Side = bA ? 1 : bB ? 0 : T.Nearer(Is);
 	}
 	return Best;
 }
@@ -263,13 +343,13 @@ bool AJadeArcade::Use(AJadeCharacter& Who)
 	const int32 I = Free(Who, Side);
 	if (I < 0) return false;
 	const FJadeTable& T = *All2[I];
-	FVector2D P = T.Place(Side);
 	const FVector Q = In(Who.GetActorLocation());
 	// they begin where they are, as long as that is not in the table
-	if (I < 2) { P = FVector2D(Q.X - T.A, Q.Y - T.B); if (FMath::Abs(P.X) < 1.50 && FMath::Abs(P.Y) < .95) P.Y = P.Y < 0. ? -.98 : .98; }
+	const FVector2D P = T.Enter(Side, FVector2D(Q.X - T.A, Q.Y - T.B));
+	const double Yaw = T.Kind() < 2 ? Facing(-P.X, -P.Y) : Who.GetActorRotation().Yaw;
 	Lens.Stop();
 	Pops.Reset();
-	Who.TakeSeat(static_cast<uint8>(First + I * 2 + Side), Spot(T.A + P.X, T.B + P.Y, Floor), Facing(-P.X, -P.Y), TEXT("idle"));
+	Who.TakeSeat(static_cast<uint8>(First + I * 2 + Side), Spot(T.A + P.X, T.B + P.Y, Floor), Yaw, TEXT("idle"));
 	return true;
 }
 
@@ -278,10 +358,9 @@ void AJadeArcade::Leave(AJadeCharacter& Who)
 	const FJadeTable* T = TableOf(Who.Sits.Where);
 	if (!T) return;
 	const FVector Q = In(Who.GetActorLocation());
-	FVector2D P(Q.X - T->A, Q.Y - T->B);
-	if (T->Number >= 2) P = FVector2D((P.X < 0. ? -1. : 1.) * (JadePuck::HX + .75), P.Y);
-	else if (FMath::Abs(P.X) < 1.60 && FMath::Abs(P.Y) < 1.02) P.Y = P.Y < 0. ? -1.06 : 1.06;
-	Who.StandUp(Spot(T->A + P.X, T->B + P.Y, Floor), Facing(-P.X, -P.Y));
+	const FVector2D P = T->Out((Who.Sits.Where - First) & 1, FVector2D(Q.X - T->A, Q.Y - T->B));
+	Who.StandUp(Spot(T->A + P.X, T->B + P.Y, Floor), T->Kind() < 2 ? Facing(-P.X, -P.Y) : T->Kind() == 2 ? Facing(0., -1.) : Facing(1., 0.));
+	Who.Sits.bUnseen = Who.Sits.bHeadless = false;
 	Lens.Stop();
 	Pops.Reset();
 }
@@ -304,14 +383,17 @@ void AJadeArcade::Stand(AJadeCharacter& Who, float Dt)
 	T->Stand(Side, Is, Goal, Look);
 	const double Left = FVector2D::Distance(Is, Goal);
 	double Speed = 0.;
-	if (Who.bGuest) Speed = Dt > 0.f ? FMath::Min(3., FVector::Dist2D(Q, S.WasAt) / Dt) : 0.;
+	FVector2D Held;
+	const bool bHeld = T->Held(Side, Held);
+	if (bHeld) Who.SetActorLocationAndRotation(Spot(T->A + Held.X, T->B + Held.Y, Floor) + FVector(0., 0., 86.), FRotator(0., Facing(Look.X, Look.Y), 0.), false, nullptr, ETeleportType::TeleportPhysics);
+	else if (Who.bGuest) Speed = Dt > 0.f ? FMath::Min(3., FVector::Dist2D(Q, S.WasAt) / Dt) : 0.;
 	else
 	{
 		const FVector2D To = T->Way(Side, Is, Goal), D = To - Is;
 		const double L = D.Size();
-		Speed = FMath::Min(T->Number < 2 ? 2.6 : 1.7, Left * 5.);
+		Speed = FMath::Min(T->Pace(), Left * 5.);
 		if (L > 1e-4) Is += D / L * FMath::Min(L, Speed * Dt);
-		if (T->Number < 2 && Left > .5 && L > .01) Look = D;
+		if (T->Turns() && Left > .5 && L > .01) Look = D;
 		const double Yaw = Who.GetActorRotation().Yaw, Want = Facing(Look.X, Look.Y);
 		Who.SetActorLocationAndRotation(Spot(T->A + Is.X, T->B + Is.Y, Floor) + FVector(0., 0., 86.), FRotator(0., Yaw + FRotator::NormalizeAxis(Want - Yaw) * (1. - FMath::Exp(-Dt * 8.)), 0.), false, nullptr, ETeleportType::TeleportPhysics);
 		if (const APlayerController* PC = Cast<APlayerController>(Who.GetController())) if (const float Was = S.Step; FMath::FloorToInt(Was * 2.f) != FMath::FloorToInt((Was + static_cast<float>(Speed) * Dt / 1.35f) * 2.f) && S.Go > .3f && PC)
@@ -320,7 +402,8 @@ void AJadeArcade::Stand(AJadeCharacter& Who, float Dt)
 	S.WasAt = In(Who.GetActorLocation());
 	S.Go = static_cast<float>(Ease6(S.Go, FMath::Clamp(Speed / 1.1, 0., 1.), 12., Dt));
 	S.Step = FMath::Fmod(S.Step + static_cast<float>(Speed) * Dt / 1.35f, 64.f);
-	S.Lean = static_cast<float>(Ease6(S.Lean, T->Number >= 2 ? 1. : static_cast<const FJadePoolTable*>(T)->Shoots(Side) && Left < .12 && static_cast<const FJadePoolTable*>(T)->Wait <= 0. ? 1. : 0., 7., Dt));
+	S.Lean = bHeld ? 1.f : static_cast<float>(Ease6(S.Lean, T->Leans(Side, Left), 7., Dt));
+	if (bHeld) S.Go = 0.f;
 }
 
 void AJadeArcade::Pose(const AJadeCharacter& Who, FJadePose& P) const
@@ -354,7 +437,7 @@ void AJadeArcade::Shoot(AJadeCharacter& Who, float Dt, FMinimalViewInfo& Out)
 	Out.Location = P;
 	Out.Rotation = (To - P).Rotation();
 	Out.FOV = static_cast<float>(Flat(FMath::Clamp(E.Fov, 12., 80.)));
-	if (Lens.Age > .45) Who.Sits.bUnseen = !E.bBody;        // one's own body only comes and goes once the camera has left it
+	if (Lens.Age > .45) { Who.Sits.bUnseen = !E.bBody; Who.Sits.bHeadless = !E.bHead; }        // one's own body only comes and goes once the camera has left it
 }
 
 void AJadeArcade::Hear(int32 From, const FString& What, const TArray<float>& N)
@@ -406,14 +489,14 @@ void AJadeArcade::Tick(float Dt)
 	for (FPop& P : Pops) P.Age += Dt;
 	Pops.RemoveAll([](const FPop& P) { return P.Age > (P.bSmall ? 1.9f : 2.4f); });
 
-	static const TCHAR* const Loops[] = { TEXT("Engine_ice_air"), TEXT("Engine_ice_slide"), TEXT("Engine_balls") };
-	for (int32 I = 0; I < 3; ++I)
+	static const TCHAR* const Names[Loops] = { TEXT("Engine_ice_air"), TEXT("Engine_ice_slide"), TEXT("Engine_balls"), TEXT("Engine_bowl_roll"), TEXT("Engine_bowl_gutter"), TEXT("Engine_bowl_under"), TEXT("Engine_bowl_machine") };
+	for (int32 I = 0; I < Loops; ++I)
 	{
 		Loud[I] += (Wants[I] - Loud[I]) * (1.f - FMath::Exp(-Dt * (Wants[I] > Loud[I] ? 16.f : 9.f)));
 		Wants[I] = 0.f;
 		if (Hums.Num() <= I) Hums.SetNum(I + 1);
 		if (!Hums[I] && Loud[I] > .004f)
-			if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Jade/Sound/%s.%s"), Loops[I], Loops[I]))) Hums[I] = UGameplayStatics::SpawnSound2D(this, S, .01f, 1.f, 0.f, nullptr, false, false);
+			if (USoundBase* S = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Jade/Sound/%s.%s"), Names[I], Names[I]))) Hums[I] = UGameplayStatics::SpawnSound2D(this, S, .01f, 1.f, 0.f, nullptr, false, false);
 		if (Hums[I]) { if (Loud[I] < .002f) { Hums[I]->Stop(); Hums[I]->DestroyComponent(); Hums[I] = nullptr; } else { Hums[I]->SetVolumeMultiplier(Loud[I]); Hums[I]->SetPitchMultiplier(High[I]); } }
 	}
 	// the hall is never quite silent: now and then something from another corner
@@ -422,7 +505,7 @@ void AJadeArcade::Tick(float Dt)
 	if (Me && Holds(Me->GetActorLocation()) && (Far -= Dt) <= 0.f)
 	{
 		Far = FMath::FRandRange(2.2f, 7.f);
-		static const struct { const TCHAR* Name; float Power; double A, B; } Few[] = { { TEXT("Poolclick"), .30f, 3., -17.4 }, { TEXT("Puckwall"), .25f, 3., -8.4 }, { TEXT("Arc_coin"), .16f, 11.4, -7.4 }, { TEXT("Arc_down"), .14f, 7.5, -8.0 }, { TEXT("Arc_blip"), .16f, 11.4, -11. } };
+		static const struct { const TCHAR* Name; float Power; double A, B; } Few[] = { { TEXT("Poolclick"), .30f, 3., -17.4 }, { TEXT("Puckwall"), .25f, 3., -8.4 }, { TEXT("Arc_coin"), .16f, 11.4, -7.4 }, { TEXT("Arc_down"), .14f, 7.5, -8.0 }, { TEXT("Arc_blip"), .16f, 11.4, -11. }, { TEXT("Bowl_far_0"), .5f, -4.85, -28. }, { TEXT("Bowl_far_1"), .5f, -10.55, -28. } };
 		const auto& F = Few[FMath::RandRange(0, UE_ARRAY_COUNT(Few) - 1)];
 		if (FVector::Dist2D(In(Me->GetActorLocation()), FVector(F.A, F.B, 0.)) > 2.5) AJadeFx::Say(this, F.Name, Spot(F.A, F.B, 1.2), F.Power, 1600.f);
 	}
@@ -435,8 +518,7 @@ FString AJadeArcade::Note() const
 	{
 		if (!T->bUsed) { Out += TEXT(" -"); continue; }
 		Out += FString::Printf(TEXT(" [%s, mine %d, two %d, round %d, over %d"), T->Title(), T->Mine, T->bTwo ? 1 : 0, T->Round, T->bOver ? 1 : 0);
-		if (T->Number < 2) { const FJadePoolTable& P = static_cast<const FJadePoolTable&>(*T); int32 Gone = 0; for (int32 I = 1; I < 16; ++I) Gone += P.T.All.B[I].bIn ? 1 : 0; Out += FString::Printf(TEXT(", turn %d, rolling %d, down %d, white %.3f %.3f, winner %d"), P.S.Turn, P.bRoll ? 1 : 0, Gone, P.T.All.B[0].X, P.T.All.B[0].Y, P.S.Winner); }
-		else { const FJadePuckTable& P = static_cast<const FJadePuckTable&>(*T); Out += FString::Printf(TEXT(", %d:%d, puck %.2f %.2f, owner %d"), P.R.Score[0], P.R.Score[1], P.R.P.X, P.R.P.Y, P.R.Owner); }
+		Out += T->Words();
 		Out += TEXT(", ") + T->Note + TEXT("]");
 	}
 	return Out;

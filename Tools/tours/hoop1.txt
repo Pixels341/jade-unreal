@@ -1,0 +1,59 @@
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+arcade
+wait 1
+table 8 0
+wait 1.5
+shot ho_stand
+press E
+release E
+wait 1.0
+shot ho_intro
+wait 3.0
+arcade
+shot ho_ready
+orbit 100 -5 240 130 60
+wait .5
+shot ho_body
+orbit
+wait .3
+press LeftMouseButton
+wait .62
+shot ho_charge
+release LeftMouseButton
+wait .3
+shot ho_throw
+wait .5
+shot ho_fly
+arcade
+wait .8
+press LeftMouseButton
+wait .60
+release LeftMouseButton
+wait .25
+orbit 100 -5 240 130 60
+wait .15
+shot ho_body2
+orbit
+wait 1.2
+press LeftMouseButton
+wait .58
+release LeftMouseButton
+wait 1.2
+arcade
+shot ho_later
+press E
+release E
+wait 1
+shot ho_out
+table 2 0
+wait 1
+press E
+release E
+wait 2
+orbit -80 -12 300 130 60
+wait .6
+shot ho_ice
+quit

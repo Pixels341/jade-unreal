@@ -1,0 +1,50 @@
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+arcade
+wait 1
+table 5 0
+wait 1.5
+shot bo_stand
+press E
+release E
+wait 1.2
+shot bo_intro
+wait 3.6
+arcade
+shot bo_aim
+orbit 120 -8 260 120 60
+wait .6
+shot bo_body
+orbit
+wait .3
+press LeftMouseButton
+wait .76
+shot bo_charge
+release LeftMouseButton
+wait .55
+shot bo_run
+wait .4
+shot bo_let
+wait .5
+shot bo_roll
+wait 1.0
+shot bo_slow
+wait .5
+shot bo_hit
+arcade
+wait .6
+shot bo_hit2
+wait .5
+shot bo_replay
+wait .8
+shot bo_replay2
+wait 1.2
+shot bo_mood
+wait 1.2
+shot bo_after
+wait 1.6
+arcade
+shot bo_aim2
+quit

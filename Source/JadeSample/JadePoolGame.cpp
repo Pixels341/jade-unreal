@@ -201,7 +201,7 @@ void FJadePoolTable::Settled()
 	if (S.Phase == EPhase::Over)
 	{
 		bOver = true;
-		Say(FString::Printf(TEXT("%s won. %s."), *Name(S.Winner), Words(S.Note)));
+		Say(FString::Printf(TEXT("%s won. %s."), *Name(S.Winner), ::Words(S.Note)));
 		if (bMe)
 		{
 			Sound(S.Winner == Mine ? TEXT("Ten_win") : TEXT("Ten_lose"), .6, 0., 0.);
@@ -215,7 +215,7 @@ void FJadePoolTable::Settled()
 	if (bMe && S.Phase == EPhase::Place) Hall->Pop(TEXT("Foul"), Bad, true);
 	else if (bMe && Got > 1) Hall->Pop(FString::Printf(TEXT("%d balls!"), Got), Good, true);
 	if (bMe && S.Turn == Mine && S.Phase != EPhase::Place) Sound(TEXT("Chalk"), .5, 0., 0.);
-	Say(Words(S.Note));
+	Say(::Words(S.Note));
 	if (S.Phase != EPhase::Place) Toward();
 	bChanged = true;
 }
@@ -358,7 +358,7 @@ void FJadePoolTable::Step(double Dt)
 		if (Charge >= 0.) { Charge += Rise * Dt * .85; if (Charge >= 1.) { Charge = 1.; Rise = -1.; } else if (Charge <= 0.) { Charge = .001; Rise = 1.; } bChanged = true; }
 		if ((Due -= Dt) <= 0. && bChanged) { Due = .06; bChanged = false; Send(TEXT("arc_aim"), { static_cast<float>(Angle), static_cast<float>(Side1), static_cast<float>(High), static_cast<float>(FMath::Max(0., Charge)), static_cast<float>(C.X), static_cast<float>(C.Y), S.Phase == EPhase::Place ? 1.f : 0.f }); }
 	}
-	const bool bCue = S.Phase != EPhase::Place && Wait <= 0. && (My() || Robot(S.Turn) || Seen > 0.);
+	const bool bCue = S.Phase != EPhase::Place && Wait <= 0. && !bOver;
 	const double Back = .04 + .24 * (Charge >= 0. ? Charge : My() ? 0. : Pull);
 	Cue(1 - Who, false, FVector2D::ZeroVector, 0., 0., 0., 0.);
 	Cue(Who, bCue, FVector2D(C.X, C.Y), Angle, Back, Side1, High);
@@ -461,7 +461,7 @@ void FJadePoolTable::Stand(int32 Side, const FVector2D& Is, FVector2D& At1, FVec
 		At1 = C - D * Far + FVector2D(D.Y, -D.X) * Gap; Way1 = D;
 		return;
 	}
-	At1 = Place(Side); Way1 = -At1;
+	At1 = FVector2D(Side ? 1.80 : -1.80, Side ? -.55 : .55); Way1 = -At1;
 }
 
 /** Round the table: the next corner to walk to, when the table is in between. */
@@ -506,6 +506,8 @@ void FJadePoolTable::Pose(const AJadeCharacter& Who, int32 Side, FJadePose& P) c
 	const double Hand = FMath::Clamp(Behind(C, bRoll ? ShotAngle : Angle) - R - Grip - 1.22, -.46, .26);
 	P.Whole.Add({ Clip, Who.Sits.Lean, static_cast<float>(FMath::Clamp((Hand + .46) / .72 * 60. + 1., 0., 61.) / 60.) });
 }
+
+FString FJadePoolTable::Words() const { int32 Gone = 0; for (int32 I = 1; I < 16; ++I) Gone += T.All.B[I].bIn ? 1 : 0; return FString::Printf(TEXT(", turn %d, rolling %d, down %d, white %.3f %.3f, winner %d"), S.Turn, bRoll ? 1 : 0, Gone, T.All.B[0].X, T.All.B[0].Y, S.Winner); }
 
 // ---------------------------------------------------------------- the camera
 FJadeLens::FShot FJadePoolTable::View(double Dt)

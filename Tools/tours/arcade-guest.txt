@@ -61,6 +61,10 @@ release W
 wait 4
 arcade
 shot tw_g4
+wait .6
+shot tw_g6
+wait .8
+shot tw_g7
 wait 5
 arcade
 shot tw_g5

@@ -1,0 +1,21 @@
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+table 0 0
+wait 1.5
+press E
+release E
+wait 3
+orbit -60 -14 300 130 60
+wait .5
+shot po_aim
+press LeftMouseButton
+wait .9
+shot po_back
+release LeftMouseButton
+wait .12
+shot po_hit
+wait 6
+shot po_after
+quit

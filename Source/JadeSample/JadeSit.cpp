@@ -125,6 +125,9 @@ bool AJadeCharacter::Gaming(float Dt)
 				if (PC->WasInputKeyJustReleased(EKeys::LeftMouseButton) || PC->WasInputKeyJustReleased(EKeys::SpaceBar) || PC->WasInputKeyJustReleased(EKeys::Gamepad_FaceButton_Bottom)) Table->Release();
 			}
 			if (Hit({ EKeys::V, EKeys::Gamepad_Special_Left })) Table->Look();
+			if (Hit({ EKeys::C, EKeys::Gamepad_DPad_Left })) Table->Tap(0);
+			if (Hit({ EKeys::F, EKeys::Gamepad_DPad_Up })) Table->Tap(1);
+			if (Hit({ EKeys::B, EKeys::Gamepad_DPad_Down })) Table->Tap(2);
 			Table->Keys(FMath::Clamp(Held(EKeys::D) - Held(EKeys::A) + Stick(EKeys::Gamepad_LeftX), -1., 1.), FMath::Clamp(Held(EKeys::W) - Held(EKeys::S) + Stick(EKeys::Gamepad_LeftY), -1., 1.),
 				FMath::Clamp(Held(EKeys::Right) - Held(EKeys::Left) + Stick(EKeys::Gamepad_RightX), -1., 1.), FMath::Clamp(Held(EKeys::Up) - Held(EKeys::Down) + Stick(EKeys::Gamepad_RightY), -1., 1.), PC->IsInputKeyDown(EKeys::LeftShift), Dt);
 		}

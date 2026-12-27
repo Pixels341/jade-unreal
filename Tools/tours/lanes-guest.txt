@@ -1,0 +1,80 @@
+# bowling and hoops with two players: this one joins in (start lanes-host.txt first, with -JadeCode=4826)
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 9
+press Escape
+release Escape
+wait .6
+press Two
+release Two
+wait .4
+press J
+release J
+wait .4
+press Four
+release Four
+wait .2
+press Eight
+release Eight
+wait .2
+press Two
+release Two
+wait .2
+press Six
+release Six
+wait .2
+press Escape
+release Escape
+meet
+be 1
+table 5 1
+wait 4
+press E
+wait .1
+release E
+wait 7
+arcade
+shot la_g1
+wait 3
+arcade
+shot la_g2
+wait 5
+arcade
+wait 5
+arcade
+shot la_g3
+press LeftMouseButton
+wait .74
+release LeftMouseButton
+wait 8
+arcade
+shot la_g4
+press LeftMouseButton
+wait .74
+release LeftMouseButton
+wait 8
+arcade
+press E
+wait .1
+release E
+wait 1
+table 8 1
+wait 5
+press E
+wait .1
+release E
+wait 5
+press LeftMouseButton
+wait .62
+release LeftMouseButton
+wait 2
+arcade
+shot la_g5
+press LeftMouseButton
+wait .60
+release LeftMouseButton
+wait 2
+arcade
+quit

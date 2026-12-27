@@ -48,6 +48,16 @@ release W
 wait 4
 arcade
 shot tw_h4
+press D
+wait .35
+release D
+wait .2
+shot tw_h6
+press A
+wait .7
+release A
+wait .2
+shot tw_h7
 wait 6
 arcade
 shot tw_h5

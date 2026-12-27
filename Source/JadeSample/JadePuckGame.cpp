@@ -181,7 +181,7 @@ void FJadePuckTable::Show()
 void FJadePuckTable::Stand(int32 Side, const FVector2D& Is, FVector2D& At1, FVector2D& Way1) const
 {
 	const double S = Sign(Side);
-	At1 = FVector2D(-S * (HX + .27), R.M[Side].Y * .30 + S * .10);
+	At1 = FVector2D(-S * (HX + .27), R.M[Side].Y * .30 - S * .10);   // the mallet lies a little to the right of the body
 	Way1 = FVector2D(S, 0.);
 }
 
@@ -191,8 +191,10 @@ void FJadePuckTable::Pose(const AJadeCharacter& Who, int32 Side, FJadePose& P) c
 	const double S = Sign(Side), Far = FMath::Clamp((HX + R.M[Side].X * S - .10) / .72, 0., 1.), Aside = FMath::Clamp(R.M[Side].Y * S / .5, -1., 1.);
 	const float Time1 = static_cast<float>((Far * 60. + 1.) / 60.);
 	const auto Add = [&](const TCHAR* Name, double W) { if (const UAnimSequence* Clip = Who.Clip(Name); Clip && W > .002) P.Whole.Add({ Clip, static_cast<float>(W) * Who.Sits.Lean, Time1 }); };
-	Add(TEXT("ice_right"), FMath::Max(0., -Aside)); Add(TEXT("ice_mid"), 1. - FMath::Abs(Aside)); Add(TEXT("ice_left"), FMath::Max(0., Aside));
+	Add(TEXT("ice_right"), FMath::Max(0., Aside)); Add(TEXT("ice_mid"), 1. - FMath::Abs(Aside)); Add(TEXT("ice_left"), FMath::Max(0., -Aside));
 }
+
+FString FJadePuckTable::Words() const { return FString::Printf(TEXT(", %d:%d, puck %.2f %.2f, owner %d"), R.Score[0], R.Score[1], R.P.X, R.P.Y, R.Owner); }
 
 FJadeLens::FShot FJadePuckTable::View(double Dt)
 {

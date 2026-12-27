@@ -854,7 +854,7 @@ void AJadeCharacter::Tick(float Dt)
 	if (Sits.Where)
 	{
 		NearCar = nullptr;
-		Resting(Dt); Animate(Dt); Parts(); HeadOff(false);
+		Resting(Dt); Animate(Dt); Parts(); HeadOff(!bGuest && Sits.bHeadless);
 		Unseen(Sits.bUnseen);
 		return;
 	}

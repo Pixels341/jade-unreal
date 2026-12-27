@@ -781,18 +781,34 @@
    "loop": true
   },
   "pool_lean": {
-   "seconds": 0.75,
-   "loop": true
+   "seconds": 1.05
   },
   "ice_right": {
    "seconds": 1.05
   },
   "ice_mid": {
-   "seconds": 0.75,
-   "loop": true
+   "seconds": 1.05
   },
   "ice_left": {
    "seconds": 1.05
+  },
+  "bowl_run": {
+   "seconds": 1.95
+  },
+  "bowl_yes": {
+   "seconds": 2.1
+  },
+  "bowl_fist": {
+   "seconds": 2.1
+  },
+  "bowl_no": {
+   "seconds": 2.1
+  },
+  "hoop_aim": {
+   "seconds": 0.5
+  },
+  "hoop_throw": {
+   "seconds": 0.6167
   }
  },
  "bones": [

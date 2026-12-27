@@ -103,10 +103,12 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 	{
 		if (AJadeArcade* Hall = AJadeArcade::Of(this))
 		{
-			static constexpr double Rows[] = { -13.2, -17.4, -5.2, -8.4 };
-			const int32 N = FMath::Clamp(FMath::RoundToInt(Number(1)), 0, 3), Side = FMath::RoundToInt(Number(2));
-			Jade->SetActorLocation(Hall->Spot(3. + (Side ? 1.9 : -1.9), Rows[N], .15) + FVector(0., 0., 90.), false, nullptr, ETeleportType::TeleportPhysics);
-			PC->SetControlRotation(FRotator(-10.f, Hall->Facing(Side ? -1. : 1., 0.), 0.f));
+			static constexpr double Rows[] = { -13.2, -17.4, -5.2, -8.4 }, Lanes[] = { -10.55, -8.65, -6.75, -4.85 };
+			const int32 N = FMath::Clamp(FMath::RoundToInt(Number(1)), 0, 8), Side = FMath::RoundToInt(Number(2));
+			// 4 to 7 the lanes, 8 the hoops
+			const FVector Place1 = N < 4 ? Hall->Spot(3. + (Side ? 1.9 : -1.9), Rows[N], .15) : N < 8 ? Hall->Spot(Lanes[N - 4] + (Side ? .4 : -.4), -6.6, .15) : Hall->Spot(8.1, Side ? -17.95 : -16.6, .15);
+			Jade->SetActorLocation(Place1 + FVector(0., 0., 90.), false, nullptr, ETeleportType::TeleportPhysics);
+			PC->SetControlRotation(FRotator(-10.f, N < 4 ? Hall->Facing(Side ? -1. : 1., 0.) : N < 8 ? Hall->Facing(0., -1.) : Hall->Facing(1., 0.), 0.f));
 		}
 	}
 	else if (Verb == TEXT("salon")) { if (const AJadeSalon* Shop = AJadeSalon::Of(this)) Note(Shop->Note()); }
