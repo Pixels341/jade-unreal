@@ -1,11 +1,13 @@
 // Down on the ground: diving, lying, crawling, rolling, getting up. What the keys do, how fast it goes, and which recorded movement is seen.
 #include "JadeDown.h"
 #include "JadeCharacter.h"
+#include "JadeHouse.h"
 #include "JadeAnim.h"
 #include "JadeBorder.h"
 #include "JadeFx.h"
 #include "JadeLink.h"
 #include "JadeSkirt.h"
+#include "JadeHair.h"
 #include "Animation/AnimSequence.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -40,7 +42,7 @@ void AJadeCharacter::Shrink(float HalfHeight)
 /** Onto the ground: out of a sprint or a jump a dive, otherwise knees, hands, belly. */
 void AJadeCharacter::GoDown(bool bShift)
 {
-	if (Prone.On() || Car || InSky() || Deck.bOn || Play.Racket || bDressing || Lying() || Act == EJadeAct::Plant) return;
+	if (Prone.On() || Car || InSky() || Deck.bOn || Sits.Where || Play.Racket || bDressing || Lying() || Act == EJadeAct::Plant) return;
 	const float Fast = static_cast<float>(GetVelocity().Size2D()) / 100.f;
 	const bool bDive = bShift || Dash > .5f || Flying();
 	const FVector Ahead = Fast > .4f ? GetVelocity().GetSafeNormal2D() : GetActorForwardVector().GetSafeNormal2D();
@@ -68,6 +70,7 @@ void AJadeCharacter::ComeUp()
 void AJadeCharacter::OffGround()
 {
 	if (Deck.bOn) OffBoard();
+	if (Sits.Where) { if (AJadeSalon* Shop = AJadeSalon::Of(this); Shop && !bGuest) Shop->Leave(*this); else StandUp(Feet(), GetActorRotation().Yaw); }
 	if (!Prone.On() && Prone.Shown < .001f) return;
 	const bool bWas = Prone.On();
 	Prone = FJadeDown();
@@ -209,7 +212,7 @@ void AJadeCharacter::Flatten(float Dt)
 	}
 	// lying down she reaches far out of the room a standing body takes up: without more of it her old shadows stay on the ground behind her
 	const bool bFlat = D.Shown > .001f || Lie > .002f;
-	if (const float Room1 = bFlat ? 6.f : 2.3f; GetMesh()->BoundsScale != Room1) { GetMesh()->SetBoundsScale(Room1); if (Skirt) Skirt->SetBoundsScale(bFlat ? 5.f : 2.5f); }
+	if (const float Room1 = bFlat ? 6.f : 2.3f; GetMesh()->BoundsScale != Room1) { GetMesh()->SetBoundsScale(Room1); if (Skirt) Skirt->SetBoundsScale(bFlat ? 5.f : 2.5f); if (Hair) Hair->SetBoundsScale(bFlat ? 5.f : 2.5f); }
 	if (LowBody) LowBody->SetCollisionEnabled(D.Lies() || D.Is == EJadeLow::Dive ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision);
 	if (Lie > .002f || Car || InSky()) return;
 	const float Half1 = GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight(), S = FMath::SmoothStep(0.f, 1.f, D.Shown) * (D.Is == EJadeLow::Rise ? 1.f - FMath::SmoothStep(.5f, 1.f, D.T) : D.Is == EJadeLow::Sink ? FMath::SmoothStep(.2f, .6f, D.T) : D.Is == EJadeLow::Dive ? FMath::SmoothStep(.35f, .6f, D.T) : 1.f);

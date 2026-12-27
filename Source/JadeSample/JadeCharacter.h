@@ -10,6 +10,7 @@
 #include "JadeDirt.h"
 #include "JadeDown.h"
 #include "JadePlay.h"
+#include "JadeSit.h"
 #include "JadeSail.h"
 #include "JadeStride.h"
 #include "JadeCharacter.generated.h"
@@ -17,6 +18,7 @@
 class AJadeCar;
 class UAudioComponent;
 class UJadeSkirt;
+class UJadeHair;
 class USkeletalMeshComponent;
 class UAnimSequence;
 class UMaterialInterface;
@@ -75,6 +77,14 @@ public:
 	/** An outfit out of the wardrobe. The numbers are those of JadeOutfits::Of(Person()). */
 	void Wear(int32 Which);
 	int32 Outfit() const { return Worn; }
+	/** A hairstyle and its color: the numbers of JadeHairs::Styles and JadeHairs::Shades, 0 is their own. Everybody can wear every one. */
+	void Comb(int32 Style, int32 Shade);
+	int32 Hairstyle() const { return Cut; }
+	int32 Shade() const { return Tint; }
+	/** The same, but a moment later, and read in the background. */
+	void WishHair(int32 Style, int32 Shade, float Wait);
+	int32 NextStyle() const { return Wish.Style >= 0 ? Wish.Style : Cut; }
+	int32 NextShade() const { return Wish.Style >= 0 ? Wish.Shade : Tint; }
 	/** Standing in front of the wardrobe: the keys belong to it, and the camera looks at her from the front, from this side. */
 	void Dress(bool bOn);
 	bool Dressing() const { return bDressing; }
@@ -134,6 +144,11 @@ public:
 	/** For tests: rolls from somewhere, at so many metres per second. */
 	void RollFrom(const FVector& At, float Yaw, float Fast);
 	FJadeSkate Deck;
+	// sitting (JadeSit.cpp)
+	void TakeSeat(uint8 Where, const FVector& Foot, float Yaw, const TCHAR* Clip1);
+	void StandUp(const FVector& Foot, float Yaw);
+	FJadeSit Sits;
+	bool bIndoors = false;                                // in front of mirrors nobody goes without a head
 	// down on the ground (JadeDown.cpp)
 	void GoDown(bool bShift = false);
 	void ComeUp();
@@ -169,6 +184,7 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UPointLightComponent> Flash;
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<USkeletalMeshComponent> Clothes;
 	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UJadeSkirt> Skirt;
+	UPROPERTY(VisibleAnywhere, Category = "Jade") TObjectPtr<UJadeHair> Hair;
 	/** Lying down she is as long as she is tall: this is what shots find then. */
 	UPROPERTY() TObjectPtr<UCapsuleComponent> LowBody;
 	UPROPERTY() TObjectPtr<AJadeCar> NearCar;
@@ -195,6 +211,13 @@ private:
 	float Flow = 0.f, FlowShown = -1.f, DressNear = 0.f;
 	bool bDressing = false, bBagOff = false;
 	bool bLeap = false, bHeadOff = false;
+	int32 Cut = 0, Tint = 0;
+	FJadeWish Wish;
+	void Wishing(float Dt);
+	void Resting(float Dt);
+	void Rested(struct FJadePose& P) const;
+	void SitCamera(FMinimalViewInfo& Out);
+	void Groom();                                          // their own hair away and the new on, over whatever they wear
 	FVector2D Way = FVector2D(1., 0.), Sway = FVector2D::ZeroVector, SwayRate = FVector2D::ZeroVector;
 	FVector SeatFrom = FVector::ZeroVector, WasSpeed = FVector::ZeroVector, Eye = FVector::ZeroVector;
 	FQuat SeatTurn = FQuat::Identity;
@@ -223,7 +246,7 @@ private:
 	void SitIn(AJadeCar* Which, bool bAsMate);
 	void Wounds(float Dt);
 	const JadeMoves::FBody& Me() const { return JadeMoves::Bodies[FMath::Max(Who, 0)]; }
-	bool Eyes() const { return View == 2 && !Lying() && Prone.Shown < .3f && Air2.Is == EJadeSky::None && !Play.Racket && !Deck.bOn; }            // lying on the ground there is nothing to see through them
+	bool Eyes() const { return View == 2 && !Lying() && Prone.Shown < .3f && Air2.Is == EJadeSky::None && !Play.Racket && !Deck.bOn && !bIndoors; }            // lying on the ground there is nothing to see through them
 	void HeadOff(bool bOff);
 	void Swing(float Dt);
 	void Pieces(USkinnedMeshComponent* Of, const FString& Which, bool bShow) const;

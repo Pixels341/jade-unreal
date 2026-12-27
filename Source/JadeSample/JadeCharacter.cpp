@@ -2,6 +2,7 @@
 #include "JadeBattle.h"
 #include "JadeAnim.h"
 #include "JadeCar.h"
+#include "JadeHouse.h"
 #include "JadeCars.h"
 #include "Animation/AnimSequence.h"
 #include "JadeTennis.h"
@@ -32,6 +33,9 @@
 #include "JadeMoves.h"
 #include "JadeOutfits.h"
 #include "JadeSkirt.h"
+#include "JadeHair.h"
+#include "JadeHairs.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "JadeBorder.h"
 #include "Rendering/SkeletalMeshRenderData.h"
 
@@ -74,6 +78,9 @@ AJadeCharacter::AJadeCharacter()
 	Skirt = CreateDefaultSubobject<UJadeSkirt>(TEXT("Skirt"));
 	Skirt->SetupAttachment(M);
 	Skirt->AddTickPrerequisiteComponent(M);
+	Hair = CreateDefaultSubobject<UJadeHair>(TEXT("Hair"));
+	Hair->SetupAttachment(M);
+	Hair->AddTickPrerequisiteComponent(M);
 
 	LowBody = CreateDefaultSubobject<UCapsuleComponent>(TEXT("LowBody"));
 	LowBody->SetupAttachment(RootComponent);
@@ -158,8 +165,16 @@ void AJadeCharacter::Become(int32 Which)
 		for (int32 I = 0; I < JadeOutfits::Of(Who).Num(); ++I) if (Last == JadeOutfits::Of(Who)[I].Id) First = I;
 	GetMesh()->TickAnimation(0.f, false);                      // the menu stands still, but nobody may stand there with their arms spread
 	GetMesh()->RefreshBoneTransforms();
-	Worn = -1;
+	Worn = -1; Cut = Tint = 0;
+	if (!bGuest)
+	{
+		FString Style, Shade1;
+		if (GConfig->GetString(TEXT("Jade"), *(FString(TEXT("Hair")) + Name), Style, GGameUserSettingsIni)) for (int32 I = 0; I < static_cast<int32>(UE_ARRAY_COUNT(JadeHairs::Styles)); ++I) if (Style == JadeHairs::Styles[I].Id) Cut = I;
+		if (GConfig->GetString(TEXT("Jade"), *(FString(TEXT("HairColor")) + Name), Shade1, GGameUserSettingsIni)) for (int32 I = 0; I < static_cast<int32>(UE_ARRAY_COUNT(JadeHairs::Shades)); ++I) if (Shade1 == JadeHairs::Shades[I].Name) Tint = I;
+	}
+	Hair->Put(GetMesh(), FString());
 	Wear(First);
+	Groom();
 	if (bGuest) return;
 	GConfig->SetString(TEXT("Jade"), TEXT("Person"), Name, GGameUserSettingsIni);
 	GConfig->Flush(false, GGameUserSettingsIni);
@@ -233,6 +248,7 @@ void AJadeCharacter::Hands(float Dt)
 	if (PC->WasInputKeyJustPressed(EKeys::SpaceBar) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom)) { if (Prone.On()) ComeUp(); else if (Ducked()) bStayLow = false; else { bLeap = Dash > .5f; Jump(); } }
 	if (PC->WasInputKeyJustPressed(EKeys::V) || PC->WasInputKeyJustPressed(EKeys::Gamepad_Special_Left)) { View = (View + 1) % 3; Eye = FVector::ZeroVector; }
 	if (PC->WasInputKeyJustPressed(EKeys::X)) Shoulder = -Shoulder;
+	if (!Game && (PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left))) if (AJadeSalon* Shop = AJadeSalon::Of(this); Shop && Shop->Use(*this)) return;
 	if (NearCar && (PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left))) { GetIn(NearCar); return; }
 	if (const AJadeHose* Hose = NearCar && PC->WasInputKeyJustPressed(EKeys::E) ? AJadeHose::Of(this) : nullptr; NearCar && Gun != EJadeGun::Hose && PC->WasInputKeyJustPressed(EKeys::E) && !(Hose && *Hose->Offers(*this))) NearCar->Use(GetActorLocation());
 
@@ -265,7 +281,7 @@ void AJadeCharacter::Hands(float Dt)
 FJadeState AJadeCharacter::Shown() const
 {
 	FJadeState S;
-	S.Person = static_cast<uint8>(FMath::Max(Who, 0)); S.Outfit = static_cast<uint8>(FMath::Max(Worn, 0));
+	S.Person = static_cast<uint8>(FMath::Max(Who, 0)); S.Outfit = static_cast<uint8>(FMath::Max(Worn, 0)); S.Hair = static_cast<uint8>(Cut); S.Shade = static_cast<uint8>(Tint);
 	S.Flags = (HasRifle() ? FJadeState::Rifle : 0) | (Aim > .5f ? FJadeState::Aim : 0) | (Ducked() ? FJadeState::Duck : 0) | (Flying() ? FJadeState::Air : 0) | (Dash > .5f ? FJadeState::Run : 0) | (bLeap ? FJadeState::Leap : 0) | (Reload > 0.f ? FJadeState::Reload : 0) | (Down > 0.f ? FJadeState::Down : 0);
 	if (bSpray) { S.Spray = static_cast<uint8>(1 + FMath::RoundToInt(Wide * 100.f)); S.Hit = FVector3f(SprayTo); }
 	S.Shots = Fired; S.Gun = static_cast<uint8>(Gun); S.Act = static_cast<uint8>(Act); S.Acts = Acts;
@@ -280,6 +296,7 @@ FJadeState AJadeCharacter::Shown() const
 	}
 	S.Low = static_cast<uint8>(Prone.Is) | (Prone.bStood ? 8 : 0); S.Roll = static_cast<int8>(FMath::RoundToInt(FMath::Atan2(FMath::Sin(Prone.Roll), FMath::Cos(Prone.Roll)) * 127.f / PI));
 	if (Deck.bOn) SkateTell(S);
+	S.Rest = Sits.Where | (Sits.Cutting > 0.f ? 128 : 0);
 	S.Yaw = GetActorRotation().Yaw;
 	const FRotator L = Look();
 	S.LookYaw = L.Yaw; S.LookPitch = FRotator::NormalizeAxis(L.Pitch);
@@ -319,6 +336,7 @@ void AJadeCharacter::Follow(float Dt)
 	Age += Dt;
 	if (Theirs.Person != Who) Become(Theirs.Person);
 	if (Theirs.Outfit != Worn) Wear(Theirs.Outfit);
+	if (Theirs.Hair != Cut || Theirs.Shade != Tint) Comb(Theirs.Hair, Theirs.Shade);
 	AJadeCar* Wished = Theirs.Car >= 0 ? AJadeCar::Find(GetWorld(), Theirs.Car) : nullptr;
 	if (!Wished && Theirs.Car >= 16) Wished = AJadeCar::Lend(*GetWorld(), Theirs.Car, FVector(Theirs.CarAt), 0.f);   // their car in a race
 	const bool bAsMate = (Theirs.CarFlags & FJadeState::Mate) != 0;
@@ -354,6 +372,18 @@ void AJadeCharacter::Follow(float Dt)
 			}
 		}
 	}
+	if (const uint8 Place = Theirs.Rest & 127; Place != Sits.Where)
+	{
+		StandUp(FVector(Theirs.Feet), Theirs.Yaw);
+		if (Place && Place <= AJadeSalon::Chairs)
+		{
+			TakeSeat(Place, FVector(Theirs.Feet), Theirs.Yaw, TEXT("chair_sit"));
+			const UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();
+			AJadeCharacter* Mine = Link ? Link->Own() : nullptr;
+			if (AJadeSalon* Shop = AJadeSalon::Of(this); Shop && Mine && Mine->Sits.Where == Place && Link->SeatOf(this) < Link->Seat()) { Shop->Leave(*Mine); Mine->Tell(TEXT("Somebody else was faster")); }
+		}
+	}
+	if (Sits.Where && (Theirs.Rest & 128)) Sits.Cutting = .1f;
 	if (const EJadeGun G = static_cast<EJadeGun>(FMath::Min<int32>(Theirs.Gun, JadeArms::Count - 1)); G != Want) Want = G;
 	bSpray = Gun == EJadeGun::Hose && Theirs.Spray > 0;
 	if (bSpray) { Wide = FMath::Clamp((Theirs.Spray - 1) * .01f, 0.f, 1.f); SprayTo = SprayTo.IsZero() ? FVector(Theirs.Hit) : FMath::VInterpTo(SprayTo, FVector(Theirs.Hit), Dt, 18.f); } else SprayTo = FVector::ZeroVector;
@@ -414,7 +444,7 @@ void AJadeCharacter::Wounds(float Dt)
 	}
 	else if (Down <= 0.f && Calm <= 0.f) Life = FMath::Min(100.f, Life + 30.f * Dt);
 	Lie = Ease(Lie, Down > 0.f && !Prone.On() ? 1.f : 0.f, Down > 0.f ? 7.f : 14.f, Dt);
-	if (!Car && !InSky() && !Deck.bOn && Prone.Shown <= 0.f) GetMesh()->SetRelativeRotation(FQuat(FRotator(0.f, -90.f, 0.f)) * FQuat(FVector::XAxisVector, -Lie * 1.5f));
+	if (!Car && !InSky() && !Deck.bOn && !Sits.Where && Prone.Shown <= 0.f) GetMesh()->SetRelativeRotation(FQuat(FRotator(0.f, -90.f, 0.f)) * FQuat(FVector::XAxisVector, -Lie * 1.5f));
 }
 
 // ---------------------------------------------------------------- how she moves
@@ -493,6 +523,7 @@ void AJadeCharacter::Animate(float Dt)
 	FJadePose P;
 	if (InSky()) { Soar(P); P.Sway = Sway; Anim->Pose = P; return; }
 	if (Deck.bOn) { Skated(P); P.Sway = Sway; Anim->Pose = P; return; }
+	if (Sits.Where) { Rested(P); P.Sway = Sway; Anim->Pose = P; return; }
 	const auto Loop = [this](const TCHAR* Name, float Weight, FJadeLayers& To, bool bCycle) { const UAnimSequence* A = Clip(Name); if (!A || Weight < .002f) return; const float Long = FMath::Max(.01f, A->GetPlayLength()); To.Add({ A, Weight, bCycle ? Phase * Long : FMath::Fmod(Clock, Long) }); };
 
 	if (Car)
@@ -677,10 +708,60 @@ void AJadeCharacter::Wear(int32 Which)
 	USkeletalMesh* Hanging = O.bSkirt ? Load(TEXT("_skirt")) : nullptr;
 	Skirt->SetSkinnedAssetAndUpdate(Hanging);
 	Skirt->SetVisibility(Hanging && Skirt->Hang(GetMesh(), Name));
+	Groom();
 	Counted();
 	if (bGuest) return;
 	GConfig->SetString(TEXT("Jade"), *(FString(TEXT("Outfit")) + Me().Name), O.Id, GGameUserSettingsIni);
 	GConfig->Flush(false, GGameUserSettingsIni);
+}
+
+void AJadeCharacter::Comb(int32 Style, int32 Shade)
+{
+	Style = FMath::Clamp(Style, 0, static_cast<int32>(UE_ARRAY_COUNT(JadeHairs::Styles)) - 1); Shade = FMath::Clamp(Shade, 0, static_cast<int32>(UE_ARRAY_COUNT(JadeHairs::Shades)) - 1);
+	if (Style == Cut && Shade == Tint) return;
+	Cut = Style; Tint = Shade;
+	Groom();
+	if (bGuest) return;
+	GConfig->SetString(TEXT("Jade"), *(FString(TEXT("Hair")) + Me().Name), JadeHairs::Styles[Cut].Id, GGameUserSettingsIni);
+	GConfig->SetString(TEXT("Jade"), *(FString(TEXT("HairColor")) + Me().Name), JadeHairs::Shades[Tint].Name, GGameUserSettingsIni);
+	GConfig->Flush(false, GGameUserSettingsIni);
+}
+
+void AJadeCharacter::Groom()
+{
+	if (Who < 0) return;
+	const JadeHairs::FHead& H = JadeHairs::Heads[Who];
+	const JadeHairs::FStyle& S = JadeHairs::Styles[Cut];
+	const JadeHairs::FShade& C = JadeHairs::Shades[Tint];
+	const FString Name = Cut ? FString::Printf(TEXT("%s_%s"), Me().Name, S.Id) : FString();
+	if (Hair->Name() != Name) Hair->Put(GetMesh(), Name);
+	const bool bNew = Hair->Worn();
+	Hair->SetVisibility(bNew && !bHeadOff);
+	TArray<FString> Old, Gone;
+	FString(H.Hide).ParseIntoArrayWS(Old); FString(H.Cut).ParseIntoArrayWS(Gone);
+	Pieces(GetMesh(), H.Hide, !bNew);
+	// the skin ends below the new hair, also the parts of it that belong to the clothes
+	for (USkeletalMeshComponent* On : { GetMesh(), Clothes.Get() })
+	{
+		On->EmptyOverrideMaterials();
+		if (!On->GetSkeletalMeshAsset()) continue;
+		const TArray<FName> Slots = On->GetMaterialSlotNames();
+		for (int32 I = 0; I < Slots.Num(); ++I)
+		{
+			const FString Slot = Slots[I].ToString();
+			if (bNew && Gone.Contains(Slot)) { if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Jade/Materials/%s/MI_%s_cut.MI_%s_cut"), Me().Name, *Slot, *Slot))) On->SetMaterial(I, M); }
+			else if (!bNew && Tint && Old.Contains(Slot))                    // their own hair in another color
+				if (UMaterialInstanceDynamic* M = On->CreateDynamicMaterialInstance(I))
+				{
+					const auto Deep = [](float V) { return FMath::Pow(V, 1.25f) * .8f; };
+					M->SetScalarParameterValue(TEXT("Painted"), 0.f);                // dark strands have no color left that could be changed
+					M->SetVectorParameterValue(TEXT("Color"), FLinearColor(Deep(C.Color.R), Deep(C.Color.G), Deep(C.Color.B)));
+				}
+		}
+	}
+	if (!bNew) return;
+	Hair->Paint(Tint ? C.Color : H.Own, S.Scalp, S.Rough);
+	Pieces(Hair, TEXT("hair_lining_d hair_lining_pixels hair_lining_robin"), !Clothes->GetSkeletalMeshAsset());   // nobody looks down into the collar of an outfit
 }
 
 void AJadeCharacter::Dress(bool bOn)
@@ -699,7 +780,7 @@ void AJadeCharacter::Swing(float Dt)
 	Flow = Ease(Flow, FMath::Clamp(.10f + Speed / 480.f, 0.f, 1.2f), 5.f, Dt);
 	if (FMath::Abs(Flow - FlowShown) > .015f) { FlowShown = Flow; Clothes->SetCustomPrimitiveDataFloat(0, Flow); Skirt->SetCustomPrimitiveDataFloat(0, Flow); }
 	const TConstArrayView<JadeOutfits::FOutfit> All = JadeOutfits::Of(FMath::Max(Who, 0));
-	if (All.IsValidIndex(Worn) && *All[Worn].Bag && bBagOff != (Car != nullptr)) { bBagOff = Car != nullptr; Pieces(Clothes, All[Worn].Bag, !bBagOff); Pieces(Skirt, All[Worn].Bag, !bBagOff); }
+	if (All.IsValidIndex(Worn) && *All[Worn].Bag && bBagOff != (Car != nullptr || Sits.Where != 0)) { bBagOff = Car != nullptr || Sits.Where != 0; Pieces(Clothes, All[Worn].Bag, !bBagOff); Pieces(Skirt, All[Worn].Bag, !bBagOff); }
 }
 
 void AJadeCharacter::HeadOff(bool bOff)
@@ -707,6 +788,7 @@ void AJadeCharacter::HeadOff(bool bOff)
 	if (bOff == bHeadOff) return;
 	bHeadOff = bOff;
 	if (bOff) GetMesh()->HideBoneByName(TEXT("Head"), PBO_None); else GetMesh()->UnHideBoneByName(TEXT("Head"));
+	if (Hair) Hair->SetVisibility(!bOff && Hair->Worn());
 }
 
 void AJadeCharacter::Tick(float Dt)
@@ -715,6 +797,7 @@ void AJadeCharacter::Tick(float Dt)
 	if (bGuest) { Follow(Dt); Aloft(Dt); }
 	Wounds(Dt);
 	Swing(Dt);
+	Wishing(Dt);
 	if (Car)
 	{
 		// into the seat in a third of a second, then she belongs to the car
@@ -752,6 +835,12 @@ void AJadeCharacter::Tick(float Dt)
 		Boards(Dt); Animate(Dt); Parts(); HeadOff(false);
 		return;                                               // also when she just got off: the same key would put her on it again
 	}
+	if (Sits.Where)
+	{
+		NearCar = nullptr;
+		Resting(Dt); Animate(Dt); Parts(); HeadOff(false);
+		return;
+	}
 	if (Deck.Loose >= 0.f || Deck.SaysLeft > 0.f || Deck.Lying > 0.f || (Plank && Plank->IsVisible())) Boards(Dt);
 	if (Play.Racket)
 	{
@@ -761,7 +850,7 @@ void AJadeCharacter::Tick(float Dt)
 		return;
 	}
 	if (!bGuest && !bDressing) Hands(Dt);
-	if (Car || Deck.bOn) return;
+	if (Car || Deck.bOn || Sits.Where) return;
 	Legs(Dt);
 	if (bGuest) CrawlShown(Dt);
 	Flatten(Dt);
@@ -788,6 +877,7 @@ void AJadeCharacter::CalcCamera(float Dt, FMinimalViewInfo& Out)
 	if (const AJadeBattle* Battle = AJadeBattle::Of(GetWorld())) if (const AJadeCharacter* Whom = Battle->Watching()) { WatchCamera(*Whom, Dt, Out); return; }
 	if (InSky()) { SkyCamera(Dt, Out); return; }
 	if (Deck.bOn) { SkateCamera(Dt, Out); return; }
+	if (Sits.Where) { SitCamera(Out); return; }
 	if (Play.bLed) if (AJadeTennis* Match = AJadeTennis::Of(GetWorld())) { Match->Shoot(Dt, Out); return; }
 	if (bDressing)
 	{

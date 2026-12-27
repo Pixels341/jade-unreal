@@ -1,0 +1,67 @@
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+goto -2600 700 100 0
+hands
+be 0
+wear 0
+orbit 150 -4 78 66 38
+comb 3 0
+wait 1.6
+shot h2-jade-pigtails
+comb 5 4
+wait 1.6
+shot h2-jade-bob
+comb 6 8
+wait 1.6
+shot h2-jade-pixie
+comb 7 0
+wait 1.6
+shot h2-jade-braids
+comb 10 1
+wait 1.6
+shot h2-jade-slick
+comb 12 14
+wait 1.6
+shot h2-jade-bun
+comb 0 8
+wait 1.6
+shot h2-jade-own-blonde
+be 1
+comb 2 5
+wait 1.8
+shot h2-d-ponytail
+comb 8 0
+wait 1.6
+shot h2-d-buzz
+comb 1 0
+wait 1.6
+shot h2-d-waves
+comb 0 11
+wait 1.6
+shot h2-d-own-pink
+be 2
+comb 10 0
+wait 1.8
+shot h2-pixels-slick
+comb 9 10
+wait 1.6
+shot h2-pixels-crop
+comb 0 14
+wait 1.6
+shot h2-pixels-own-blue
+comb 7 0
+wait 1.6
+shot h2-pixels-braids
+be 3
+comb 3 11
+wait 1.8
+shot h2-robin-pigtails
+comb 12 0
+wait 1.6
+shot h2-robin-bun
+comb 0 6
+wait 1.6
+shot h2-robin-own-copper
+quit

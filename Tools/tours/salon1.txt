@@ -1,0 +1,55 @@
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+be 0
+wear 0
+comb 1 0
+goto -700 -6200 110 180
+look 180 0
+wait 4
+shot sa-01-outside
+salon
+goto -1000 -6200 110 180
+look 180 0
+wait 2
+shot sa-02-door
+goto -1450 -6150 120 160
+look 160 -4
+wait 3
+shot sa-03-inside
+look 90 -4
+wait 1
+shot sa-04-chairs
+look -60 -4
+wait 1
+shot sa-05-other-side
+sit 1
+wait 3
+pace before
+wait 3
+pace mirror
+shot sa-06-sitting
+wish 4 8
+wait 2.5
+shot sa-07-moon
+turn 60 0
+wait 1
+shot sa-08-turned
+press RightMouseButton
+wait 1
+release RightMouseButton
+wait 1
+shot sa-09-chair-turned
+orbit 150 -4 90 66 40
+wait 1
+shot sa-10-close
+orbit
+press E
+wait .1
+release E
+wait 1.5
+where
+shot sa-11-up
+salon
+quit

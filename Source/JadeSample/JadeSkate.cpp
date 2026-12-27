@@ -47,7 +47,7 @@ namespace
 void AJadeCharacter::OnBoard()
 {
 	if (Deck.bOn) { OffBoard(); return; }
-	if (bGuest || Car || InSky() || Play.Racket || bDressing || Lying() || Flying() || Act == EJadeAct::Plant) return;
+	if (bGuest || Car || InSky() || Sits.Where || Play.Racket || bDressing || Lying() || Flying() || Act == EJadeAct::Plant) return;
 	if (AJadeLast::Of(GetWorld()) || AJadeBattle::Of(GetWorld()) || AJadeRace::Of(GetWorld())) { Tell(TEXT("No skateboard while a game is running"), 2.4f); return; }
 	if (Prone.On()) { ComeUp(); return; }
 	const FVector Foot = Feet();

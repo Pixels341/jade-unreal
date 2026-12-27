@@ -1,0 +1,52 @@
+# the barber shop with two players: this one watches
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 9
+press Escape
+release Escape
+wait .6
+press Two
+release Two
+wait .4
+press J
+release J
+wait .4
+press Four
+release Four
+wait .2
+press Eight
+release Eight
+wait .2
+press Two
+release Two
+wait .2
+press Six
+release Six
+wait .2
+press Escape
+release Escape
+meet
+be 2
+goto -1450 -6200 120 160
+look 60 -6
+wait 6
+other
+shot sg-01-sits
+wait 5
+shot sg-02-moon
+wait 5
+shot sg-03-curls
+sit 2
+wait 3
+shot sg-04-both
+wait 6
+press E
+wait .1
+release E
+wait 1
+other
+shot sg-05-up
+wait 1
+quit

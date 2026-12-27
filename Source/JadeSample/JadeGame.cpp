@@ -1,5 +1,7 @@
 #include "JadeGame.h"
 #include "JadeCar.h"
+#include "JadeHouse.h"
+#include "JadeHairs.h"
 #include "JadeCars.h"
 #include "JadeCharacter.h"
 #include "JadeOutfits.h"
@@ -46,6 +48,7 @@ void AJadeHUD::BeginPlay()
 	AJadeRange::Open(*GetWorld());
 	if (!AJadeMud::Of(this)) GetWorld()->SpawnActor<AJadeMud>();
 	if (!AJadeHose::Of(this)) GetWorld()->SpawnActor<AJadeHose>();
+	if (!AJadeSalon::Of(this)) GetWorld()->SpawnActor<AJadeSalon>();
 	UGameplayStatics::SetGamePaused(this, true);
 }
 
@@ -239,8 +242,8 @@ void AJadeHUD::Wardrobe(AJadeCharacter& Me, float W, float H, float K)
 	const auto Hit = [this](const FKey& Key) { return PlayerOwner->WasInputKeyJustPressed(Key); };
 	const TConstArrayView<JadeOutfits::FOutfit> All = JadeOutfits::Of(Me.Person());
 	const FLinearColor Pink(1.f, .45f, .62f, 1.f), Soft(1.f, 1.f, 1.f, .8f);
-	const float X = 90.f * K, Line = 36.f * K, Top = H * .5f - Line * All.Num() * .5f;
-	DrawRect(FLinearColor(0.f, 0.f, 0.f, .5f), 40.f * K, Top - 120.f * K, 430.f * K, Line * All.Num() + 235.f * K);
+	const float X = 90.f * K, Line = 36.f * K, Top = H * .5f - Line * All.Num() * .5f - 75.f * K;
+	DrawRect(FLinearColor(0.f, 0.f, 0.f, .5f), 40.f * K, Top - 120.f * K, 460.f * K, Line * All.Num() + 390.f * K);
 	Say(FString::Printf(TEXT("%s's clothes"), JadeMoves::Bodies[Me.Person()].Name), X, Top - 95.f * K, 1.9f * K, FLinearColor::White);
 	for (int32 I = 0; I < All.Num(); ++I)
 	{
@@ -248,8 +251,15 @@ void AJadeHUD::Wardrobe(AJadeCharacter& Me, float W, float H, float K)
 		if (bOn) DrawRect(Pink, X - 22.f * K, Top + Line * I + 5.f * K, 6.f * K, Line - 12.f * K);
 		Say(All[I].Name, X, Top + Line * I, (bOn ? 1.35f : 1.2f) * K, bOn ? Pink : Soft);
 	}
-	Say(TEXT("W S or wheel   Choose      A D   Turn"), X, Top + Line * All.Num() + 25.f * K, .95f * K, Soft);
-	Say(TEXT("1 - 4   Person      Enter   Done"), X, Top + Line * All.Num() + 60.f * K, .95f * K, Soft);
+	float Low = Top + Line * All.Num() + 14.f * K;
+	Say(FString::Printf(TEXT("Q E   Hair:  %s"), JadeHairs::Styles[Me.NextStyle()].Name), X, Low, 1.1f * K, FLinearColor::White);
+	Say(FString::Printf(TEXT("Z X   Color:  %s"), JadeHairs::Shades[Me.NextShade()].Name), X, Low + 34.f * K, 1.1f * K, FLinearColor::White);
+	Swatches(Me, Me.NextShade(), X, Low + 74.f * K, K);
+	Low += 170.f * K;
+	Say(TEXT("W S or wheel   Choose      A D   Turn"), X, Low, .95f * K, Soft);
+	Say(TEXT("1 - 4   Person      Enter   Done"), X, Low + 32.f * K, .95f * K, Soft);
+	const int32 Style = (Hit(EKeys::E) ? 1 : 0) - (Hit(EKeys::Q) ? 1 : 0), Shade = (Hit(EKeys::X) ? 1 : 0) - (Hit(EKeys::Z) ? 1 : 0);
+	if (Style || Shade) Me.WishHair(Me.NextStyle() + Style, Me.NextShade() + Shade, .12f);
 	const FKey Digits[] = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four };
 	for (int32 I = 0; I < FMath::Min(4, static_cast<int32>(UE_ARRAY_COUNT(JadeMoves::Bodies))); ++I) if (Hit(Digits[I])) { Me.Become(I); return; }
 	const int32 Step = (Hit(EKeys::S) || Hit(EKeys::Down) || Hit(EKeys::MouseScrollDown) || Hit(EKeys::Gamepad_DPad_Down) ? 1 : 0) - (Hit(EKeys::W) || Hit(EKeys::Up) || Hit(EKeys::MouseScrollUp) || Hit(EKeys::Gamepad_DPad_Up) ? 1 : 0);
@@ -383,6 +393,7 @@ void AJadeHUD::DrawHUD()
 	if (Game) { Last(*Game, W, H, K); return; }
 	if (Track) { Race(*Track, W, H, K); return; }
 	if (Battle) { Fight(*Battle, W, H, K); return; }
+	if (AJadeCharacter* Seated = Cast<AJadeCharacter>(PlayerOwner->GetPawn()); Seated && Seated->Sits.Where) { Salon(*Seated, W, H, K); return; }
 	if (const AJadeCharacter* Jade = Cast<AJadeCharacter>(PlayerOwner->GetPawn()))
 	{
 		if (const FJadeSkate& Board = Jade->Deck; Board.SaysLeft > 0.f && !Board.Says.IsEmpty())
@@ -406,6 +417,7 @@ void AJadeHUD::DrawHUD()
 			Say(TEXT("E   Play tennis"), W * .5f, H * .70f, 1.3f * K, White, true);
 			if (PlayerOwner->WasInputKeyJustPressed(EKeys::E)) { Pause(true); bCourt = true; Row = 0; Court.Read(); return; }
 		}
+		if (const AJadeSalon* Shop = AJadeSalon::Of(this); Shop && Shop->Free(*Jade) >= 0) Say(TEXT("E   Take a seat and get your hair done"), W * .5f, H * .70f, 1.3f * K, White, true);
 		if (const AJadeHose* Hose = AJadeHose::Of(this))
 		{
 			if (const TCHAR* What = Hose->Offers(*Jade); *What) Say(FString(TEXT("E   ")) + What, W * .5f, H * (Jade->Near() ? .665f : .70f), 1.3f * K, White, true);

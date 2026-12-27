@@ -1,5 +1,5 @@
 JADE SAMPLE FOR UNREAL ENGINE 5
-Four people (Jade, D, Pixels, Robin) with 65 outfits, twelve cars, a motorbike, a four-wheeler,
+Four people (Jade, D, Pixels, Robin) with 65 outfits and twelve hairstyles, twelve cars, a motorbike, a four-wheeler,
 a helicopter, a car that drives itself, a rifle, a pistol, a sniper rifle, a knife and a country three kilometers wide.
 
 
@@ -47,6 +47,10 @@ Battle    Space jumps out of the plane and then opens the parachute; A D steer, 
 royale    E takes what lies there; Esc then B opens the menu with the rules and your parachute,
           and leaves again; Esc then N starts a new round
 
+Barber    E in front of a chair sits down in it. W S or the wheel hairstyle, A D color, mouse look around,
+          hold the left or right mouse button to turn the chair, E stand up.
+          The wardrobe has hair too: Q E style, Z X color
+
 Hose      E takes it off the reel beside the paint shop and hangs it up again. Left mouse button
           water, right mouse button a wide spray; it reaches 27 meters
 
@@ -84,10 +88,11 @@ In:   four people with strands of hair and their own recorded movements,
       mud with footprints and ruts that makes people and vehicles dirty, and grass and the lake that clean people,
       a water hose beside the paint shop to wash vehicles and people,
       a skateboard and a skate park with a bowl, rails, stairs and points,
+      a barber shop you can walk into, with mirrors, twelve hairstyles and sixteen hair colors,
       driving on springs, the whole country with its coast, village, pier, lighthouse,
       woods and trails, grass that grows around you, sun, sky and clouds.
 Not:  mixing outfits,
-      the barber, bowling and the arcade.
+      bowling and the arcade.
 
 
 IF SOMETHING STOPS

@@ -1,0 +1,25 @@
+# how fast the barber shop runs: outside, inside, in the chair in front of the mirror
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+exec t.MaxFPS 0
+wait 3
+goto -700 -6200 110 180
+look 180 0
+wait 3
+pace x
+wait 3
+pace outside
+goto -1450 -6200 120 0
+look 0 0
+wait 2
+pace x
+wait 3
+pace inside, looking out
+sit 1
+wait 4
+pace x
+wait 4
+pace in the chair
+shot sa2-chair
+quit

@@ -74,3 +74,8 @@ new Take(.12).P('bandpass', 1900, 1.6, .03, .6).T('triangle', 520, 300, .04, .25
 { const round = (name, make, top) => { const secs = 4, n = secs * R, over = R / 2, raw = new Float32Array(n + over); make(raw); const t = new Take(secs); for (let i = 0; i < n; i++) { const k = i / over; t.a[i] = i < over ? raw[i] * Math.sqrt(k) + raw[n + i] * Math.sqrt(1 - k) : raw[i]; } t.save(name, top); };
   const hiss = (list) => (raw) => { const go = list.map(([kind, f, q, l]) => [filter(kind, f, q), l]); let slow = 0; for (let i = 0; i < raw.length; i++) { slow += ((rnd() * 2 - 1) - slow) * .0016; raw[i] = go.reduce((s, [g, l]) => s + g(rnd() * 2 - 1) * l, 0) * (1 + 5 * slow); } };
   round('Engine_sk_roll', hiss([['bandpass', 620, .6, 1], ['highpass', 2400, .7, .14], ['lowpass', 160, .7, .5]]), .6); round('Engine_sk_grind', hiss([['bandpass', 1400, 7, 1.4], ['bandpass', 2650, 9, .6], ['highpass', 2400, .7, .20], ['bandpass', 520, .8, .25]]), .6); }
+// the barber shop: scissors, the chair, the bell over the door
+{ const t = new Take(.18); for (const at of [0, .075]) t.P('highpass', 5200, .8, .035, .34, at).T('triangle', 4300, 3300, .030, .05, at + .012).P('bandpass', 3600, 6, .016, .30, at + .030); t.save('Snip', .55); }
+new Take(.4).P('lowpass', 420, .7, .26, .30).P('bandpass', 1100, 1, .30, .05, .03).save('Sit', .5);
+{ const t = new Take(1.5); for (const [f, a, at] of [[2093, .16, 0], [2637, .11, .05], [2349, .13, .22]]) t.T('sine', f, f * .999, 1.1, a, at).T('sine', f * 2.76, f * 2.75, .35, a * .4, at); t.save('Bell', .45); }
+new Take(.16).P('bandpass', 2600, 2, .035, .5).P('bandpass', 1500, 2, .05, .4, .055).T('triangle', 340, 190, .05, .12, .05).save('Latch', .5);

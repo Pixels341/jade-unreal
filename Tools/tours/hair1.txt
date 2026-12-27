@@ -1,0 +1,48 @@
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+goto -2600 700 100 0
+hands
+be 0
+comb 0 0
+wait 2
+orbit 150 -4 60 74 36
+wait 1
+shot hr-01-jade-own
+comb 1 0
+wait 2
+shot hr-02-jade-waves
+orbit 60 -4 90 60 38
+wait 1
+shot hr-03-jade-waves-side
+comb 2 0
+wait 2
+orbit 130 -4 55 74 36
+wait 1
+shot hr-04-jade-pony
+be 1
+comb 9 0
+wait 2
+orbit 110 -4 55 82 36
+wait 1.5
+shot hr-05-d-crop
+comb 0 0
+wait 1
+shot hr-06-d-own
+be 2
+comb 11 0
+wait 2
+orbit 160 -4 90 72 36
+wait 1.5
+shot hr-07-pixels-curls
+be 3
+comb 4 8
+wait 2
+orbit 130 -4 90 66 36
+wait 1.5
+shot hr-08-robin-moon
+orbit 10 -4 130 40 46
+wait 1.5
+shot hr-09-robin-moon-back
+quit

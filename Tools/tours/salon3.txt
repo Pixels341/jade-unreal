@@ -1,0 +1,47 @@
+# what costs time in the barber shop: one thing after another switched off
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+exec t.MaxFPS 0
+wait 3
+goto -1450 -6200 120 0
+look 0 0
+wait 4
+pace x
+wait 2.5
+pace all
+exec ShowFlag.PointLights 0
+wait 1
+pace x
+wait 2.5
+pace without-lamps
+exec ShowFlag.PointLights 1
+exec ShowFlag.LumenReflections 0
+wait 1
+pace x
+wait 2.5
+pace without-reflections
+exec ShowFlag.LumenReflections 1
+exec ShowFlag.LumenGlobalIllumination 0
+wait 1
+pace x
+wait 2.5
+pace without-bounced-light
+exec ShowFlag.LumenGlobalIllumination 1
+exec ShowFlag.SkeletalMeshes 0
+wait 1
+pace x
+wait 2.5
+pace without-people
+exec ShowFlag.SkeletalMeshes 1
+comb 0 0
+wait 2
+pace x
+wait 2.5
+pace own-hair
+exec ShowFlag.Translucency 0
+wait 1
+pace x
+wait 2.5
+pace without-glass
+quit

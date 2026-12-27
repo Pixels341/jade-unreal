@@ -1,6 +1,7 @@
 #include "JadeTour.h"
 #include "JadeGame.h"
 #include "JadeCar.h"
+#include "JadeHouse.h"
 #include "JadeCharacter.h"
 #include "JadeHose.h"
 #include "JadeLink.h"
@@ -92,6 +93,10 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 	else if (Verb == TEXT("goto") && Who) Who->SetActorLocationAndRotation(FVector(Number(1), Number(2), Number(3)), FRotator(0.f, Number(4), 0.f), false, nullptr, ETeleportType::TeleportPhysics);
 	else if (Verb == TEXT("be") && Jade) Jade->Become(FMath::RoundToInt(Number(1)));
 	else if (Verb == TEXT("wear") && Jade) Jade->Wear(FMath::RoundToInt(Number(1)));
+	else if (Verb == TEXT("comb") && Jade) Jade->Comb(FMath::RoundToInt(Number(1)), FMath::RoundToInt(Number(2)));
+	else if (Verb == TEXT("wish") && Jade) { Jade->WishHair(FMath::RoundToInt(Number(1)), FMath::RoundToInt(Number(2)), .65f); Jade->Sits.Cutting = 1.3f; }
+	else if (Verb == TEXT("sit") && Jade) { if (AJadeSalon* Shop = AJadeSalon::Of(this)) { Jade->SetActorLocation(Shop->Seat(FMath::RoundToInt(Number(1)) - 1) + FVector(80., 0., 90.), false, nullptr, ETeleportType::TeleportPhysics); const bool bSat = Shop->Use(*Jade); Note(FString::Printf(TEXT("sat down %d, "), bSat ? 1 : 0) + Shop->Note()); } }
+	else if (Verb == TEXT("salon")) { if (const AJadeSalon* Shop = AJadeSalon::Of(this)) Note(Shop->Note()); }
 	else if (Verb == TEXT("side") && Jade) Jade->DressTurn = Number(1);
 	else if (Verb == TEXT("shot")) { FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Tour") / W[1] + TEXT(".png")), true, false); Wait = .25f; }
 	else if (Verb == TEXT("dirt") && Who)                          // how high feet or wheels stand over the mud, and how dirty everything is

@@ -816,6 +816,10 @@
    "loop": true,
    "metres": 0,
    "speed": 0
+  },
+  "chair_sit": {
+   "seconds": 2.7,
+   "loop": true
   }
  },
  "bones": [

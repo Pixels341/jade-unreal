@@ -60,6 +60,8 @@ private:
 	FString Heard;
 	float Fresh = 0.f;
 	void Prepare(float W, float H, float K);
+	void Salon(AJadeCharacter& Me, float W, float H, float K);
+	void Swatches(const AJadeCharacter& Me, int32 On, float X, float Y, float K);
 	void Pause(bool bOn);
 	void Say(const FString& Text, float X, float Y, float Size, const FLinearColor& Color, bool bMiddle = false);
 };

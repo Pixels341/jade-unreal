@@ -1,4 +1,4 @@
-// node bake.mjs helper.mjs plain|rifle|jog|seat|ride|arms|low|air|tennis|skate jade|d|pixels|robin : records the game's own movements bone by bone, so that Unreal can play them.
+// node bake.mjs helper.mjs plain|rifle|jog|seat|ride|arms|low|air|tennis|skate|chair jade|d|pixels|robin : records the game's own movements bone by bone, so that Unreal can play them.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'; import { join, resolve } from 'node:path'; import { pathToFileURL } from 'node:url'; import { Reader } from './glb.mjs';
 const here = import.meta.dirname, out = resolve(here, '../../Import'), game = resolve(here, '../../../JadeWalk'), { begin } = await import(pathToFileURL(process.argv[2])), set = process.argv[3] ?? 'plain', T = Date.now(), id = process.argv[4] ?? 'jade', moves = id === 'jade' ? join(out, 'moves') : join(out, 'moves', id); mkdirSync(moves, { recursive: true });
 const r = new Reader(join(game, { jade: 'Jade-1.7.vrm', d: 'D-1.4.vrm', pixels: 'Pixels-1.3.vrm', robin: 'Robin-1.0.vrm' }[id])), joints = r.j.skins[0].joints.map((i) => r.j.nodes[i].name), clean = (n) => n.replace(/\s/g, '_').replace(/[[\].:/]/g, ''), D = '__app.drive', clips = {};
@@ -67,6 +67,10 @@ try {
       await A.ev(`(()=>{${D}.walk.sky.want=${JSON.stringify(list[0])};return 1})()`); await A.W(900); await rec('sk_push' + end, 2); await A.ev('window.__turns=null;1');
     }
     await A.shot('skate-' + id); await A.ev(`${D}.walk.sky.go(null);1`);
+  }
+  if (set === 'chair') {   // in the barber's chair: upright, the hands on the arm rests, the feet on the foot rest
+    await A.ev(`(()=>{const d=${D},L=d.map.sites.find(s=>s.id==='salon'),r=d.walk.root;r.position.copy(L.spot(-2.45,-.8,.15));r.updateMatrixWorld(true);return 1})()`); await A.until(`!!${D}.venues.barber.lot`, 40000); await A.W(800);
+    await A.ev(`(()=>{const b=${D}.venues.barber;b.camera=()=>40;b.sit(0);return 1})()`); await A.until(`${D}.venues.barber.seat===0`, 20000); await A.W(1600); await rec('chair_sit', 3); await A.shot('chair-' + id); await A.ev(`${D}.venues.barber.leave(true);1`);
   }
   if (set === 'tennis') {   // on the court: waiting, running, throwing the ball up, and every stroke with the ball where it is met best. The racket goes where the weapon is otherwise
     await A.ev(`(()=>{const t=${D}.tennis;t.begin({kind:'cpu',length:'short',level:'easy',mine:0,first:0});return 1})()`); await A.until(`${D}.tennis.on&&!${D}.tennis.busy&&${D}.state==='seat'`, 45000); await A.W(600);

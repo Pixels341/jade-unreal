@@ -222,6 +222,22 @@ def mired(s, color, rough):
     return s.code('return A.rgb;', dict(A=(both, ''))), s.code('return A.w;', dict(A=(both, '')), 1)
 
 
+def ending(s, always=False):
+    """Skin and scraps of the old hair that end below a hairstyle: only in the twins whose names end in _cut."""
+    place = s.add('VertexInterpolator', -900)
+    mel.connect_material_expressions(s.add('PreSkinnedPosition', -1500), '', place, '')
+    plan = s.add('TextureObjectParameter', -1500, parameter_name='CutMap', texture=eas.load_asset(PLAIN), sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+    both = s.code(text('cut.hlsl'), dict(P=(place, ''), Map=(plan, ''), From=(s.vector('CutFrom', (0, 0, 0, 0)), 'RGB'), Dim=(s.vector('CutDim', (1, 1, 1, 1)), 'RGBA'), Step=(s.scalar('CutStep', 1.0), ''), Rows=(s.scalar('CutRows', 1.0), '')), 2)
+    # where the new skin runs out it leaves single dots empty, and exactly those are drawn here
+    mask = s.code('return Both.x > 0.5 || Both.y > 0.01 + 0.98 * InterleavedGradientNoise(Parameters.SvPosition.xy, View.StateFrameIndexMod8) ? 0.0 : 1.0;', dict(Both=(both, '')), 1)
+    if not always:
+        w = s.add('StaticSwitchParameter', -200, parameter_name='Cut', default_value=False)
+        mel.connect_material_expressions(mask, '', w, 'True')
+        mel.connect_material_expressions(s.add('Constant', -400, r=1.0), '', w, 'False')
+        mask = w
+    s.out(mask, '', 'OPACITY_MASK')
+
+
 def masters():
     U, S = unreal, {}
     # white as a plain number, not as a color: the placeholder for pictures that hold measures
@@ -287,6 +303,7 @@ def masters():
     color, rough = soiled(s, (clean, ''), (s.scalar('Roughness', .8), ''))
     s.out(color, '', 'BASE_COLOR'); s.out(rough, '', 'ROUGHNESS')
     s.out(s.scalar('Soft', .8), '', 'OPACITY')   # how much light spreads under the skin
+    ending(s)
     S['skin'] = s.finish('SKELETAL_MESH', 'MORPH_TARGETS')
 
     # her one picture holds skin and clothes: only what has the colour of skin lets light through
@@ -303,6 +320,7 @@ def masters():
     s.out(s.code('return M.b * 0.6 * Metal;', dict(M=(mix, 'RGB'), Metal=(s.scalar('Metal', 1.0), '')), 1), '', 'METALLIC')
     s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
     s.out(s.code('return 0.8 * Skin;', dict(Skin=(skin, '')), 1), '', 'OPACITY')
+    ending(s)
     S['body'] = s.finish('SKELETAL_MESH', 'MORPH_TARGETS')
 
     # sleeves and gloves that go with the dyed clothes
@@ -340,6 +358,38 @@ def masters():
     s.out(s.scalar('Shine', .25), '', 'SPECULAR')
     s.out(s.code(RELIEF, dict(N=(s.picture('Relief', BUMP, relief=True), 'RGB'), S=(s.scalar('ReliefStrength', 1.0), ''))), '', 'NORMAL')
     S['dead'] = s.finish('SKELETAL_MESH')
+
+    # a new head of hair (JadeHair.cpp): every strand is a ribbon that knows its own number, its place along the strand and how far it can swing.
+    # The hair's own numbers: its color, how much of it shows on the skin, how it lags behind, the wind in it, the middle of the head and how that turns
+    own = lambda s, n, name, kind='VectorParameter': s.add(kind, -1500, parameter_name=name, use_custom_primitive_data=True, primitive_data_index=n, default_value=U.LinearColor(0, 0, 0, 0) if kind[0] == 'V' else 0.0)
+    s = Sheet('M_Strand', two_sided=True, blend_mode=U.BlendMode.BLEND_MASKED, shading_model=U.MaterialShadingModel.MSM_HAIR, tangent_space_normal=True)
+    v = s.add('VertexColor', -1000)
+    many, along = (s.add('TextureCoordinate', -1400, coordinate_index=1), ''), (s.add('TextureCoordinate', -1400), '')
+    # every ribbon is three fine hairs side by side, each a little lighter or darker; far away they run together
+    s.out(s.code('float lane = floor(UV.x * 2.999), tone = frac(sin(Own.x * 917.3 + lane * 37.7 + Own.y * 151.1) * 43758.5); return saturate(Hair.rgb * 1.5 * pow(max(Vertex.rgb, 0.0), 1.1) * lerp(0.55, 1.35, tone) * lerp(0.5, 1.0, smoothstep(0.0, 0.4, UV.y)));', dict(Hair=(own(s, 0, 'HairColor'), 'RGBA'), Vertex=(v, ''), UV=along, Own=many)), '', 'BASE_COLOR')
+    s.out(s.code('float x = UV.x * 3.0, f = abs(frac(x) - 0.5) * 2.0, fine = fwidth(x); return max(smoothstep(0.35, 0.8, fine), f < lerp(0.86, 0.5, UV.y) ? 1.0 : 0.0);', dict(UV=along), 1), '', 'OPACITY_MASK')
+    s.out(s.code('return clamp(R + (Own.x - 0.5) * 0.12, 0.2, 0.9);', dict(R=(own(s, 12, 'HairRough', 'ScalarParameter'), ''), Own=many), 1), '', 'ROUGHNESS')
+    s.out(s.scalar('Shine', .2), '', 'SPECULAR')   # more makes black hair gray in the sun
+    s.out(s.scalar('Scatter', .2), '', 'METALLIC')
+    s.out(s.code('return normalize(float3((Own.x - 0.5) * 0.10, 1.0, 0.0));', dict(Own=many)), '', 'NORMAL')
+    s.out(s.code('float r = Own.x; float3 d = Sway.xyz * (0.55 + 0.9 * r) + float3(0.7, 1.0, 0.4) * Sway.w * sin(T * (9.0 + 8.0 * r) + r * 40.0 + UV.y * 3.0) + cross(float3(0, 0, Crown.w), P - Crown.xyz) * (0.5 + r); return d * Flex;', dict(
+        Own=many, UV=(s.add('TextureCoordinate', -1400), ''), T=(s.add('Time', -1400), ''), P=(s.add('WorldPosition', -1400, world_position_shader_offset=U.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS), ''), Sway=(own(s, 4, 'HairSway'), 'RGBA'), Crown=(own(s, 8, 'HairCrown'), 'RGBA'), Flex=(v, 'A'))), '', 'WORLD_POSITION_OFFSET')
+    S['strand'] = s.finish('SKELETAL_MESH')
+
+    # the skin that was missing below the old hair, tinted where the new hair grows; at its rim it runs out over the old skin
+    s = Sheet('M_Scalp', two_sided=True, blend_mode=U.BlendMode.BLEND_MASKED, shading_model=U.MaterialShadingModel.MSM_SUBSURFACE_PROFILE)
+    v = s.add('VertexColor', -1000)
+    s.out(s.code('float3 c = pow(max(Vertex.rgb, 0.0), Power * (1.0 + Depth)); float t = UV.x * Hair.a; return pow(max(c, 1e-4), 1.0 - t) * pow(max(Hair.rgb * 0.62, 0.002), t);', dict(Vertex=(v, ''), Power=(s.scalar('Power', 0.91), ''), Depth=(s.scalar('Depth', 0.0), ''), UV=(s.add('TextureCoordinate', -1400), ''), Hair=(own(s, 0, 'HairColor'), 'RGBA'))), '', 'BASE_COLOR')
+    s.out(s.scalar('Roughness', .62), '', 'ROUGHNESS')
+    s.out(s.scalar('Soft', .8), '', 'OPACITY')
+    s.out(s.code('float n = InterleavedGradientNoise(Parameters.SvPosition.xy, View.StateFrameIndexMod8); return A > 0.01 + 0.98 * n ? 1.0 : 0.0;', dict(A=(v, 'A')), 1), '', 'OPACITY_MASK')
+    S['scalp'] = s.finish('SKELETAL_MESH')
+
+    # the fine edge of the old hair on the forehead and the brows beside it
+    s = Sheet('M_Fringe', two_sided=True, blend_mode=U.BlendMode.BLEND_MASKED)
+    common(s)
+    ending(s, True)
+    S['fringe'] = s.finish('SKELETAL_MESH')
 
     # smoke, dust, sparks and fire (JadeFx.cpp): each little sheet brings its own color, strength, glow and pattern
     s = Sheet('M_Puff', blend_mode=U.BlendMode.BLEND_TRANSLUCENT, two_sided=True, translucency_lighting_mode=U.TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL)
@@ -733,6 +783,8 @@ def moves():
         unreal.InterchangeManager.get_interchange_manager_scripted().import_asset(work, unreal.InterchangeManager.create_source_data(file), how)
         for a in [eas.load_asset(n) for n in eas.list_assets(work, True, False)]:
             clip = next((c for c in sorted(clips, key=len, reverse=True) if isinstance(a, unreal.AnimSequence) and (a.get_name() == c or a.get_name().endswith(c))), None)
+            left = [c for c in clips if not whole(folder + '/' + c)]
+            if not clip and isinstance(a, unreal.AnimSequence) and len(left) == 1: clip = left[0]   # one alone is named after its file
             if clip: eas.save_loaded_asset(move(a, folder + '/' + clip), False)
             else: note('%s: %s is not a movement' % (name, a.get_name()))
         missing = [c for c in clips if not whole(folder + '/' + c)]
@@ -767,6 +819,76 @@ def outfits(S, pics):
                 continue
             skeleton = mesh.get_editor_property('skeleton')
             if skeleton: eas.save_loaded_asset(move(skeleton, path + 'Bones'), False)   # the game goes by the names of the bones
+            mesh = move(mesh, path)
+            dress(mesh, mats, True)
+            eas.save_loaded_asset(mesh, False)
+            came = mesh = skeleton = None
+            unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), 'obj gc')
+
+
+def hairs(S):
+    """The hairstyles: one model for everybody and every style, and the twins of the skins that end below them."""
+    if not os.path.isdir(os.path.join(IMPORT, 'hair')): return   # too big for the repository; Tools/from-game/hair.mjs makes them
+    j = read('hair.json')
+    pics = pictures({p['picture']: (p['picture'] + '.png', True, False) for p in j['people'].values()})
+    looks = {'hair_band': dict(color=[.0052, .0052, .0060], rough=.8, two=True)}
+    for who, p in j['people'].items():
+        t = pics[p['picture']]
+        put(t, filter=unreal.TextureFilter.TF_BILINEAR, address_x=unreal.TextureAddress.TA_CLAMP, address_y=unreal.TextureAddress.TA_CLAMP, mip_gen_settings=unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS, never_stream=True)
+        eas.save_loaded_asset(t, False)
+        folder, known, box = GAME + '/Materials/' + p['name'], read(who + '.json')['looks'], p['box']
+        for n in p['cut']:
+            path, base = '%s/MI_%s_cut' % (folder, n), eas.load_asset('%s/MI_%s' % (folder, n))
+            i = eas.load_asset(path) if eas.does_asset_exist(path) else tools.create_asset('MI_%s_cut' % n, folder, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+            mel.clear_all_material_instance_parameters(i)
+            l = known[n]
+            if l['type'] == 'hair':
+                mel.set_material_instance_parent(i, S['fringe'])
+                mel.set_material_instance_vector_parameter_value(i, 'Color', unreal.LinearColor(*l['color'], 1))
+                mel.set_material_instance_scalar_parameter_value(i, 'Painted', 1.0 if l.get('painted') else 0.0)
+                mel.set_material_instance_scalar_parameter_value(i, 'Roughness', l.get('rough', .8))
+                if l.get('map'): mel.set_material_instance_texture_parameter_value(i, 'Map', eas.load_asset(GAME + '/Pictures/' + l['map']))
+            else:
+                mel.set_material_instance_parent(i, base)
+                o = i.get_editor_property('base_property_overrides'); put(o, override_blend_mode=True, blend_mode=unreal.BlendMode.BLEND_MASKED); i.set_editor_property('base_property_overrides', o)
+                mel.set_material_instance_static_switch_parameter_value(i, 'Cut', True)
+            mel.set_material_instance_texture_parameter_value(i, 'CutMap', t)
+            mel.set_material_instance_vector_parameter_value(i, 'CutFrom', unreal.LinearColor(*box['from'], 0))
+            mel.set_material_instance_vector_parameter_value(i, 'CutDim', unreal.LinearColor(*box['dim'], box['cols']))
+            mel.set_material_instance_scalar_parameter_value(i, 'CutStep', box['step'])
+            mel.set_material_instance_scalar_parameter_value(i, 'CutRows', box['rows'])
+            mel.update_material_instance(i)
+            eas.save_loaded_asset(i, False)
+        if p['brows']: looks['hair_brows_' + who] = dict(color=[c * 1.6 for c in p['brows']], rough=.6, two=True)
+        if p['lining']: looks['hair_lining_' + who] = dict(color=p['lining'], rough=1.0, two=True)
+    mats, folder = surfaces(looks, S, {}, 'Hair'), GAME + '/Materials/Hair'
+    for name, kind, depth in [('hair_strands', 'strand', None)] + [('hair_scalp_' + who, 'scalp', 0.0 if who == 'jade' else .5) for who in j['people']]:
+        path = '%s/MI_%s' % (folder, name)
+        i = eas.load_asset(path) if eas.does_asset_exist(path) else tools.create_asset('MI_' + name, folder, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(i, S[kind])
+        if depth is not None: mel.set_material_instance_scalar_parameter_value(i, 'Depth', depth)
+        mel.update_material_instance(i)
+        eas.save_loaded_asset(i, False)
+        mats[name] = i
+    data = os.path.join(ROOT, 'Content', 'Jade', 'Skirts')
+    os.makedirs(data, exist_ok=True)
+    for f in os.listdir(os.path.join(IMPORT, 'skirts')): shutil.copy2(os.path.join(IMPORT, 'skirts', f), data)
+    left, some = int(os.environ.get('JADE_BATCH', '999')), os.environ.get('JADE_HAIR', '').split()   # JADE_HAIR: only these, like jade-waves
+    for who, p in j['people'].items():
+        for style in j['styles']:
+            name = '%s_%s' % (p['name'], style)
+            path = '%s/Hair/%s' % (GAME, name)
+            if some and '%s-%s' % (who, style) not in some: continue
+            if (KEEP and eas.does_asset_exist(path)) or not os.path.exists(os.path.join(IMPORT, 'hair', '%s-%s.glb' % (who, style))): continue
+            if left < 1: return note('hairstyles are still missing from %s on' % name)
+            left -= 1
+            came = model(os.path.join(IMPORT, 'hair', '%s-%s.glb' % (who, style)), '%s/_Work/Hair_%s' % (GAME, name), True)
+            mesh = next((a for a in came if isinstance(a, unreal.SkeletalMesh)), None)
+            if not mesh:
+                note('hair %s did not come out of the file' % name)
+                continue
+            skeleton = mesh.get_editor_property('skeleton')
+            if skeleton: eas.save_loaded_asset(move(skeleton, path + 'Bones'), False)
             mesh = move(mesh, path)
             dress(mesh, mats, True)
             eas.save_loaded_asset(mesh, False)
@@ -960,6 +1082,31 @@ def last_stop():
     if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
 
 
+def rooms():
+    """The insides of the houses one can walk into (Tools/from-game/rooms.mjs), and what their mirrors are made of."""
+    s = Sheet('M_Mirror', shading_model=unreal.MaterialShadingModel.MSM_UNLIT)
+    m = s.picture('Map', None, flat=True)   # a picture the game itself takes, in the light as it is
+    s.out(s.code('return Map.rgb * float3(.92, .95, .94);', dict(Map=(m, 'RGB'))), '', 'EMISSIVE_COLOR')
+    s.finish()
+    looks, folder = read('land.json')['looks'], GAME + '/Room'
+    mats = {n: eas.load_asset('%s/Materials/Land/MI_%s' % (GAME, n)) for n in looks}
+    for name, needs in read('rooms.json')['models'].items():
+        for n in needs:
+            if not mats.get(n): note('%s: no surface %s' % (name, n))
+        path, clear = os.path.join(IMPORT, 'models/room', name + '.glb'), [k for k in needs if looks.get(k, {}).get('clear')]
+        if clear and len(clear) < len(needs):
+            body, glass = split(path, clear)
+            still(body, folder, name, mats); still(glass, folder, name + '_glass', mats, nanite=False)
+        else: still(path, folder, name, mats, nanite=not clear)
+        tidy_up()
+    world = os.path.join(ROOT, 'Content/Jade/World')
+    os.makedirs(world, exist_ok=True)
+    for n in os.listdir(os.path.join(IMPORT, 'world')):
+        if n.startswith('house_'): shutil.copyfile(os.path.join(IMPORT, 'world', n), os.path.join(world, n))
+    sounds()
+    eas.save_directory(GAME + '/Materials', True, True)
+
+
 def race_track():
     """The race circuit: its models, its sounds, and the list of what stands where, which the game reads by itself."""
     track, meshes = read('track.json'), {}
@@ -982,9 +1129,17 @@ def race_track():
 def run():
     if os.environ.get('JADE_ONLY') == 'guns': return guns()
     if os.environ.get('JADE_ONLY') == 'sky': return sky()
+    if os.environ.get('JADE_ONLY') == 'hair':
+        hairs(masters())
+        if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
+        return
     if os.environ.get('JADE_ONLY') == 'last': return last_stop()
     if os.environ.get('JADE_ONLY') == 'mud': return mud()
     if os.environ.get('JADE_ONLY') == 'moves': return moves()
+    if os.environ.get('JADE_ONLY') == 'rooms':
+        moves(); rooms()
+        if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
+        return
     if os.environ.get('JADE_ONLY') == 'track': return race_track()
     if os.environ.get('JADE_ONLY') == 'skin':   # one material after a change
         wardrobe = read('outfits.json')
@@ -1031,6 +1186,7 @@ def run():
         slow.enter_progress_frame(1, 'Jade, car and rifle')
         for who in people: person(who, S, pics)
         if wardrobe: outfits(S, pics)
+        hairs(S)
         mats = surfaces(models['looks'], S, pics, 'Models')
         if os.environ.get('JADE_ONLY') == 'surfaces':   # only how everything looks, no models and no map
             surfaces(land['looks'], S, pics, 'Land')
@@ -1045,6 +1201,7 @@ def run():
         slow.enter_progress_frame(1, 'Map')
         if meshes is not None: level(land, meshes)
         race_track()
+        rooms()
     if eas.does_directory_exist(GAME + '/_Work'): eas.delete_directory(GAME + '/_Work')
     eas.save_directory(GAME, False, True)
 

@@ -1,0 +1,45 @@
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+goto -2600 700 100 0
+hands
+orbit 150 -4 78 84 38
+be 1
+comb 2 5
+wait 1.8
+shot h4-d-ponytail
+comb 8 0
+wait 1.6
+shot h4-d-buzz
+comb 1 0
+wait 1.6
+shot h4-d-waves
+comb 0 11
+wait 1.6
+shot h4-d-own-pink
+be 2
+comb 10 0
+wait 1.8
+shot h4-pixels-slick
+comb 9 10
+wait 1.6
+shot h4-pixels-crop
+comb 0 14
+wait 1.6
+shot h4-pixels-own-blue
+comb 7 0
+wait 1.6
+shot h4-pixels-braids
+be 3
+orbit 150 -4 78 76 38
+comb 3 11
+wait 1.8
+shot h4-robin-pigtails
+comb 12 0
+wait 1.6
+shot h4-robin-bun
+comb 0 6
+wait 1.6
+shot h4-robin-own-copper
+quit
