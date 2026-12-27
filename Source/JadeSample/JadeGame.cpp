@@ -1,4 +1,5 @@
 #include "JadeGame.h"
+#include "JadeArcade.h"
 #include "JadeCar.h"
 #include "JadeHouse.h"
 #include "JadeHairs.h"
@@ -49,6 +50,7 @@ void AJadeHUD::BeginPlay()
 	if (!AJadeMud::Of(this)) GetWorld()->SpawnActor<AJadeMud>();
 	if (!AJadeHose::Of(this)) GetWorld()->SpawnActor<AJadeHose>();
 	if (!AJadeSalon::Of(this)) GetWorld()->SpawnActor<AJadeSalon>();
+	if (!AJadeArcade::Of(this)) GetWorld()->SpawnActor<AJadeArcade>();
 	UGameplayStatics::SetGamePaused(this, true);
 }
 
@@ -393,7 +395,7 @@ void AJadeHUD::DrawHUD()
 	if (Game) { Last(*Game, W, H, K); return; }
 	if (Track) { Race(*Track, W, H, K); return; }
 	if (Battle) { Fight(*Battle, W, H, K); return; }
-	if (AJadeCharacter* Seated = Cast<AJadeCharacter>(PlayerOwner->GetPawn()); Seated && Seated->Sits.Where) { Salon(*Seated, W, H, K); return; }
+	if (AJadeCharacter* Seated = Cast<AJadeCharacter>(PlayerOwner->GetPawn()); Seated && Seated->Sits.Where) { if (AJadeArcade::Here(Seated->Sits.Where)) Arcade(*Seated, W, H, K); else Salon(*Seated, W, H, K); return; }
 	if (const AJadeCharacter* Jade = Cast<AJadeCharacter>(PlayerOwner->GetPawn()))
 	{
 		if (const FJadeSkate& Board = Jade->Deck; Board.SaysLeft > 0.f && !Board.Says.IsEmpty())
@@ -418,6 +420,7 @@ void AJadeHUD::DrawHUD()
 			if (PlayerOwner->WasInputKeyJustPressed(EKeys::E)) { Pause(true); bCourt = true; Row = 0; Court.Read(); return; }
 		}
 		if (const AJadeSalon* Shop = AJadeSalon::Of(this); Shop && Shop->Free(*Jade) >= 0) Say(TEXT("E   Take a seat and get your hair done"), W * .5f, H * .70f, 1.3f * K, White, true);
+		if (const AJadeArcade* Hall = AJadeArcade::Of(this)) if (const TCHAR* What = Hall->Offers(*Jade); *What) Say(FString(TEXT("E   ")) + What, W * .5f, H * .70f, 1.3f * K, White, true);
 		if (const AJadeHose* Hose = AJadeHose::Of(this))
 		{
 			if (const TCHAR* What = Hose->Offers(*Jade); *What) Say(FString(TEXT("E   ")) + What, W * .5f, H * (Jade->Near() ? .665f : .70f), 1.3f * K, White, true);

@@ -3,6 +3,7 @@
 #include "JadeCrowd.h"
 #include "JadeFx.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Components/BoxComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/StaticMeshComponent.h"
@@ -44,7 +45,29 @@ void AJadeHouse::BeginPlay()
 	SetActorTransform(FTransform(FRotator(0., -90., 0.), FVector(At[0], At[1], At[2]) * 100.));
 	Half = J->GetNumberField(TEXT("half")); Deep = J->GetNumberField(TEXT("deep")); Top = J->GetNumberField(TEXT("top")); Floor = J->GetNumberField(TEXT("floor"));
 	Door = FVector(D[0], D[1], D[2]); Stations = Row(TEXT("stations"));
-	Put(TEXT("Room"), Id + TEXT("in"), true);
+	// a big hall says itself where one cannot walk; a small house is as solid as it looks
+	const TArray<TSharedPtr<FJsonValue>>* Lights1 = nullptr;
+	const bool bHall = J->TryGetArrayField(TEXT("lamps"), Lights1) && Lights1->Num() > 0;
+	Put(TEXT("Room"), Id + TEXT("in"), !bHall);
+	if (bHall)
+	{
+		for (const TSharedPtr<FJsonValue>& V : *Lights1)
+		{
+			const TArray<TSharedPtr<FJsonValue>>& L = V->AsArray();
+			if (L.Num() >= 6) Lamps.Add({ FVector(L[0]->AsNumber(), L[2]->AsNumber(), L[1]->AsNumber()), static_cast<float>(L[3]->AsNumber()), static_cast<float>(L[4]->AsNumber()), L.Num() > 6, FLinearColor(FColor::FromHex(L[5]->AsString())) });
+		}
+		const auto Solid = [this](const FVector& A, const FVector& B)
+		{
+			UBoxComponent* C = NewObject<UBoxComponent>(this);
+			C->SetMobility(EComponentMobility::Movable); C->SetupAttachment(RootComponent);
+			C->SetBoxExtent((B - A).GetAbs() * 50.); C->SetRelativeLocation((A + B) * 50.);
+			C->SetCollisionProfileName(TEXT("BlockAll")); C->SetHiddenInGame(true); C->SetCastShadow(false);
+			C->RegisterComponent(); AddInstanceComponent(C);
+		};
+		Solid(FVector(-Half, -Deep, Floor - .25), FVector(Half, 0., Floor));
+		Solid(FVector(-Half, -Deep, Top), FVector(Half, 0., Top + .2));
+		for (const TSharedPtr<FJsonValue>& V : J->GetArrayField(TEXT("blocks"))) { const TArray<TSharedPtr<FJsonValue>>& B = V->AsArray(); if (B.Num() >= 6) Solid(FVector(B[0]->AsNumber(), B[2]->AsNumber(), B[4]->AsNumber()), FVector(B[1]->AsNumber(), B[3]->AsNumber(), B[5]->AsNumber())); }
+	}
 	for (const TSharedPtr<FJsonValue>& V : J->GetArrayField(TEXT("leaves")))
 	{
 		const TSharedPtr<FJsonObject> O = V->AsObject();
@@ -62,7 +85,7 @@ void AJadeHouse::BeginPlay()
 		O->SetupAttachment(RootComponent);
 		O->SetRelativeLocation(L.At * 100.);
 		O->SetIntensityUnits(ELightUnits::Candelas); O->SetIntensity(L.Power);
-		O->SetLightColor(FLinearColor(1.f, .86f, .68f));
+		O->SetLightColor(L.Color);
 		O->SetAttenuationRadius(L.Reach); O->SetSourceRadius(6.f); O->SetSoftSourceRadius(22.f);
 		O->SetCastShadows(L.bShade);
 		O->SetVisibility(false);

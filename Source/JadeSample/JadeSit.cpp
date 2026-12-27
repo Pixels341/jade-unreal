@@ -2,6 +2,7 @@
 #include "JadeSit.h"
 #include "JadeCharacter.h"
 #include "JadeAnim.h"
+#include "JadeArcade.h"
 #include "JadeFx.h"
 #include "JadeGame.h"
 #include "JadeHairs.h"
@@ -64,7 +65,8 @@ void AJadeCharacter::Resting(float Dt)
 	Clock += Dt;
 	Sits.In = FMath::Min(1.f, Sits.In + Dt / .45f); Sits.Cutting = FMath::Max(0.f, Sits.Cutting - Dt);
 	Dash = Aim = Air = 0.f; Move = Ease(Move, 0.f, 15.f, Dt); Low = Ease(Low, 0.f, 11.f, Dt);
-	if (bGuest) SetActorRotation(FRotator(0.f, GetActorRotation().Yaw + FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw, Theirs.Yaw) * (1.f - FMath::Exp(-Dt * 20.f)), 0.f));
+	if (AJadeArcade::Here(Sits.Where)) { if (!Gaming(Dt)) return; }
+	else if (bGuest) SetActorRotation(FRotator(0.f, GetActorRotation().Yaw + FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw, Theirs.Yaw) * (1.f - FMath::Exp(-Dt * 20.f)), 0.f));
 	else
 	{
 		AJadeSalon* Shop = AJadeSalon::Of(this);
@@ -83,7 +85,7 @@ void AJadeCharacter::Resting(float Dt)
 				Sits.WantPitch = FMath::Clamp(Sits.WantPitch + MY * 1.4f + Stick(EKeys::Gamepad_RightY) * 90.f * Dt, -32.f, 38.f);
 			}
 			Sits.Want += ((PC->IsInputKeyDown(EKeys::RightMouseButton) ? 1.f : 0.f) - (PC->IsInputKeyDown(EKeys::LeftMouseButton) ? 1.f : 0.f) + Stick(EKeys::Gamepad_RightTriggerAxis) - Stick(EKeys::Gamepad_LeftTriggerAxis)) * 110.f * Dt;
-			if (PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right)) { Shop->Leave(*this); return; }
+			if (Sits.In >= .25f && (PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right))) { Shop->Leave(*this); return; }
 		}
 		Sits.Turn = Ease(Sits.Turn, Sits.Want, 7.f, Dt); Sits.LookYaw = Ease(Sits.LookYaw, Sits.WantYaw, 11.f, Dt); Sits.LookPitch = Ease(Sits.LookPitch, Sits.WantPitch, 11.f, Dt);
 		SetActorRotation(FRotator(0.f, Sits.Yaw + Sits.Turn, 0.f));
@@ -94,8 +96,46 @@ void AJadeCharacter::Resting(float Dt)
 	Sway += (FVector2D::ZeroVector - Sway) * (1. - FMath::Exp(-Dt * 6.));
 }
 
+/** At a table of the arcade: the hands of the one who plays here. False: she has left. */
+bool AJadeCharacter::Gaming(float Dt)
+{
+	AJadeArcade* Hall = AJadeArcade::Of(this);
+	FJadeTable* Table = Hall ? Hall->TableOf(Sits.Where) : nullptr;
+	if (bGuest) SetActorRotation(FRotator(0.f, GetActorRotation().Yaw + FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw, Theirs.Yaw) * (1.f - FMath::Exp(-Dt * 20.f)), 0.f));
+	else
+	{
+		if (!Table) { StandUp(Feet(), GetActorRotation().Yaw); return false; }
+		if (Down > 0.f) { Hall->Leave(*this); return false; }
+		const APlayerController* PC = Cast<APlayerController>(GetController());
+		const AJadeHUD* Screen = PC ? Cast<AJadeHUD>(PC->GetHUD()) : nullptr;
+		if (PC && !(Screen && Screen->Menu()))
+		{
+			const auto Hit = [PC](std::initializer_list<FKey> Keys) { for (const FKey& Key : Keys) if (PC->WasInputKeyJustPressed(Key)) return true; return false; };
+			const auto Held = [PC](const FKey& Key) { return PC->IsInputKeyDown(Key) ? 1. : 0.; };
+			const auto Stick = [PC](const FKey& Key) { const float V = PC->GetInputAnalogKeyState(Key); return FMath::Abs(V) > .15f ? static_cast<double>(V) : 0.; };
+			if (Sits.In < .25f) return true;                          // the press that brought her here
+			if (Hit({ EKeys::E, EKeys::Gamepad_FaceButton_Right })) { Hall->Leave(*this); return false; }
+			float MX = 0.f, MY = 0.f;
+			PC->GetInputMouseDelta(MX, MY);
+			if (MX != 0.f || MY != 0.f) Table->Turned(MX / .07, MY / .07);
+			if (Table->bOver) { if (Hit({ EKeys::Enter, EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Bottom })) Hall->Again(*Table); }
+			else
+			{
+				if (Hit({ EKeys::LeftMouseButton, EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Bottom })) Table->Press();
+				if (PC->WasInputKeyJustReleased(EKeys::LeftMouseButton) || PC->WasInputKeyJustReleased(EKeys::SpaceBar) || PC->WasInputKeyJustReleased(EKeys::Gamepad_FaceButton_Bottom)) Table->Release();
+			}
+			if (Hit({ EKeys::V, EKeys::Gamepad_Special_Left })) Table->Look();
+			Table->Keys(FMath::Clamp(Held(EKeys::D) - Held(EKeys::A) + Stick(EKeys::Gamepad_LeftX), -1., 1.), FMath::Clamp(Held(EKeys::W) - Held(EKeys::S) + Stick(EKeys::Gamepad_LeftY), -1., 1.),
+				FMath::Clamp(Held(EKeys::Right) - Held(EKeys::Left) + Stick(EKeys::Gamepad_RightX), -1., 1.), FMath::Clamp(Held(EKeys::Up) - Held(EKeys::Down) + Stick(EKeys::Gamepad_RightY), -1., 1.), PC->IsInputKeyDown(EKeys::LeftShift), Dt);
+		}
+	}
+	if (Hall) Hall->Stand(*this, Dt);
+	return true;
+}
+
 void AJadeCharacter::Rested(FJadePose& P) const
 {
+	if (AJadeArcade::Here(Sits.Where)) { if (const AJadeArcade* Hall = AJadeArcade::Of(this)) Hall->Pose(*this, P); return; }
 	const float K = FMath::SmoothStep(0.f, 1.f, Sits.In);
 	const auto Loop = [this, &P](const TCHAR* Name, float Weight) { if (const UAnimSequence* A = Clip(Name); A && Weight > .002f) P.Whole.Add({ A, Weight, FMath::Fmod(Clock, FMath::Max(.01f, A->GetPlayLength())) }); };
 	Loop(Clip(Sits.Clip) ? Sits.Clip : TEXT("sit"), K); Loop(TEXT("idle"), 1.f - K);

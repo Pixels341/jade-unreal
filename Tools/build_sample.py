@@ -263,6 +263,7 @@ def masters():
     c, m, v, p = common(s)
     shade(s, v, p)
     s.out(s.code('return Glow.rgb * Map.rgb * Power;', dict(Glow=(s.vector('Glow', (0, 0, 0, 1)), ''), Map=(s.picture('GlowMap', WHITE), 'RGB'), Power=(s.scalar('GlowPower', 1.0), ''))), '', 'EMISSIVE_COLOR')
+    s.out(s.scalar('Shine', .5), '', 'SPECULAR')
     S['surface'] = s.finish('SKELETAL_MESH', 'INSTANCED_STATIC_MESHES', 'NANITE', 'MORPH_TARGETS')
 
     # the same on a vehicle, where mud can stick
@@ -551,6 +552,23 @@ return saturate(body * lerp(0.62, 0.50, tear) * lerp(1.0, 0.42, Wide) * Fade * M
     s.out(s.code(EDGE + 'return lies * 0.62 * saturate(Much * 2.2);', here, 1), '', 'OPACITY')
     s.finish()
 
+    # the arcade: screens and boards that shine by themselves, neon words, lines on the cloth, and the things one plays with
+    s = Sheet('M_Board', shading_model=U.MaterialShadingModel.MSM_UNLIT)
+    s.out(s.code('return Map.rgb * Day;', dict(Map=(s.picture('Map', WHITE), 'RGB'), Day=(s.scalar('Day', 2.4), ''))), '', 'EMISSIVE_COLOR')
+    S['board'] = s.finish('NANITE')
+    s = Sheet('M_Neon', shading_model=U.MaterialShadingModel.MSM_UNLIT, blend_mode=U.BlendMode.BLEND_ADDITIVE, two_sided=True)
+    s.out(s.code('return Map.rgb * Map.a * Day;', dict(Map=(s.picture('Map', WHITE), 'RGBA'), Day=(s.scalar('Day', 2.4), ''))), '', 'EMISSIVE_COLOR')
+    S['neon'] = s.finish()
+    s = Sheet('M_Line', shading_model=U.MaterialShadingModel.MSM_UNLIT, blend_mode=U.BlendMode.BLEND_TRANSLUCENT, two_sided=True)
+    s.out(s.code('return Color.rgb * Power;', dict(Color=(s.vector('Color', (1, 1, 1, 1)), ''), Power=(s.scalar('Power', 1.2), ''))), '', 'EMISSIVE_COLOR'); s.out(s.scalar('Alpha', .6), '', 'OPACITY')
+    s.finish()
+    s = Sheet('M_Toy')   # Cells: so many pictures side by side; the thing itself says which one is its own
+    uv = s.code('return Cells > 1.5 ? (clamp(UV, 0.004, 0.996) + float2(fmod(Pick, Cells), Cells - 1.0 - floor(Pick / Cells + 0.01))) / Cells : UV;', dict(UV=(s.add('TextureCoordinate', -1400), ''), Cells=(s.scalar('Cells', 1.0), ''), Pick=(s.add('ScalarParameter', -1400, parameter_name='Pick', default_value=0.0, use_custom_primitive_data=True, primitive_data_index=0), '')), 2)
+    m = s.picture('Map', WHITE); mel.connect_material_expressions(uv, '', m, 'Coordinates')
+    s.out(s.code(PAINTED, dict(Color=(s.vector('Color', (1, 1, 1, 1)), ''), Map=(m, 'RGB'), Vertex=(s.add('VertexColor', -1000), ''), Painted=(s.scalar('Painted', 0.0), ''))), '', 'BASE_COLOR')
+    s.out(s.scalar('Roughness', .3), '', 'ROUGHNESS')
+    S['toy'] = s.finish('NANITE')
+
     # the mark of a bullet
     s = Sheet('M_Hole', material_domain=U.MaterialDomain.MD_DEFERRED_DECAL, blend_mode=U.BlendMode.BLEND_TRANSLUCENT)
     uv = s.add('TextureCoordinate', -1000)
@@ -568,8 +586,11 @@ def surfaces(looks, S, pics, pre):
         color, alpha, glow = l.get('color') or [1, 1, 1], l.get('alpha', 1), l.get('glow') or [0, 0, 0]
         cut = l.get('cut') or l.get('alphaMap')
         kind = 'surface'
+        if l.get('type') == 'board' and l['day'] <= .2: color = (.66, .66, .66)
         if name == 'ground': kind = 'ground'
         elif l.get('type') == 'cloth': kind = 'cloth'
+        elif l.get('type') == 'toy': kind = 'toy'
+        elif l.get('type') == 'board': kind = 'neon' if l['clear'] else 'board' if l['day'] > .2 else 'surface'   # the ice of the air hockey tables is no screen
         elif l.get('type') == 'dead': kind = 'dead'
         elif re.search('Jade_(sleeve_cloth|cloth_inside|glove_leather)$', name): kind = 'wear'
         elif l.get('type') == 'skin': kind = 'body' if l.get('mix') else 'skin'
@@ -592,6 +613,8 @@ def surfaces(looks, S, pics, pre):
         if kind == 'ground':
             for t in ('grass', 'soil', 'rock', 'sand'):
                 picture('Map_%s_N' % t, 'T_' + t); picture('Map_%s_F' % t, 'T_' + t); picture('Relief_' + t, 'T_%s_n' % t)
+        elif kind in ('board', 'neon'): picture('Map', l['map']); scalar('Day', l['day'] * (2.4 if kind == 'neon' else 1.1))
+        elif kind == 'toy': picture('Map', l.get('map')); scalar('Painted', 1 if l.get('painted') else 0); scalar('Roughness', l['rough']); scalar('Cells', l.get('cells', 1))
         else:
             # nothing real is blacker than about 3 in 100; darker paint turns into a hole as soon as it is in the shade
             if pre in ('Land', 'Track') and kind == 'surface' and not l.get('map') and max(color) < .03: color = [max(.028, c) for c in color]
@@ -610,6 +633,7 @@ def surfaces(looks, S, pics, pre):
             if kind == 'road': picture('Grain', 'T_asphalt'); picture('Relief', 'T_asphalt_n')
             elif kind not in ('glow', 'glass', 'body'): scalar('Metallic', l.get('metal', 0))
             if kind in ('surface', 'shell', 'paint', 'leaf', 'skin', 'body', 'cloth', 'wear', 'dead') and l.get('normal'): picture('Relief', l['normal']); scalar('ReliefStrength', l.get('normalScale', 1))
+            if kind == 'surface' and 'shine' in l: scalar('Shine', l['shine'])
             if kind in ('surface', 'shell') and max(glow) > 0: vector('Glow', glow); scalar('GlowPower', 3.0); picture('GlowMap', l.get('glowMap'))
             if kind == 'paint': scalar('Coat', l.get('coat', 1)); scalar('CoatRoughness', l.get('coatRough', .04))
             if kind == 'skin' and name.startswith('o_robin'): scalar('Depth', .35)   # arms and legs like her hands
@@ -1088,9 +1112,17 @@ def rooms():
     m = s.picture('Map', None, flat=True)   # a picture the game itself takes, in the light as it is
     s.out(s.code('return Map.rgb * float3(.92, .95, .94);', dict(Map=(m, 'RGB'))), '', 'EMISSIVE_COLOR')
     s.finish()
-    looks, folder = read('land.json')['looks'], GAME + '/Room'
+    inside, folder = read('rooms.json'), GAME + '/Room'
+    looks = dict(read('land.json')['looks'], **inside.get('looks', {}))
+    masters.made = masters()
+    if inside.get('looks'): surfaces(inside['looks'], masters.made, pictures({n: (n + '.png', p['flat'], p['green']) for n, p in inside['pictures'].items()}), 'Land')
     mats = {n: eas.load_asset('%s/Materials/Land/MI_%s' % (GAME, n)) for n in looks}
-    for name, needs in read('rooms.json')['models'].items():
+    # dark paint, carpet and cloth in a hall full of neon: what they mirror would lie over them like a grey haze, so there they shine less
+    more = dict(k_cloth=(1.0, 2.1, 1.9), k_plain=(2.0, 2.0, 2.4), k_arcvinyl=(1.8, 1.8, 1.9), k_wood=(4.2, 3.9, 4.0), k_gloss=(2.6, 2.3, 2.2))
+    dull = {n: dict(looks[n], shine=.3 if n == 'k_gloss' else .12, color=more.get(n, looks[n]['color'])) for n in ('k_plain', 'k_cloth', 'k_wood', 'k_gloss', 'k_plaster', 'k_arccarpet', 'k_arcvinyl', 'k_plaincloth', 'k_dark') if n in looks}
+    hall = dict(mats, **surfaces(dull, masters.made, {t.split('/')[-1]: eas.load_asset(t) for t in {'%s/Pictures/%s' % (GAME, l[k]) for l in dull.values() for k in ('map', 'normal') if l.get(k)}}, 'Hall'))
+    for name, needs in inside['models'].items():
+        if name in ('arcadein', 'arcwash'): mats, plain = hall, mats
         for n in needs:
             if not mats.get(n): note('%s: no surface %s' % (name, n))
         path, clear = os.path.join(IMPORT, 'models/room', name + '.glb'), [k for k in needs if looks.get(k, {}).get('clear')]
@@ -1098,6 +1130,10 @@ def rooms():
             body, glass = split(path, clear)
             still(body, folder, name, mats); still(glass, folder, name + '_glass', mats, nanite=False)
         else: still(path, folder, name, mats, nanite=not clear)
+        if name in ('arcadein', 'arcwash'):
+            for part in (name, name + '_glass'):
+                if eas.does_asset_exist(folder + '/' + part): m = eas.load_asset(folder + '/' + part); dress(m, mats); eas.save_loaded_asset(m, False)
+            mats = plain
         tidy_up()
     world = os.path.join(ROOT, 'Content/Jade/World')
     os.makedirs(world, exist_ok=True)

@@ -1,0 +1,34 @@
+# the arcade with two players (start it with -JadeCode=4826): two shots at the pool table; the other one plays pool-guest.txt
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 1
+press Escape
+release Escape
+wait .6
+press H
+release H
+wait 3
+press Escape
+release Escape
+meet
+be 0
+table 0 0
+wait 1
+press E
+wait .1
+release E
+wait 7
+press LeftMouseButton
+wait .8
+release LeftMouseButton
+wait 15
+arcade
+shot pt_h1
+wait 9
+arcade
+shot pt_h2
+wait 6
+arcade
+quit

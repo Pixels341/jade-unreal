@@ -1,0 +1,54 @@
+# the arcade with two players (start it with -JadeCode=4826): pool, then air hockey; the other one plays arcade-guest.txt
+exec t.MaxFPS 30
+exec r.ScreenPercentage 60
+exec sg.GlobalIlluminationQuality 1
+exec sg.ShadowQuality 1
+wait 1
+press Escape
+release Escape
+wait .6
+press H
+release H
+wait 3
+press Escape
+release Escape
+meet
+be 0
+table 0 0
+wait 2
+press E
+wait .1
+release E
+wait 9
+arcade
+shot tw_h1
+press LeftMouseButton
+wait .9
+release LeftMouseButton
+wait 5
+arcade
+shot tw_h2
+wait 6
+arcade
+press E
+wait .1
+release E
+wait 1
+table 2 0
+wait 2
+press E
+wait .1
+release E
+wait 5
+arcade
+shot tw_h3
+press W
+wait .3
+release W
+wait 4
+arcade
+shot tw_h4
+wait 6
+arcade
+shot tw_h5
+quit

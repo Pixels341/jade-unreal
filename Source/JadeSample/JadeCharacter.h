@@ -107,6 +107,7 @@ public:
 	/** Whoever is hit by this one here. Way: where to, Shove: metres per second. */
 	void Strike(AJadeCharacter& Whom, float Much, const FVector& Way1, float Shove, bool bStrong, int32 How = 0, const FVector& At = FVector::ZeroVector);
 	void Load(EJadeGun Which, int32 Many) { Rounds[static_cast<int32>(Which)] = Many; }
+	const UAnimSequence* Clip(const TCHAR* Name) const;
 	FVector Feet() const { return GetActorLocation() - FVector(0., 0., GetCapsuleComponent()->GetScaledCapsuleHalfHeight()); }
 	FVector Moving() const { return Speeding(); }
 	uint8 ShotsSeen() const { return bGuest ? Theirs.Shots : Fired; }
@@ -215,6 +216,8 @@ private:
 	FJadeWish Wish;
 	void Wishing(float Dt);
 	void Resting(float Dt);
+	bool Gaming(float Dt);
+	void Unseen(bool bNow);
 	void Rested(struct FJadePose& P) const;
 	void SitCamera(FMinimalViewInfo& Out);
 	void Groom();                                          // their own hair away and the new on, over whatever they wear
@@ -297,5 +300,4 @@ private:
 	void SkyCamera(float Dt, FMinimalViewInfo& Out);
 	void WatchCamera(const AJadeCharacter& Whom, float Dt, FMinimalViewInfo& Out);
 	void Step(bool bLeft);
-	const UAnimSequence* Clip(const TCHAR* Name) const;
 };

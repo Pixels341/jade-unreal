@@ -32,7 +32,7 @@ public:
 
 protected:
 	struct FLeaf { TArray<TObjectPtr<UStaticMeshComponent>> Parts; FVector At; double Turn = 0., Slide = 0.; };
-	struct FLamp { FVector At; float Power, Reach; bool bShade; };
+	struct FLamp { FVector At; float Power, Reach; bool bShade; FLinearColor Color = FLinearColor(1.f, .86f, .68f); };
 
 	FString Id;
 	const TCHAR* Bell = TEXT("Bell");

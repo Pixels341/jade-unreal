@@ -1,5 +1,6 @@
 #include "JadeTour.h"
 #include "JadeGame.h"
+#include "JadeArcade.h"
 #include "JadeCar.h"
 #include "JadeHouse.h"
 #include "JadeCharacter.h"
@@ -96,6 +97,18 @@ void UJadeTour::Do(const TArray<FString>& W, const FString& Line)
 	else if (Verb == TEXT("comb") && Jade) Jade->Comb(FMath::RoundToInt(Number(1)), FMath::RoundToInt(Number(2)));
 	else if (Verb == TEXT("wish") && Jade) { Jade->WishHair(FMath::RoundToInt(Number(1)), FMath::RoundToInt(Number(2)), .65f); Jade->Sits.Cutting = 1.3f; }
 	else if (Verb == TEXT("sit") && Jade) { if (AJadeSalon* Shop = AJadeSalon::Of(this)) { Jade->SetActorLocation(Shop->Seat(FMath::RoundToInt(Number(1)) - 1) + FVector(80., 0., 90.), false, nullptr, ETeleportType::TeleportPhysics); const bool bSat = Shop->Use(*Jade); Note(FString::Printf(TEXT("sat down %d, "), bSat ? 1 : 0) + Shop->Note()); } }
+	else if (Verb == TEXT("arcade")) { if (const AJadeArcade* Hall = AJadeArcade::Of(this)) Note(Hall->Note()); }
+	// table n (0 and 1 pool, 2 and 3 air hockey), beside it on the side of player s
+	else if (Verb == TEXT("table") && Jade)
+	{
+		if (AJadeArcade* Hall = AJadeArcade::Of(this))
+		{
+			static constexpr double Rows[] = { -13.2, -17.4, -5.2, -8.4 };
+			const int32 N = FMath::Clamp(FMath::RoundToInt(Number(1)), 0, 3), Side = FMath::RoundToInt(Number(2));
+			Jade->SetActorLocation(Hall->Spot(3. + (Side ? 1.9 : -1.9), Rows[N], .15) + FVector(0., 0., 90.), false, nullptr, ETeleportType::TeleportPhysics);
+			PC->SetControlRotation(FRotator(-10.f, Hall->Facing(Side ? -1. : 1., 0.), 0.f));
+		}
+	}
 	else if (Verb == TEXT("salon")) { if (const AJadeSalon* Shop = AJadeSalon::Of(this)) Note(Shop->Note()); }
 	else if (Verb == TEXT("side") && Jade) Jade->DressTurn = Number(1);
 	else if (Verb == TEXT("shot")) { FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Tour") / W[1] + TEXT(".png")), true, false); Wait = .25f; }

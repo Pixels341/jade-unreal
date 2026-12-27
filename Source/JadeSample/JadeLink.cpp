@@ -5,6 +5,7 @@
 #include "JadeLast.h"
 #include "JadeMine.h"
 #include "JadeRace.h"
+#include "JadeArcade.h"
 #include "JadeBattle.h"
 #include "JadeTennis.h"
 #include "JadeRtc.h"
@@ -392,6 +393,7 @@ void UJadeLink::Obey(int32 From, const FString& What, const TArray<float>& N)
 	if (What == TEXT("car") && N.Num() >= 14) { if (AJadeCar* Car = AJadeCar::Find(GetWorld(), FMath::RoundToInt(N[0]))) Car->Hear(N); }
 	else if (What == TEXT("hit") && N.Num() >= 1) { if (AJadeCharacter* Me = Own()) Me->Hurt(FMath::Clamp(N[0], 0.f, 140.f), From, N.Num() >= 4 ? FVector(FMath::Clamp(N[1], -1.f, 1.f), FMath::Clamp(N[2], -1.f, 1.f), 0.f) * FMath::Clamp(N[3], 0.f, 6.f) * 100.f : FVector::ZeroVector); }
 	else if (What == TEXT("mine")) AJadeMine::Hear(*GetWorld(), From, N);
+	else if (What.StartsWith(TEXT("arc_"))) { if (AJadeArcade* Hall = AJadeArcade::Of(this)) Hall->Hear(From, What, N); }
 	else if (What.StartsWith(TEXT("ten_"))) AJadeTennis::Hear(*GetWorld(), From, What, N);
 	else if (What == TEXT("clean") && N.Num() == 1) { if (AJadeCar* Car = AJadeCar::Find(GetWorld(), FMath::RoundToInt(N[0]))) Car->Washed(); }
 	else if (What == TEXT("down")) ++Points;

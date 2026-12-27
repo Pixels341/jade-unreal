@@ -1,6 +1,7 @@
 #include "JadeCharacter.h"
 #include "JadeBattle.h"
 #include "JadeAnim.h"
+#include "JadeArcade.h"
 #include "JadeCar.h"
 #include "JadeHouse.h"
 #include "JadeCars.h"
@@ -248,7 +249,11 @@ void AJadeCharacter::Hands(float Dt)
 	if (PC->WasInputKeyJustPressed(EKeys::SpaceBar) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom)) { if (Prone.On()) ComeUp(); else if (Ducked()) bStayLow = false; else { bLeap = Dash > .5f; Jump(); } }
 	if (PC->WasInputKeyJustPressed(EKeys::V) || PC->WasInputKeyJustPressed(EKeys::Gamepad_Special_Left)) { View = (View + 1) % 3; Eye = FVector::ZeroVector; }
 	if (PC->WasInputKeyJustPressed(EKeys::X)) Shoulder = -Shoulder;
-	if (!Game && (PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left))) if (AJadeSalon* Shop = AJadeSalon::Of(this); Shop && Shop->Use(*this)) return;
+	if (!Game && (PC->WasInputKeyJustPressed(EKeys::E) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left))) 
+	{
+		if (AJadeSalon* Shop = AJadeSalon::Of(this); Shop && Shop->Use(*this)) return;
+		if (AJadeArcade* Hall = AJadeArcade::Of(this); Hall && !AJadeBattle::Of(GetWorld()) && Hall->Use(*this)) return;
+	}
 	if (NearCar && (PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left))) { GetIn(NearCar); return; }
 	if (const AJadeHose* Hose = NearCar && PC->WasInputKeyJustPressed(EKeys::E) ? AJadeHose::Of(this) : nullptr; NearCar && Gun != EJadeGun::Hose && PC->WasInputKeyJustPressed(EKeys::E) && !(Hose && *Hose->Offers(*this))) NearCar->Use(GetActorLocation());
 
@@ -375,6 +380,17 @@ void AJadeCharacter::Follow(float Dt)
 	if (const uint8 Place = Theirs.Rest & 127; Place != Sits.Where)
 	{
 		StandUp(FVector(Theirs.Feet), Theirs.Yaw);
+		if (AJadeArcade::Here(Place))
+		{
+			TakeSeat(Place, FVector(Theirs.Feet), Theirs.Yaw, TEXT("idle"));
+			const UJadeLink* Link = GetWorld()->GetSubsystem<UJadeLink>();
+			// both went for the same side at once: whoever came into the game later takes the other one, if it is free
+			if (AJadeCharacter* Own = Link ? Link->Own() : nullptr; Own && Own->Sits.Where == Place && Link->SeatOf(this) < Link->Seat())
+			{
+				const int32 At = Place - AJadeArcade::First;
+				if (AJadeArcade* Hall = AJadeArcade::Of(this)) { if (Hall->At(At / 2, 1 - (At & 1))) { Hall->Leave(*Own); Own->Tell(TEXT("Somebody else was faster")); } else Own->Sits.Where = static_cast<uint8>(AJadeArcade::First + (At ^ 1)); }
+			}
+		}
 		if (Place && Place <= AJadeSalon::Chairs)
 		{
 			TakeSeat(Place, FVector(Theirs.Feet), Theirs.Yaw, TEXT("chair_sit"));
@@ -839,6 +855,7 @@ void AJadeCharacter::Tick(float Dt)
 	{
 		NearCar = nullptr;
 		Resting(Dt); Animate(Dt); Parts(); HeadOff(false);
+		Unseen(Sits.bUnseen);
 		return;
 	}
 	if (Deck.Loose >= 0.f || Deck.SaysLeft > 0.f || Deck.Lying > 0.f || (Plank && Plank->IsVisible())) Boards(Dt);
@@ -858,17 +875,21 @@ void AJadeCharacter::Tick(float Dt)
 	Acting(Dt);
 	Animate(Dt);
 	Parts();
-	if (const bool bNow = Scoped(); bNow != bWasScoped)          // through the scope there is nothing of oneself in the picture
-	{
-		bWasScoped = bNow;
-		TInlineComponentArray<UPrimitiveComponent*> All(this);
-		for (UPrimitiveComponent* P : All) P->SetOwnerNoSee(bNow);
-	}
+	Unseen(Scoped());                                           // through the scope there is nothing of oneself in the picture
 	HeadOff(Eyes() && !bDressing);
 	NearCar = nullptr;
 	if (bGuest || bDressing || Down > 0.f || AJadeBattle::Of(GetWorld())) return;
 	double Best = 1e12;
 	for (TActorIterator<AJadeCar> It(GetWorld()); It; ++It) if (!It->Extra && It->Room() && It->Reaches(GetActorLocation())) { const double Far = FVector::DistSquared(It->GetActorLocation(), GetActorLocation()); if (Far < Best) { Best = Far; NearCar = *It; } }
+}
+
+/** Nothing of oneself in one's own picture; the shadow stays. */
+void AJadeCharacter::Unseen(bool bNow)
+{
+	if (bNow == bWasScoped) return;
+	bWasScoped = bNow;
+	TInlineComponentArray<UPrimitiveComponent*> All(this);
+	for (UPrimitiveComponent* P : All) P->SetOwnerNoSee(bNow);
 }
 
 void AJadeCharacter::CalcCamera(float Dt, FMinimalViewInfo& Out)
@@ -877,7 +898,7 @@ void AJadeCharacter::CalcCamera(float Dt, FMinimalViewInfo& Out)
 	if (const AJadeBattle* Battle = AJadeBattle::Of(GetWorld())) if (const AJadeCharacter* Whom = Battle->Watching()) { WatchCamera(*Whom, Dt, Out); return; }
 	if (InSky()) { SkyCamera(Dt, Out); return; }
 	if (Deck.bOn) { SkateCamera(Dt, Out); return; }
-	if (Sits.Where) { SitCamera(Out); return; }
+	if (Sits.Where) { if (AJadeArcade* Hall = AJadeArcade::Here(Sits.Where) ? AJadeArcade::Of(this) : nullptr) { Hall->Shoot(*this, Dt, Out); Fov = Out.FOV; } else SitCamera(Out); return; }
 	if (Play.bLed) if (AJadeTennis* Match = AJadeTennis::Of(GetWorld())) { Match->Shoot(Dt, Out); return; }
 	if (bDressing)
 	{

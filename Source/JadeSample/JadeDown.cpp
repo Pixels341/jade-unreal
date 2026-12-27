@@ -1,6 +1,7 @@
 // Down on the ground: diving, lying, crawling, rolling, getting up. What the keys do, how fast it goes, and which recorded movement is seen.
 #include "JadeDown.h"
 #include "JadeCharacter.h"
+#include "JadeArcade.h"
 #include "JadeHouse.h"
 #include "JadeAnim.h"
 #include "JadeBorder.h"
@@ -70,7 +71,8 @@ void AJadeCharacter::ComeUp()
 void AJadeCharacter::OffGround()
 {
 	if (Deck.bOn) OffBoard();
-	if (Sits.Where) { if (AJadeSalon* Shop = AJadeSalon::Of(this); Shop && !bGuest) Shop->Leave(*this); else StandUp(Feet(), GetActorRotation().Yaw); }
+	if (AJadeArcade* Hall = AJadeArcade::Here(Sits.Where) && !bGuest ? AJadeArcade::Of(this) : nullptr) Hall->Leave(*this);
+	else if (Sits.Where) { if (AJadeSalon* Shop = AJadeSalon::Of(this); Shop && !bGuest) Shop->Leave(*this); else StandUp(Feet(), GetActorRotation().Yaw); }
 	if (!Prone.On() && Prone.Shown < .001f) return;
 	const bool bWas = Prone.On();
 	Prone = FJadeDown();

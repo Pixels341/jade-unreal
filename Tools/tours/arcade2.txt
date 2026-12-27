@@ -1,0 +1,57 @@
+exec sg.GlobalIlluminationQuality 3
+exec sg.ShadowQuality 3
+exec sg.ReflectionQuality 3
+wait 3
+table 2 0
+wait 4
+shot ice_hint
+press E
+wait .1
+release E
+wait 1.4
+shot ice_start
+press W
+wait .3
+release W
+wait 1
+arcade
+shot ice_play1
+press D
+wait .15
+release D
+press W
+wait .2
+release W
+wait 1.2
+arcade
+shot ice_play2
+press S
+wait .5
+release S
+wait 8
+arcade
+shot ice_later
+wait 25
+arcade
+shot ice_later2
+press E
+wait .1
+release E
+wait 1.5
+where
+shot ice_left
+sit 1
+wait 1
+press E
+wait .1
+release E
+wait 1.5
+where
+press E
+wait .1
+release E
+wait 1.5
+where
+salon
+shot sal_e
+quit

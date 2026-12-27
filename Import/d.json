@@ -820,6 +820,20 @@
   "chair_sit": {
    "seconds": 2.7,
    "loop": true
+  },
+  "pool_lean": {
+   "seconds": 0.75,
+   "loop": true
+  },
+  "ice_right": {
+   "seconds": 1.05
+  },
+  "ice_mid": {
+   "seconds": 0.75,
+   "loop": true
+  },
+  "ice_left": {
+   "seconds": 1.05
   }
  },
  "bones": [
